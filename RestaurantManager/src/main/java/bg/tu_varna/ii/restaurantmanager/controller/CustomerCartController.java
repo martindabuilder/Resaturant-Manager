@@ -131,9 +131,7 @@ public class CustomerCartController {
         Object selectedTable = session.getAttribute("customerTableId");
 
         if (selectedTable == null || !selectedTable.equals(tableId)) {
-            throw new BusinessRuleException(
-                    "Избраната маса не съвпада с масата в количката."
-            );
+            throw new BusinessRuleException("Избраната маса не съвпада с масата в количката.");
         }
 
         Object reservationIdObject =
@@ -144,6 +142,7 @@ public class CustomerCartController {
                 tableId, reservationId, cart)
                 : orderService.submitCustomerOrder(tableId, cart);
 
+        session.setAttribute("customerOrderId", order.getId());
         session.removeAttribute("customerCart");
         session.removeAttribute("customerTableId");
         session.removeAttribute("customerReservationId");

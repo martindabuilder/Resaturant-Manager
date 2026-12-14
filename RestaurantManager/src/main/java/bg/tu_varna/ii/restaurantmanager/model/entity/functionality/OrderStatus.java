@@ -4,6 +4,7 @@ public enum OrderStatus {
     OPEN,
     IN_PROGRESS,
     READY,
+    SERVED,
     CANCELLED,
     COMPLETED
 }

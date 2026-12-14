@@ -199,6 +199,7 @@ public class OrderService {
             return;
         }
 
+        // Всички ястия са готови или вече сервирани.
         boolean allReady = activeItems.stream().allMatch(item -> item.getStatus() == OrderItemStatus.READY || item.getStatus() == OrderItemStatus.SERVED);
 
         if (allReady) {
@@ -206,13 +207,13 @@ public class OrderService {
             return;
         }
 
+        // Поне едно ястие е започнало подготовка.
         boolean anyStarted = activeItems.stream()
                 .anyMatch(item ->
                         item.getStatus() == OrderItemStatus.ACCEPTED ||
                                 item.getStatus() == OrderItemStatus.PREPARING ||
                                 item.getStatus() == OrderItemStatus.READY ||
-                                item.getStatus() == OrderItemStatus.SERVED
-                );
+                                item.getStatus() == OrderItemStatus.SERVED);
 
         if (anyStarted) {
             order.setStatus(OrderStatus.IN_PROGRESS);
@@ -220,6 +221,7 @@ public class OrderService {
             order.setStatus(OrderStatus.OPEN);
         }
     }
+
 
     // updates the status of an item from the menu, used by the chef
     public OrderItem updateOrderItemStatus(Long itemId, OrderItemStatus newStatus) {
@@ -305,8 +307,8 @@ public class OrderService {
     public void completeOrder(Long orderId) {
         RestaurantOrder order = getOrderById(orderId);
 
-        if (order.getStatus() != OrderStatus.READY) {
-            throw new BusinessRuleException("Only ready orders can be completed.");
+        if (order.getStatus() != OrderStatus.SERVED) {
+            throw new BusinessRuleException("Only served orders can be completed.");
         }
 
         RestaurantTable table = order.getTable();
@@ -383,44 +385,27 @@ public class OrderService {
             Long tableId,
             Long reservationId) {
 
-        Reservation reservation = reservationRepository
-                .findWithTableById(reservationId)
-                .orElseThrow(() ->
-                        new ResourceNotFoundException("Reservation not found."));
+        Reservation reservation = reservationRepository.findWithTableById(reservationId).orElseThrow(() -> new ResourceNotFoundException("Reservation not found."));
 
         if (reservation.getStatus() != ReservationStatus.SEATED) {
-            throw new BusinessRuleException(
-                    "The reservation must have SEATED status."
-            );
+            throw new BusinessRuleException("The reservation must have SEATED status.");
         }
 
         if (!reservation.getTable().getId().equals(tableId)) {
-            throw new BusinessRuleException(
-                    "The reservation does not belong to this table."
-            );
+            throw new BusinessRuleException("The reservation does not belong to this table.");
         }
 
-        RestaurantTable table = tableRepository.findById(tableId)
-                .orElseThrow(() ->
-                        new ResourceNotFoundException("Table not found."));
+        RestaurantTable table = tableRepository.findById(tableId).orElseThrow(() -> new ResourceNotFoundException("Table not found."));
 
         if (!table.isActive()) {
             throw new BusinessRuleException("This table is inactive.");
         }
 
         if (table.getStatus() != TableStatus.OCCUPIED) {
-            throw new BusinessRuleException(
-                    "The reserved table is not occupied."
-            );
+            throw new BusinessRuleException("The reserved table is not occupied.");
         }
 
-        User waiter = userRepository
-                .findFirstByRoleAndEnabledTrueOrderByIdAsc(Role.WAITER)
-                .orElseThrow(() ->
-                        new BusinessRuleException(
-                                "There are no active waiters available."
-                        ));
-
+        User waiter = userRepository.findFirstByRoleAndEnabledTrueOrderByIdAsc(Role.WAITER).orElseThrow(() -> new BusinessRuleException("There are no active waiters available."));
         RestaurantOrder order = new RestaurantOrder(table, waiter);
 
         return orderRepository.save(order);
@@ -436,8 +421,7 @@ public class OrderService {
             throw new BusinessRuleException("The cart is empty.");
         }
 
-        RestaurantOrder order =
-                createCustomerOrderForReservation(tableId, reservationId);
+        RestaurantOrder order = createCustomerOrderForReservation(tableId, reservationId);
 
         for (Map.Entry<Long, Integer> entry : cartItems.entrySet()) {
             addItem(order.getId(), entry.getKey(), entry.getValue());

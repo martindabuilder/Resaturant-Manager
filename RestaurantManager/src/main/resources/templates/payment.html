@@ -1,0 +1,45 @@
+
+<!DOCTYPE html>
+<html lang="bg" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Плащане - Restaurant Manager</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<main>
+    <h1>Плащане на поръчка</h1>
+
+    <p>Поръчка №:
+        <strong th:text="${orderId}"></strong>
+    </p>
+
+    <p>Обща сума:
+        <strong th:text="${bill.totalAmount} + ' лв.'"></strong>
+    </p>
+
+    <h2>Изберете начин на плащане</h2>
+
+    <form th:action="@{/payment/submit}" method="post">
+        <input type="hidden" name="orderId" th:value="${orderId}">
+
+        <label>
+            <input type="radio" name="method" value="CASH" required>
+            В брой
+        </label>
+
+        <br><br>
+
+        <label>
+            <input type="radio" name="method" value="CARD" required>
+            С карта
+        </label>
+
+        <br><br>
+
+        <button type="submit">Плати</button>
+    </form>
+</main>
+</body>
+</html>

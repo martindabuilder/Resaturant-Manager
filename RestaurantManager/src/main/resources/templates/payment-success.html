@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="bg" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Успешно плащане - Restaurant Manager</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<main>
+    <h1>Плащането е успешно!</h1>
+
+    <p>Благодарим Ви, че посетихте нашия ресторант!</p>
+
+    <p>
+        Номер на поръчката:
+        <strong th:text="${orderId}"></strong>
+    </p>
+
+    <p>Вашето плащане е обработено успешно.</p>
+
+    <a th:href="@{/}">Към началната страница</a>
+</main>
+</body>
+</html>

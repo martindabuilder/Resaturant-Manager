@@ -4,30 +4,62 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Успешна поръчка - Restaurant Manager</title>
+
+    <meta th:if="${orderStatus != 'COMPLETED' and orderStatus != 'CANCELLED'}"
+          http-equiv="refresh" content="10">
+
+    <title>Поръчка - Restaurant Manager</title>
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
 <main>
     <h1>Restaurant Manager</h1>
 
-    <h2>Поръчката е приета успешно!</h2>
-
-    <p>Благодарим Ви за поръчката!</p>
-
-    <p>
-        Номер на поръчката:
-        <strong th:text="${orderId}">1</strong>
-    </p>
+    <h2>Поръчка № <span th:text="${orderId}"></span></h2>
 
     <p>
         Маса:
-        <strong th:text="${tableNumber}">1</strong>
+        <strong th:text="${tableNumber}"></strong>
     </p>
 
-    <p>Персоналът на ресторанта ще се погрижи за Вашата поръчка.</p>
+    <!-- Поръчката все още се приготвя -->
+    <div th:if="${orderStatus == 'OPEN' or orderStatus == 'IN_PROGRESS'}">
+        <h3>Поръчката се приготвя!</h3>
+        <p>Персоналът подготвя Вашите ястия.</p>
+    </div>
 
-    <a th:href="@{/}">Към началната страница</a>
+    <!-- Поръчката е готова, но още не всички ястия са сервирани -->
+    <div th:if="${orderStatus == 'READY' and !allItemsServed}">
+        <h3>Вашата поръчка е готова!</h3>
+        <p>Сервитьорът скоро ще Ви я сервира.</p>
+    </div>
+
+    <!-- Всички ястия са сервирани -->
+    <div th:if="${allItemsServed}">
+        <h3>Всички ястия са сервирани!</h3>
+        <p>Приятен апетит!</p>
+        <p>Можете да продължите към плащането.</p>
+
+        <a th:href="@{/payment(orderId=${orderId})}">
+            <button type="button">Плати</button>
+        </a>
+    </div>
+
+    <!-- Поръчката е платена и приключена -->
+    <div th:if="${orderStatus == 'COMPLETED'}">
+        <h3>Плащането е успешно!</h3>
+        <p>Благодарим Ви, че посетихте нашия ресторант!</p>
+    </div>
+
+    <!-- Поръчката е отменена -->
+    <div th:if="${orderStatus == 'CANCELLED'}">
+        <h3>Поръчката е отменена.</h3>
+        <p>Моля, обърнете се към персонала.</p>
+    </div>
+
+    <p>
+        <a th:href="@{/}">Към началната страница</a>
+    </p>
 </main>
 </body>
 </html>

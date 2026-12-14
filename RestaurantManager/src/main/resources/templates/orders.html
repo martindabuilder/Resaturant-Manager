@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="bg" xmlns:th="http://www.thymeleaf.org">
 <head>
@@ -52,6 +53,7 @@
                 <th>Количество</th>
                 <th>Единична цена</th>
                 <th>Статус</th>
+                <th>Действия</th>
             </tr>
             </thead>
 
@@ -61,12 +63,55 @@
                 <td th:text="${item.quantity}"></td>
                 <td th:text="${item.unitPrice} + ' лв.'"></td>
                 <td th:text="${item.status}"></td>
+
+                <td>
+                    <!-- Действия за готвача -->
+                    <div th:if="${role == 'CHEF'}">
+
+                        <form th:if="${item.status.name() == 'NEW'}"
+                              th:action="@{/orders/items/{itemId}/status(itemId=${item.id})}"
+                              method="post">
+                            <input type="hidden" name="status" value="ACCEPTED">
+                            <button type="submit">Приеми</button>
+                        </form>
+
+                        <form th:if="${item.status.name() == 'ACCEPTED'}"
+                              th:action="@{/orders/items/{itemId}/status(itemId=${item.id})}"
+                              method="post">
+                            <input type="hidden" name="status" value="PREPARING">
+                            <button type="submit">Започни приготвяне</button>
+                        </form>
+
+                        <form th:if="${item.status.name() == 'PREPARING'}"
+                              th:action="@{/orders/items/{itemId}/status(itemId=${item.id})}"
+                              method="post">
+                            <input type="hidden" name="status" value="READY">
+                            <button type="submit">Готово</button>
+                        </form>
+
+                    </div>
+
+                    <!-- Действия за сервитьора -->
+                    <div th:if="${role == 'WAITER'}">
+
+                        <form th:if="${item.status.name() == 'READY'}"
+                              th:action="@{/orders/items/{itemId}/status(itemId=${item.id})}"
+                              method="post">
+                            <input type="hidden" name="status" value="SERVED">
+                            <button type="submit">Маркирай като сервирано</button>
+                        </form>
+
+                    </div>
+
+                </td>
             </tr>
             </tbody>
         </table>
     </div>
 
-    <p><a th:href="@{/dashboard}">Назад към таблото</a></p>
+    <p>
+        <a th:href="@{/dashboard}">Назад към таблото</a>
+    </p>
 </main>
 </body>
 </html>

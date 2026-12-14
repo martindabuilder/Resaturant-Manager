@@ -4,14 +4,18 @@ package bg.tu_varna.ii.restaurantmanager.controller.page_controllers;
 import bg.tu_varna.ii.restaurantmanager.exception.BusinessRuleException;
 import bg.tu_varna.ii.restaurantmanager.model.dto.response.OrderResponseDto;
 import bg.tu_varna.ii.restaurantmanager.model.dto.response.UserResponseDto;
+import bg.tu_varna.ii.restaurantmanager.model.entity.functionality.OrderItemStatus;
 import bg.tu_varna.ii.restaurantmanager.model.entity.functionality.ReservationStatus;
 import bg.tu_varna.ii.restaurantmanager.model.entity.functionality.TableStatus;
 import bg.tu_varna.ii.restaurantmanager.service.*;
 import jakarta.servlet.http.HttpSession;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
 @Controller
@@ -105,18 +109,40 @@ public class PageController {
         return "menu";
     }
 
+
     @GetMapping("/order-success")
     public String orderSuccess(
             @RequestParam Long orderId,
+            HttpSession session,
             Model model) {
+
+        Object customerOrderId = session.getAttribute("customerOrderId");
+
+        if (!(customerOrderId instanceof Long id) || !id.equals(orderId)) {
+            throw new BusinessRuleException(
+                    "Нямате достъп до тази поръчка."
+            );
+        }
 
         var order = orderService.getOrderById(orderId);
 
         model.addAttribute("orderId", order.getId());
         model.addAttribute("tableNumber", order.getTable().getTableNumber());
+        model.addAttribute("orderStatus", order.getStatus().name());
+
+        var activeItems = order.getItems().stream()
+                .filter(item -> item.getStatus() != OrderItemStatus.CANCELLED)
+                .toList();
+
+        boolean allItemsServed = !activeItems.isEmpty()
+                && activeItems.stream()
+                .allMatch(item -> item.getStatus() == OrderItemStatus.SERVED);
+
+        model.addAttribute("allItemsServed", allItemsServed);
 
         return "order-success";
     }
+
 
     @GetMapping("/orders")
     public String ordersPage(Authentication authentication, Model model) {
@@ -135,14 +161,25 @@ public class PageController {
             default -> throw new IllegalStateException("Unknown user role.");
         };
 
-        model.addAttribute("orders", orders.stream()
-                .map(OrderResponseDto::new)
-                .toList());
+        model.addAttribute("orders", orders.stream().map(OrderResponseDto::new).toList());
 
         model.addAttribute("role", role);
 
         return "orders";
     }
+
+    @PostMapping("/orders/items/{itemId}/status")
+    @PreAuthorize("hasAnyRole('CHEF', 'WAITER')")
+    public String updateOrderItemStatus(
+            @PathVariable Long itemId,
+            @RequestParam OrderItemStatus status) {
+
+        orderService.updateOrderItemStatus(itemId, status);
+
+        return "redirect:/orders";
+    }
+
+
 
     @GetMapping("/access-denied")
     public String accessDenied() {

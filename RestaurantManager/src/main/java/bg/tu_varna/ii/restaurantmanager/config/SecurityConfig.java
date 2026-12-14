@@ -16,7 +16,6 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.LoginUrlAuthenticationEntryPoint;
 import org.springframework.security.web.util.matcher.MediaTypeRequestMatcher;
-
 @Configuration
 @EnableMethodSecurity
 public class SecurityConfig {
@@ -67,6 +66,8 @@ public class SecurityConfig {
                                 "/order-success",
                                 "/reservation",
                                 "/reservation-success",
+                                "/payment",
+                                "/payment-success",
                                 "/access-denied",
                                 "/css/**",
                                 "/js/**",
@@ -80,7 +81,8 @@ public class SecurityConfig {
                                 "/cart/add",
                                 "/cart/remove",
                                 "/cart/submit",
-                                "/restaurant/reservations"
+                                "/restaurant/reservations",
+                                "/payment/submit"
                         ).permitAll()
 
                         // Всички останали адреси изискват вход
