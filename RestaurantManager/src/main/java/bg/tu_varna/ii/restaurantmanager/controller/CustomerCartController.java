@@ -114,6 +114,7 @@ public class CustomerCartController {
         return "cart";
     }
 
+
     @PostMapping("/cart/submit")
     public String submitOrder(
             @RequestParam Long tableId,
@@ -125,11 +126,29 @@ public class CustomerCartController {
             throw new BusinessRuleException("Количката е празна.");
         }
 
-        var order = orderService.submitCustomerOrder(tableId, cart);
+        // Проверяваме дали клиентът изпраща поръчка
+        // за същата маса, която е избрал.
+        Object selectedTable = session.getAttribute("customerTableId");
+
+        if (selectedTable == null || !selectedTable.equals(tableId)) {
+            throw new BusinessRuleException(
+                    "Избраната маса не съвпада с масата в количката."
+            );
+        }
+
+        Object reservationIdObject =
+                session.getAttribute("customerReservationId");
+
+        var order = (reservationIdObject instanceof Long reservationId)
+                ? orderService.submitCustomerOrderForReservation(
+                tableId, reservationId, cart)
+                : orderService.submitCustomerOrder(tableId, cart);
 
         session.removeAttribute("customerCart");
         session.removeAttribute("customerTableId");
+        session.removeAttribute("customerReservationId");
 
         return "redirect:/order-success?orderId=" + order.getId();
     }
+
 }

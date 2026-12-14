@@ -1,4 +1,6 @@
+
 package bg.tu_varna.ii.restaurantmanager.config;
+
 import bg.tu_varna.ii.restaurantmanager.service.CustomUserDetailsService;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -18,6 +20,7 @@ import org.springframework.security.web.util.matcher.MediaTypeRequestMatcher;
 @Configuration
 @EnableMethodSecurity
 public class SecurityConfig {
+
     private final CustomUserDetailsService userDetailsService;
 
     public SecurityConfig(CustomUserDetailsService userDetailsService) {
@@ -52,6 +55,8 @@ public class SecurityConfig {
                 .csrf(csrf -> csrf.disable())
 
                 .authorizeHttpRequests(auth -> auth
+
+                        // Публични клиентски страници
                         .requestMatchers(
                                 "/",
                                 "/login",
@@ -60,15 +65,25 @@ public class SecurityConfig {
                                 "/cart",
                                 "/cart/**",
                                 "/order-success",
+                                "/reservation",
+                                "/reservation-success",
                                 "/access-denied",
                                 "/css/**",
                                 "/js/**",
                                 "/images/**"
                         ).permitAll()
+
+                        // Публични действия на клиентите
                         .requestMatchers(
                                 HttpMethod.POST,
+                                "/reservation/submit",
+                                "/cart/add",
+                                "/cart/remove",
+                                "/cart/submit",
                                 "/restaurant/reservations"
                         ).permitAll()
+
+                        // Всички останали адреси изискват вход
                         .anyRequest().authenticated()
                 )
 

@@ -1,14 +1,13 @@
 
 package bg.tu_varna.ii.restaurantmanager.controller.page_controllers;
 
+import bg.tu_varna.ii.restaurantmanager.exception.BusinessRuleException;
 import bg.tu_varna.ii.restaurantmanager.model.dto.response.OrderResponseDto;
 import bg.tu_varna.ii.restaurantmanager.model.dto.response.UserResponseDto;
-import bg.tu_varna.ii.restaurantmanager.service.CategoryService;
-import bg.tu_varna.ii.restaurantmanager.service.DishService;
-import bg.tu_varna.ii.restaurantmanager.service.OrderService;
-import bg.tu_varna.ii.restaurantmanager.service.TableService;
-import bg.tu_varna.ii.restaurantmanager.service.UserService;
-
+import bg.tu_varna.ii.restaurantmanager.model.entity.functionality.ReservationStatus;
+import bg.tu_varna.ii.restaurantmanager.model.entity.functionality.TableStatus;
+import bg.tu_varna.ii.restaurantmanager.service.*;
+import jakarta.servlet.http.HttpSession;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -23,19 +22,22 @@ public class PageController {
     private final CategoryService categoryService;
     private final OrderService orderService;
     private final UserService userService;
+    private final ReservationService reservationService;
 
     public PageController(
             TableService tableService,
             DishService dishService,
             CategoryService categoryService,
             OrderService orderService,
-            UserService userService) {
+            UserService userService,
+            ReservationService reservationService) {
 
         this.tableService = tableService;
         this.dishService = dishService;
         this.categoryService = categoryService;
         this.orderService = orderService;
         this.userService = userService;
+        this.reservationService = reservationService;
     }
 
     @GetMapping("/")
@@ -68,7 +70,34 @@ public class PageController {
     }
 
     @GetMapping("/menu")
-    public String menuPage(@RequestParam Long tableId, Model model) {
+    public String menuPage(
+            @RequestParam Long tableId,
+            HttpSession session,
+            Model model) {
+
+        var table = tableService.getTableById(tableId);
+
+        if (!table.isActive()) {
+            throw new BusinessRuleException("Масата не е активна.");
+        }
+
+        // Свободните маси са достъпни за всички клиенти.
+        boolean isAvailable = table.getStatus() == TableStatus.AVAILABLE;
+
+        // Проверка за клиент със собствена резервация.
+        boolean hasSeatedReservation = false;
+
+        Object reservationIdObject = session.getAttribute("customerReservationId");
+
+        if (reservationIdObject instanceof Long reservationId) {
+            var reservation = reservationService.getReservationById(reservationId);
+            hasSeatedReservation = reservation.getTable().getId().equals(tableId) && reservation.getStatus() == ReservationStatus.SEATED;
+        }
+
+        if (!isAvailable && !hasSeatedReservation) {
+            throw new BusinessRuleException("Нямате право да поръчвате от тази маса.");
+        }
+
         model.addAttribute("dishes", dishService.getAllDishes());
         model.addAttribute("categories", categoryService.getCategoriesByStatus(true));
         model.addAttribute("tableId", tableId);

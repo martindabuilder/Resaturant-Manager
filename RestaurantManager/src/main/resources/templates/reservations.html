@@ -1,12 +1,15 @@
-
 <!DOCTYPE html>
-<html lang="bg" xmlns:th="http://www.thymeleaf.org">
+<html lang="bg"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Резервации - Restaurant Manager</title>
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
+
 <body>
 
 <main>
@@ -28,11 +31,13 @@
             <th>Начало</th>
             <th>Край</th>
             <th>Статус</th>
+            <th>Действия</th>
         </tr>
         </thead>
 
         <tbody>
         <tr th:each="reservation : ${reservations}">
+
             <td th:text="${reservation.id}"></td>
             <td th:text="${reservation.customerName}"></td>
             <td th:text="${reservation.phoneNumber}"></td>
@@ -41,6 +46,57 @@
             <td th:text="${reservation.startTime}"></td>
             <td th:text="${reservation.endTime}"></td>
             <td th:text="${reservation.status}"></td>
+
+            <td>
+
+                <!-- PENDING: ADMIN and MANAGER -->
+                <div th:if="${reservation.status.name() == 'PENDING'}"
+                     sec:authorize="hasAnyRole('ADMIN', 'MANAGER')">
+
+                    <form th:action="@{/reservations/{id}/confirm(id=${reservation.id})}"
+                          method="post">
+                        <button type="submit">Потвърди</button>
+                    </form>
+
+                    <form th:action="@{/reservations/{id}/cancel(id=${reservation.id})}"
+                          method="post">
+                        <button type="submit">Откажи</button>
+                    </form>
+
+                </div>
+
+                <!-- CONFIRMED: mark customer as arrived -->
+                <div th:if="${reservation.status.name() == 'CONFIRMED'}"
+                     sec:authorize="hasAnyRole('ADMIN', 'MANAGER', 'WAITER')">
+
+                    <form th:action="@{/reservations/{id}/seat(id=${reservation.id})}"
+                          method="post">
+                        <button type="submit">Клиентът пристигна</button>
+                    </form>
+
+                </div>
+
+                <!-- SEATED: complete reservation -->
+                <div th:if="${reservation.status.name() == 'SEATED'}"
+                     sec:authorize="hasAnyRole('ADMIN', 'MANAGER', 'WAITER')">
+
+                    <form th:action="@{/reservations/{id}/complete(id=${reservation.id})}"
+                          method="post">
+                        <button type="submit">Приключи обслужването</button>
+                    </form>
+
+                </div>
+
+                <!-- Final statuses -->
+                <span th:if="${reservation.status.name() == 'COMPLETED'}">
+                    Обслужването е приключило
+                </span>
+
+                <span th:if="${reservation.status.name() == 'CANCELLED'}">
+                    Резервацията е отказана
+                </span>
+
+            </td>
         </tr>
         </tbody>
     </table>
@@ -48,6 +104,7 @@
     <p>
         <a th:href="@{/dashboard}">Назад към таблото</a>
     </p>
+
 </main>
 
 </body>

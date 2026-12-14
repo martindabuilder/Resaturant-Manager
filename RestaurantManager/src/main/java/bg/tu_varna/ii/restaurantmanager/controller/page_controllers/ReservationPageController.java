@@ -1,7 +1,9 @@
 package bg.tu_varna.ii.restaurantmanager.controller.page_controllers;
-import bg.tu_varna.ii.restaurantmanager.model.dto.response.CategoryResponseDto;
-import bg.tu_varna.ii.restaurantmanager.service.CategoryService;
+import bg.tu_varna.ii.restaurantmanager.model.entity.functionality.ReservationStatus;
 import bg.tu_varna.ii.restaurantmanager.service.ReservationService;
+import bg.tu_varna.ii.restaurantmanager.service.TableService;
+import jakarta.servlet.http.HttpSession;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -9,17 +11,78 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+
+import java.time.LocalDateTime;
 
 @Controller
 public class ReservationPageController {
-
     private final ReservationService reservationService;
+    private final TableService tableService;
 
-    public ReservationPageController(ReservationService reservationService) {
+    public ReservationPageController(ReservationService reservationService, TableService tableService) {
         this.reservationService = reservationService;
+        this.tableService = tableService;
     }
 
+    // Public customer reservation form
+    @GetMapping("/reservation")
+    public String reservationForm(Model model) {
+        model.addAttribute("tables", tableService.getAvailableTables());
+        return "reservation-form";
+    }
+
+    // Submit reservation
+    @PostMapping("/reservation/submit")
+    public String submitReservation(
+            @RequestParam Long tableId,
+            @RequestParam String customerName,
+            @RequestParam String phoneNumber,
+            @RequestParam Integer guestCount,
+            @RequestParam
+            @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
+            LocalDateTime startTime,
+            @RequestParam
+            @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
+            LocalDateTime endTime,
+            HttpSession session) {
+
+        var reservation = reservationService.createReservation(
+                tableId,
+                customerName,
+                phoneNumber,
+                guestCount,
+                startTime,
+                endTime
+        );
+
+        session.setAttribute("customerReservationId", reservation.getId());
+
+        return "redirect:/reservation-success";
+    }
+
+    // Reservation confirmation page
+    @GetMapping("/reservation-success")
+    public String reservationSuccess(HttpSession session, Model model) {
+
+        Object reservationIdObject =
+                session.getAttribute("customerReservationId");
+
+        if (reservationIdObject instanceof Long reservationId) {
+
+            var reservation =
+                    reservationService.getReservationById(reservationId);
+
+            model.addAttribute("reservation", reservation);
+            model.addAttribute("reservationId", reservationId);
+            model.addAttribute("reservationStatus", reservation.getStatus().name());
+            model.addAttribute("tableId", reservation.getTable().getId());
+            model.addAttribute("tableNumber", reservation.getTable().getTableNumber());
+        }
+
+        return "reservation-success";
+    }
+
+    // Staff reservation list
     @GetMapping("/reservations")
     public String reservationsPage(Model model) {
         model.addAttribute("reservations", reservationService.getAllReservationDtos());
@@ -27,66 +90,36 @@ public class ReservationPageController {
         return "reservations";
     }
 
-    @Controller
-    public static class CategoryPageController {
-
-        private final CategoryService categoryService;
-
-        public CategoryPageController(CategoryService categoryService) {
-            this.categoryService = categoryService;
-        }
-
-        @GetMapping("/categories")
-        @PreAuthorize("hasAnyRole('ADMIN', 'MANAGER', 'WAITER', 'CHEF')")
-        public String categoriesPage(@RequestParam(required = false) String name, @RequestParam(required = false) Boolean activeFilter, Model model) {
-
-            var categories = categoryService.getAllCategories().stream()
-                    .map(CategoryResponseDto::new)
-                    .filter(category -> name == null || name.isBlank()
-                            || category.getName().toLowerCase()
-                            .contains(name.toLowerCase()))
-                    .filter(category -> activeFilter == null
-                            || category.isActive() == activeFilter)
-                    .toList();
-
-            model.addAttribute("categories", categories);
-            model.addAttribute("name", name);
-            model.addAttribute("activeFilter", activeFilter);
-
-            return "categories";
-        }
-
-        @PostMapping("/categories/create")
-        @PreAuthorize("hasAnyRole('ADMIN', 'MANAGER')")
-        public String createCategory(@RequestParam String name, @RequestParam(required = false) String description, RedirectAttributes redirectAttributes) {
-            categoryService.createCategory(name, description);redirectAttributes.addFlashAttribute("successMessage", "Категорията беше създадена успешно.");
-
-            return "redirect:/categories";
-        }
-
-        @PostMapping("/categories/{id}/update")
-        @PreAuthorize("hasAnyRole('ADMIN', 'MANAGER')")
-        public String updateCategory(@PathVariable Long id, @RequestParam String name, @RequestParam(required = false) String description, RedirectAttributes redirectAttributes) {
-            categoryService.updateCategory(id, name, description);
-            redirectAttributes.addFlashAttribute("successMessage", "Категорията беше редактирана успешно.");
-
-            return "redirect:/categories";
-        }
-
-        @PostMapping("/categories/{id}/activate")
-        @PreAuthorize("hasAnyRole('ADMIN', 'MANAGER')")
-        public String activateCategory(@PathVariable Long id, RedirectAttributes redirectAttributes) {
-            categoryService.activateCategory(id);redirectAttributes.addFlashAttribute("successMessage", "Категорията беше активирана успешно.");
-
-            return "redirect:/categories";
-        }
-
-        @PostMapping("/categories/{id}/deactivate")
-        @PreAuthorize("hasAnyRole('ADMIN', 'MANAGER')")
-        public String deactivateCategory(@PathVariable Long id, RedirectAttributes redirectAttributes) {
-            categoryService.deactivateCategory(id);redirectAttributes.addFlashAttribute("successMessage", "Категорията беше деактивирана успешно.");
-
-            return "redirect:/categories";
-        }
+    // ADMIN and MANAGER confirm a reservation
+    @PostMapping("/reservations/{id}/confirm")
+    @PreAuthorize("hasAnyRole('ADMIN', 'MANAGER')")
+    public String confirmReservation(@PathVariable Long id) {
+        reservationService.updateReservationStatus(id, ReservationStatus.CONFIRMED);
+        return "redirect:/reservations";
     }
+
+    // ADMIN and MANAGER cancel a reservation
+    @PostMapping("/reservations/{id}/cancel")
+    @PreAuthorize("hasAnyRole('ADMIN', 'MANAGER')")
+    public String cancelReservation(@PathVariable Long id) {
+        reservationService.updateReservationStatus(id, ReservationStatus.CANCELLED);
+        return "redirect:/reservations";
+    }
+
+    // Staff marks that the customer has arrived
+    @PostMapping("/reservations/{id}/seat")
+    @PreAuthorize("hasAnyRole('ADMIN', 'MANAGER', 'WAITER')")
+    public String seatReservation(@PathVariable Long id) {
+        reservationService.updateReservationStatus(id, ReservationStatus.SEATED);
+        return "redirect:/reservations";
+    }
+
+    // Staff completes the reservation
+    @PostMapping("/reservations/{id}/complete")
+    @PreAuthorize("hasAnyRole('ADMIN', 'MANAGER', 'WAITER')")
+    public String completeReservation(@PathVariable Long id) {
+        reservationService.updateReservationStatus(id, ReservationStatus.COMPLETED);
+        return "redirect:/reservations";
+    }
+
 }

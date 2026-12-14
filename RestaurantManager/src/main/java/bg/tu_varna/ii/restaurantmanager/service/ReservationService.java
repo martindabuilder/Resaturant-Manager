@@ -87,8 +87,7 @@ public class ReservationService {
     // Gets a reservation by ID
     @Transactional(readOnly = true)
     public Reservation getReservationById(Long id) {
-        return reservationRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Reservation not found."));
+        return reservationRepository.findWithTableById(id).orElseThrow(() -> new ResourceNotFoundException("Reservation not found with id: " + id));
     }
 
     // Gets reservations by table

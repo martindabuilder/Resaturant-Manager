@@ -1,0 +1,53 @@
+
+<!DOCTYPE html>
+<html lang="bg" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Успешна резервация</title>
+</head>
+<body>
+
+<h1>Резервацията е изпратена успешно!</h1>
+
+<p>Благодарим Ви!</p>
+
+<div th:if="${reservationId != null}">
+    <p>
+        Номер на резервацията:
+        <strong th:text="${reservationId}"></strong>
+    </p>
+
+    <p>
+        Статус:
+        <strong th:text="${reservationStatus}"></strong>
+    </p>
+
+    <div th:if="${reservationStatus == 'PENDING'}">
+        <p>Очаквайте потвърждение от ресторанта.</p>
+    </div>
+
+    <div th:if="${reservationStatus == 'CONFIRMED'}">
+        <p>Резервацията Ви е потвърдена. Очакваме Ви!</p>
+    </div>
+
+    <div th:if="${reservationStatus == 'SEATED'}">
+        <p>Настанени сте! Вече можете да направите поръчка.</p>
+
+        <a th:href="@{/menu(tableId=${tableId})}">
+            <button type="button">Отвори менюто</button>
+        </a>
+    </div>
+
+    <div th:if="${reservationStatus == 'CANCELLED'}">
+        <p>Резервацията е отказана или отменена.</p>
+    </div>
+
+    <div th:if="${reservationStatus == 'COMPLETED'}">
+        <p>Резервацията е приключила.</p>
+    </div>
+</div>
+
+<a th:href="@{/}">Към началната страница</a>
+
+</body>
+</html>

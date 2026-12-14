@@ -376,4 +376,74 @@ public class OrderService {
 
         return getOrderById(order.getId());
     }
+
+
+    // Creates an order for a customer with a seated reservation
+    public RestaurantOrder createCustomerOrderForReservation(
+            Long tableId,
+            Long reservationId) {
+
+        Reservation reservation = reservationRepository
+                .findWithTableById(reservationId)
+                .orElseThrow(() ->
+                        new ResourceNotFoundException("Reservation not found."));
+
+        if (reservation.getStatus() != ReservationStatus.SEATED) {
+            throw new BusinessRuleException(
+                    "The reservation must have SEATED status."
+            );
+        }
+
+        if (!reservation.getTable().getId().equals(tableId)) {
+            throw new BusinessRuleException(
+                    "The reservation does not belong to this table."
+            );
+        }
+
+        RestaurantTable table = tableRepository.findById(tableId)
+                .orElseThrow(() ->
+                        new ResourceNotFoundException("Table not found."));
+
+        if (!table.isActive()) {
+            throw new BusinessRuleException("This table is inactive.");
+        }
+
+        if (table.getStatus() != TableStatus.OCCUPIED) {
+            throw new BusinessRuleException(
+                    "The reserved table is not occupied."
+            );
+        }
+
+        User waiter = userRepository
+                .findFirstByRoleAndEnabledTrueOrderByIdAsc(Role.WAITER)
+                .orElseThrow(() ->
+                        new BusinessRuleException(
+                                "There are no active waiters available."
+                        ));
+
+        RestaurantOrder order = new RestaurantOrder(table, waiter);
+
+        return orderRepository.save(order);
+    }
+
+    // Submits a complete order for a customer with a seated reservation
+    public RestaurantOrder submitCustomerOrderForReservation(
+            Long tableId,
+            Long reservationId,
+            Map<Long, Integer> cartItems) {
+
+        if (cartItems == null || cartItems.isEmpty()) {
+            throw new BusinessRuleException("The cart is empty.");
+        }
+
+        RestaurantOrder order =
+                createCustomerOrderForReservation(tableId, reservationId);
+
+        for (Map.Entry<Long, Integer> entry : cartItems.entrySet()) {
+            addItem(order.getId(), entry.getKey(), entry.getValue());
+        }
+
+        return getOrderById(order.getId());
+    }
+
 }
