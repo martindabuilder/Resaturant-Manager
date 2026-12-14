@@ -114,4 +114,8 @@ public class BillService {
     public Bill getBillByOrder(Long orderId) {
         return billRepository.findByOrder_Id(orderId).orElseThrow(() -> new BusinessRuleException("Bill not found for this order."));
     }
+
+    public Bill getOrCreateBill(Long orderId) {
+        return billRepository.findByOrder_Id(orderId).orElseGet(() -> createBill(orderId));
+    }
 }

@@ -184,6 +184,7 @@ public class OrderService {
 
     // update the status of an individual item from the order
     // only available to users with the CHEF role
+
     private void updateOrderStatus(RestaurantOrder order) {
         List<OrderItem> items = order.getItems();
 
@@ -192,15 +193,29 @@ public class OrderService {
             return;
         }
 
-        List<OrderItem> activeItems = items.stream().filter(item -> item.getStatus() != OrderItemStatus.CANCELLED).toList();
+        List<OrderItem> activeItems = items.stream()
+                .filter(item -> item.getStatus() != OrderItemStatus.CANCELLED)
+                .toList();
 
         if (activeItems.isEmpty()) {
             order.setStatus(OrderStatus.CANCELLED);
             return;
         }
 
-        // Всички ястия са готови или вече сервирани.
-        boolean allReady = activeItems.stream().allMatch(item -> item.getStatus() == OrderItemStatus.READY || item.getStatus() == OrderItemStatus.SERVED);
+        // Всички ястия са сервирани.
+        boolean allServed = activeItems.stream()
+                .allMatch(item -> item.getStatus() == OrderItemStatus.SERVED);
+
+        if (allServed) {
+            order.setStatus(OrderStatus.SERVED);
+            return;
+        }
+
+        // Всички ястия са готови или сервирани.
+        boolean allReady = activeItems.stream()
+                .allMatch(item ->
+                        item.getStatus() == OrderItemStatus.READY ||
+                                item.getStatus() == OrderItemStatus.SERVED);
 
         if (allReady) {
             order.setStatus(OrderStatus.READY);
@@ -221,6 +236,7 @@ public class OrderService {
             order.setStatus(OrderStatus.OPEN);
         }
     }
+
 
 
     // updates the status of an item from the menu, used by the chef

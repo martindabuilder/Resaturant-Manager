@@ -35,11 +35,7 @@ public class CustomerPaymentController {
             throw new BusinessRuleException("Плащането е възможно след сервиране на всички ястия.");
         }
 
-        var bill = billService.getBillByOrder(orderId);
-
-        if (bill == null) {
-            bill = billService.createBill(orderId);
-        }
+        var bill = billService.getOrCreateBill(orderId);
 
         model.addAttribute("orderId", orderId);
         model.addAttribute("bill", bill);
@@ -59,11 +55,7 @@ public class CustomerPaymentController {
             throw new BusinessRuleException("Плащането е възможно след сервиране на всички ястия.");
         }
 
-        var bill = billService.getBillByOrder(orderId);
-
-        if (bill == null) {
-            bill = billService.createBill(orderId);
-        }
+        var bill = billService.getOrCreateBill(orderId);
 
         var payment = paymentService.createPayment(bill.getId(), method);
         paymentService.markPaymentAsPaid(payment.getId());
