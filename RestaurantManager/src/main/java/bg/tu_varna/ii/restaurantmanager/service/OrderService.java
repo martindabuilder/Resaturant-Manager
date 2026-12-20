@@ -21,11 +21,12 @@ public class OrderService {
     private final UserRepository userRepository;
     private final DishRepository dishRepository;
     private final ReservationRepository reservationRepository;
+    private final ShiftRepository shiftRepository;
 
     // used for the notifications once an order is ready
     private final NotificationService notificationService;
 
-    public OrderService(OrderRepository orderRepository, OrderItemRepository orderItemRepository, TableRepository tableRepository, UserRepository userRepository, DishRepository dishRepository, ReservationRepository reservationRepository, NotificationService notificationService) {
+    public OrderService(OrderRepository orderRepository, OrderItemRepository orderItemRepository, TableRepository tableRepository, UserRepository userRepository, DishRepository dishRepository, ReservationRepository reservationRepository, NotificationService notificationService, ShiftRepository shiftRepository) {
         this.orderRepository = orderRepository;
         this.orderItemRepository = orderItemRepository;
         this.tableRepository = tableRepository;
@@ -33,6 +34,7 @@ public class OrderService {
         this.dishRepository = dishRepository;
         this.reservationRepository = reservationRepository;
         this.notificationService = notificationService;
+        this.shiftRepository = shiftRepository;
     }
 
     // create a new order
@@ -345,6 +347,53 @@ public class OrderService {
         }
     }
 
+    // Избира сервитьор от текущата смяна с най-малко активни поръчки
+    private User findWaiterForCurrentShift() {
+
+        List<Shift> activeShifts = shiftRepository.findActiveShifts(
+                java.time.LocalDateTime.now(),
+                Role.WAITER
+        );
+
+        Map<Long, User> waiters = new java.util.LinkedHashMap<>();
+
+        for (Shift shift : activeShifts) {
+            for (User waiter : shift.getWaiters()) {
+                if (waiter.isEnabled() && waiter.getRole() == Role.WAITER) {
+                    waiters.putIfAbsent(waiter.getId(), waiter);
+                }
+            }
+        }
+
+        if (waiters.isEmpty()) {
+            throw new BusinessRuleException(
+                    "There are no active waiters on the current shift."
+            );
+        }
+
+        List<OrderStatus> activeStatuses = List.of(
+                OrderStatus.OPEN,
+                OrderStatus.IN_PROGRESS,
+                OrderStatus.READY,
+                OrderStatus.SERVED
+        );
+
+        return waiters.values().stream()
+                .min(
+                        java.util.Comparator
+                                .comparingLong((User waiter) ->
+                                        orderRepository.countByWaiter_IdAndStatusIn(
+                                                waiter.getId(),
+                                                activeStatuses
+                                        )
+                                )
+                                .thenComparing(User::getId)
+                )
+                .orElseThrow(() -> new BusinessRuleException(
+                        "There are no active waiters on the current shift."
+                ));
+    }
+
     // creates an order for a public customer and automatically assigns a waiter
     public RestaurantOrder createCustomerOrder(Long tableId) {
         RestaurantTable table = tableRepository.findById(tableId).orElseThrow(() -> new ResourceNotFoundException("Table not found."));
@@ -365,7 +414,7 @@ public class OrderService {
             throw new BusinessRuleException("This table has an active reservation.");
         }
 
-        User waiter = userRepository.findFirstByRoleAndEnabledTrueOrderByIdAsc(Role.WAITER).orElseThrow(() -> new BusinessRuleException("There are no active waiters available."));
+        User waiter = findWaiterForCurrentShift();
 
         RestaurantOrder order = new RestaurantOrder(table, waiter);
 
@@ -421,7 +470,7 @@ public class OrderService {
             throw new BusinessRuleException("The reserved table is not occupied.");
         }
 
-        User waiter = userRepository.findFirstByRoleAndEnabledTrueOrderByIdAsc(Role.WAITER).orElseThrow(() -> new BusinessRuleException("There are no active waiters available."));
+        User waiter = findWaiterForCurrentShift();
         RestaurantOrder order = new RestaurantOrder(table, waiter);
 
         return orderRepository.save(order);

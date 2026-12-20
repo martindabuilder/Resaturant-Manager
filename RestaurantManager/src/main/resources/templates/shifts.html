@@ -1,0 +1,144 @@
+
+<!DOCTYPE html>
+<html lang="bg"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Управление на смени</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+<main>
+
+    <h1>Управление на смени</h1>
+
+    <p>
+        <a th:href="@{/dashboard}">← Обратно към таблото</a>
+    </p>
+
+    <hr>
+
+    <p th:if="${success}"
+       th:text="${success}"
+       class="available-status">
+    </p>
+
+    <p th:if="${error}"
+       th:text="${error}"
+       class="unavailable-status">
+    </p>
+
+    <h2>Назначаване на нова смяна</h2>
+
+    <form th:action="@{/shifts/create}" method="post">
+
+        <p>
+            <label>Сервитьори:</label><br>
+
+            <select name="waiterIds" multiple required size="5">
+                <option th:each="waiter : ${waiters}"
+                        th:value="${waiter.id}"
+                        th:text="${waiter.firstName + ' ' + waiter.lastName + ' (' + waiter.username + ')'}">
+                </option>
+            </select>
+
+            <br>
+            <small>
+                Можеш да избереш няколко сервитьори.
+                Задръж Ctrl (или Command на Mac), докато избираш.
+            </small>
+        </p>
+
+        <p>
+            <label>Начало на смяната:</label><br>
+            <input type="datetime-local"
+                   name="startTime"
+                   required>
+        </p>
+
+        <p>
+            <label>Край на смяната:</label><br>
+            <input type="datetime-local"
+                   name="endTime"
+                   required>
+        </p>
+
+        <button type="submit">Назначи смяна</button>
+
+    </form>
+
+    <hr>
+
+    <h2>Списък със създадени смени</h2>
+
+    <p th:if="${#lists.isEmpty(shifts)}">
+        Все още няма създадени смени.
+    </p>
+
+    <table th:unless="${#lists.isEmpty(shifts)}">
+
+        <thead>
+        <tr>
+            <th>№ смяна</th>
+            <th>Сервитьори</th>
+            <th>Потребителски имена</th>
+            <th>Начало</th>
+            <th>Край</th>
+            <th>Създадена на</th>
+            <th>Действия</th>
+        </tr>
+        </thead>
+
+        <tbody>
+
+        <tr th:each="shift : ${shifts}">
+
+            <td th:text="${shift.id}"></td>
+
+            <td>
+                <span th:each="waiter, iterStat : ${shift.waiters}">
+                    <span th:text="${waiter.firstName + ' ' + waiter.lastName}"></span>
+                    <span th:if="${!iterStat.last}">, </span>
+                </span>
+            </td>
+
+            <td>
+                <span th:each="waiter, iterStat : ${shift.waiters}">
+                    <span th:text="${waiter.username}"></span>
+                    <span th:if="${!iterStat.last}">, </span>
+                </span>
+            </td>
+
+            <td th:text="${shift.startTime}"></td>
+
+            <td th:text="${shift.endTime}"></td>
+
+            <td th:text="${shift.createdAt}"></td>
+
+            <td>
+                <form th:action="@{/shifts/delete}" method="post">
+
+                    <input type="hidden"
+                           name="shiftId"
+                           th:value="${shift.id}">
+
+                    <button type="submit"
+                            onclick="return confirm('Сигурни ли сте, че искате да изтриете тази смяна?')">
+                        Изтрий
+                    </button>
+
+                </form>
+            </td>
+
+        </tr>
+
+        </tbody>
+
+    </table>
+
+</main>
+</body>
+</html>

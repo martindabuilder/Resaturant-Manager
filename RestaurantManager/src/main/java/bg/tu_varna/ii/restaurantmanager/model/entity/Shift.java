@@ -1,7 +1,11 @@
+
 package bg.tu_varna.ii.restaurantmanager.model.entity;
 
 import jakarta.persistence.*;
+
 import java.time.LocalDateTime;
+import java.util.LinkedHashSet;
+import java.util.Set;
 
 @Entity
 @Table(name = "shifts")
@@ -17,20 +21,23 @@ public class Shift {
     @Column(nullable = false)
     private LocalDateTime endTime;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "waiter_id", nullable = false)
-    private User waiter;
+    @ManyToMany(fetch = FetchType.LAZY)
+    @JoinTable(
+            name = "shift_waiters",
+            joinColumns = @JoinColumn(name = "shift_id"),
+            inverseJoinColumns = @JoinColumn(name = "waiter_id")
+    )
+    private Set<User> waiters = new LinkedHashSet<>();
 
     @Column(nullable = false, updatable = false)
     private LocalDateTime createdAt;
 
-    protected Shift() {
-    }
+    protected Shift() {}
 
-    public Shift (LocalDateTime startTime, LocalDateTime endTime, User waiter) {
+    public Shift(LocalDateTime startTime, LocalDateTime endTime, Set<User> waiters) {
         this.startTime = startTime;
         this.endTime = endTime;
-        this.waiter = waiter;
+        this.waiters = new LinkedHashSet<>(waiters);
     }
 
     @PrePersist
@@ -48,9 +55,9 @@ public class Shift {
 
     public void setEndTime(LocalDateTime endTime) {this.endTime = endTime;}
 
-    public User getWaiter() {return waiter;}
-    public void setWaiter(User waiter) {this.waiter = waiter;}
+    public Set<User> getWaiters() {return waiters;}
+
+    public void setWaiters(Set<User> waiters) {this.waiters = new LinkedHashSet<>(waiters);}
 
     public LocalDateTime getCreatedAt() {return createdAt;}
-
 }

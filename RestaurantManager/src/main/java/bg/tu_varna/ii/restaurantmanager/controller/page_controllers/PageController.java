@@ -3,7 +3,6 @@ package bg.tu_varna.ii.restaurantmanager.controller.page_controllers;
 
 import bg.tu_varna.ii.restaurantmanager.exception.BusinessRuleException;
 import bg.tu_varna.ii.restaurantmanager.model.dto.response.OrderResponseDto;
-import bg.tu_varna.ii.restaurantmanager.model.dto.response.UserResponseDto;
 import bg.tu_varna.ii.restaurantmanager.model.entity.functionality.OrderItemStatus;
 import bg.tu_varna.ii.restaurantmanager.model.entity.functionality.ReservationStatus;
 import bg.tu_varna.ii.restaurantmanager.model.entity.functionality.TableStatus;

@@ -1,36 +1,63 @@
 package bg.tu_varna.ii.restaurantmanager.model.dto.response;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 public class ShiftResponseDto {
+
     private final Long id;
     private final LocalDateTime startTime;
     private final LocalDateTime endTime;
 
-    // waiter specific returns
-    private final Long waiterId;
-    private final String waiterUsername;
-    private final String waiterFirstName;
-    private final String waiterLastName;
+    private final List<Long> waiterIds;
+    private final List<String> waiterUsernames;
+    private final List<String> waiterNames;
+
     private final LocalDateTime createdAt;
 
-    public ShiftResponseDto(Long id, LocalDateTime startTime, LocalDateTime endTime, Long waiterId, String waiterUsername, String waiterFirstName, String waiterLastName, LocalDateTime createdAt) {
+    public ShiftResponseDto(
+            Long id,
+            LocalDateTime startTime,
+            LocalDateTime endTime,
+            List<Long> waiterIds,
+            List<String> waiterUsernames,
+            List<String> waiterNames,
+            LocalDateTime createdAt
+    ) {
         this.id = id;
         this.startTime = startTime;
         this.endTime = endTime;
-        this.waiterId = waiterId;
-        this.waiterUsername = waiterUsername;
-        this.waiterFirstName = waiterFirstName;
-        this.waiterLastName = waiterLastName;
+        this.waiterIds = waiterIds;
+        this.waiterUsernames = waiterUsernames;
+        this.waiterNames = waiterNames;
         this.createdAt = createdAt;
     }
 
-    public Long getId() {return id;}
-    public LocalDateTime getEndTime() {return endTime;}
-    public Long getWaiterId() {return waiterId;}
-    public String getWaiterUsername() {return waiterUsername;}
-    public String getWaiterFirstName() {return waiterFirstName;}
-    public String getWaiterLastName() {return waiterLastName;}
-    public LocalDateTime getCreatedAt() {return createdAt;}
-    public LocalDateTime getStartTime() {return startTime;}
+    public Long getId() {
+        return id;
+    }
+
+    public LocalDateTime getStartTime() {
+        return startTime;
+    }
+
+    public LocalDateTime getEndTime() {
+        return endTime;
+    }
+
+    public List<Long> getWaiterIds() {
+        return waiterIds;
+    }
+
+    public List<String> getWaiterUsernames() {
+        return waiterUsernames;
+    }
+
+    public List<String> getWaiterNames() {
+        return waiterNames;
+    }
+
+    public LocalDateTime getCreatedAt() {
+        return createdAt;
+    }
 }

@@ -115,11 +115,12 @@ public interface ReportRepository extends JpaRepository<RestaurantOrder, Long> {
     );
 
     // revenue by waiter shift
+
     @Query("""
         SELECT new bg.tu_varna.ii.restaurantmanager.model.dto.response.reports.ShiftRevenueReportDto(
             s.id,
-            s.waiter.id,
-            CONCAT(s.waiter.firstName, ' ', s.waiter.lastName),
+            w.id,
+            CONCAT(w.firstName, ' ', w.lastName),
             s.startTime,
             s.endTime,
             COUNT(DISTINCT o.id),
@@ -129,14 +130,14 @@ public interface ReportRepository extends JpaRepository<RestaurantOrder, Long> {
         JOIN p.bill b
         JOIN b.order o,
              Shift s
-        WHERE o.waiter.id = s.waiter.id
+        JOIN s.waiters w
+        WHERE o.waiter.id = w.id
         AND p.status = :paidStatus
         AND p.paidAt >= s.startTime
         AND p.paidAt < s.endTime
         AND p.paidAt >= :startDate
         AND p.paidAt <= :endDate
-        GROUP BY s.id, s.waiter.id,
-                 s.waiter.firstName, s.waiter.lastName,
+        GROUP BY s.id, w.id, w.firstName, w.lastName,
                  s.startTime, s.endTime
         ORDER BY s.startTime
         """)
@@ -145,6 +146,7 @@ public interface ReportRepository extends JpaRepository<RestaurantOrder, Long> {
             @Param("startDate") LocalDateTime startDate,
             @Param("endDate") LocalDateTime endDate
     );
+
 
     // revenue by the payment method
     @Query("""

@@ -40,4 +40,5 @@ public interface OrderRepository extends JpaRepository<RestaurantOrder, Long> {
     List<RestaurantOrder> findByWaiter_Id(Long waiterId);
 
     boolean existsByTable_IdAndStatusIn(Long tableId, List<OrderStatus> statuses);
+    long countByWaiter_IdAndStatusIn(Long waiterId, List<OrderStatus> statuses);
 }
