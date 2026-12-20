@@ -1,0 +1,264 @@
+
+<!DOCTYPE html>
+<html lang="bg"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Справки и отчети</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+<main>
+
+    <h1>Справки и отчети</h1>
+
+    <p>
+        <a th:href="@{/dashboard}">← Обратно към таблото</a>
+    </p>
+
+    <hr>
+
+    <h2>Избор на период</h2>
+
+    <form th:action="@{/reports}" method="get">
+
+        <p>
+            <label>Начална дата:</label><br>
+            <input type="date" name="startDate"
+                   th:value="${startDate}" required>
+        </p>
+
+        <p>
+            <label>Крайна дата:</label><br>
+            <input type="date" name="endDate"
+                   th:value="${endDate}" required>
+        </p>
+
+        <button type="submit">Генерирай отчети</button>
+
+    </form>
+
+    <p th:if="${error}" th:text="${error}" class="unavailable-status"></p>
+
+    <div th:unless="${error}">
+
+        <hr>
+
+        <h2>1. Текущи поръчки</h2>
+
+        <p th:if="${#lists.isEmpty(currentOrders)}">
+            Няма текущи поръчки за избрания период.
+        </p>
+
+        <table th:unless="${#lists.isEmpty(currentOrders)}">
+            <thead>
+            <tr>
+                <th>№ поръчка</th>
+                <th>Маса</th>
+                <th>Сервитьор</th>
+                <th>Статус</th>
+                <th>Дата</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="order : ${currentOrders}">
+                <td th:text="${order.orderId}"></td>
+                <td th:text="${order.tableNumber}"></td>
+                <td th:text="${order.waiterName}"></td>
+                <td th:text="${order.status}"></td>
+                <td th:text="${order.createdAt}"></td>
+            </tr>
+            </tbody>
+        </table>
+
+        <hr>
+
+        <h2>2. Заетост на масите</h2>
+
+        <p th:if="${#lists.isEmpty(tableOccupancy)}">
+            Няма активни маси.
+        </p>
+
+        <table th:unless="${#lists.isEmpty(tableOccupancy)}">
+            <thead>
+            <tr>
+                <th>№ маса</th>
+                <th>Капацитет</th>
+                <th>Статус</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="table : ${tableOccupancy}">
+                <td th:text="${table.tableNumber}"></td>
+                <td th:text="${table.capacity}"></td>
+                <td th:text="${table.status}"></td>
+            </tr>
+            </tbody>
+        </table>
+
+        <hr>
+
+        <h2>3. Продажби по ястия</h2>
+
+        <p th:if="${#lists.isEmpty(salesByDish)}">
+            Няма продажби за избрания период.
+        </p>
+
+        <table th:unless="${#lists.isEmpty(salesByDish)}">
+            <thead>
+            <tr>
+                <th>Ястие</th>
+                <th>Продадено количество</th>
+                <th>Общ приход</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="sale : ${salesByDish}">
+                <td th:text="${sale.dishName}"></td>
+                <td th:text="${sale.totalQuantity}"></td>
+                <td th:text="${sale.totalRevenue + ' лв.'}"></td>
+            </tr>
+            </tbody>
+        </table>
+
+        <hr>
+
+        <h2>4. Продажби по категории</h2>
+
+        <p th:if="${#lists.isEmpty(salesByCategory)}">
+            Няма продажби по категории за избрания период.
+        </p>
+
+        <table th:unless="${#lists.isEmpty(salesByCategory)}">
+            <thead>
+            <tr>
+                <th>Категория</th>
+                <th>Продадено количество</th>
+                <th>Общ приход</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="sale : ${salesByCategory}">
+                <td th:text="${sale.categoryName}"></td>
+                <td th:text="${sale.totalQuantity}"></td>
+                <td th:text="${sale.totalRevenue + ' лв.'}"></td>
+            </tr>
+            </tbody>
+        </table>
+
+        <hr>
+
+        <h2>5. Продажби по сервитьори</h2>
+
+        <p th:if="${#lists.isEmpty(salesByWaiter)}">
+            Няма продажби по сервитьори за избрания период.
+        </p>
+
+        <table th:unless="${#lists.isEmpty(salesByWaiter)}">
+            <thead>
+            <tr>
+                <th>Сервитьор</th>
+                <th>Брой поръчки</th>
+                <th>Продадено количество</th>
+                <th>Общ приход</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="sale : ${salesByWaiter}">
+                <td th:text="${sale.waiterName}"></td>
+                <td th:text="${sale.totalOrders}"></td>
+                <td th:text="${sale.totalQuantity}"></td>
+                <td th:text="${sale.totalRevenue + ' лв.'}"></td>
+            </tr>
+            </tbody>
+        </table>
+
+        <hr>
+
+        <h2>6. Приходи по методи на плащане</h2>
+
+        <p th:if="${#lists.isEmpty(revenueByPaymentMethod)}">
+            Няма плащания за избрания период.
+        </p>
+
+        <table th:unless="${#lists.isEmpty(revenueByPaymentMethod)}">
+            <thead>
+            <tr>
+                <th>Метод на плащане</th>
+                <th>Брой плащания</th>
+                <th>Общ приход</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="payment : ${revenueByPaymentMethod}">
+                <td th:text="${payment.paymentMethod}"></td>
+                <td th:text="${payment.totalPayments}"></td>
+                <td th:text="${payment.totalRevenue + ' лв.'}"></td>
+            </tr>
+            </tbody>
+        </table>
+
+        <hr>
+
+        <h2>7. Приходи по смени</h2>
+
+        <p th:if="${#lists.isEmpty(revenueByShift)}">
+            Няма приходи по смени за избрания период.
+        </p>
+
+        <table th:unless="${#lists.isEmpty(revenueByShift)}">
+            <thead>
+            <tr>
+                <th>Смяна №</th>
+                <th>Сервитьор</th>
+                <th>Начало</th>
+                <th>Край</th>
+                <th>Брой поръчки</th>
+                <th>Общ приход</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="shift : ${revenueByShift}">
+                <td th:text="${shift.shiftId}"></td>
+                <td th:text="${shift.waiterName}"></td>
+                <td th:text="${shift.startTime}"></td>
+                <td th:text="${shift.endTime}"></td>
+                <td th:text="${shift.totalOrders}"></td>
+                <td th:text="${shift.totalRevenue + ' лв.'}"></td>
+            </tr>
+            </tbody>
+        </table>
+
+        <hr>
+
+        <h2>8. Приложени отстъпки</h2>
+
+        <p th:if="${#lists.isEmpty(appliedDiscounts)}">
+            Няма приложени отстъпки за избрания период.
+        </p>
+
+        <table th:unless="${#lists.isEmpty(appliedDiscounts)}">
+            <thead>
+            <tr>
+                <th>Отстъпка</th>
+                <th>Брой приложения</th>
+                <th>Обща сума на отстъпките</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="discount : ${appliedDiscounts}">
+                <td th:text="${discount.discountName}"></td>
+                <td th:text="${discount.totalApplications}"></td>
+                <td th:text="${discount.totalDiscountAmount + ' лв.'}"></td>
+            </tr>
+            </tbody>
+        </table>
+
+    </div>
+
+</main>
+</body>
+</html>
