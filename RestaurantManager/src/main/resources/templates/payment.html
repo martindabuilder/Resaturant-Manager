@@ -15,7 +15,21 @@
         <strong th:text="${orderId}"></strong>
     </p>
 
-    <p>Обща сума:
+    <p>Първоначална сума:
+        <strong th:text="${bill.subtotalAmount} + ' лв.'"></strong>
+    </p>
+
+    <p th:if="${bill.discountAmount != null and bill.discountAmount.compareTo(T(java.math.BigDecimal).ZERO) > 0}">
+        Отстъпка:
+        <strong th:text="${bill.discountAmount} + ' лв.'"></strong>
+    </p>
+
+    <p th:if="${bill.discountName != null}">
+        Приложена отстъпка:
+        <strong th:text="${bill.discountName}"></strong>
+    </p>
+
+    <p>Крайна сума за плащане:
         <strong th:text="${bill.totalAmount} + ' лв.'"></strong>
     </p>
 

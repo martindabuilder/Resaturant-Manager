@@ -128,4 +128,13 @@ public class DiscountService {
         discount.setActive(false);
         return discountRepository.save(discount);
     }
+
+
+    @Transactional(readOnly = true)
+    public List<Discount> getAvailableDiscounts() {
+        LocalDateTime now = LocalDateTime.now();
+
+        return discountRepository.findByActiveTrueAndStartDateLessThanEqualAndEndDateGreaterThanEqual(now, now);
+    }
+
 }

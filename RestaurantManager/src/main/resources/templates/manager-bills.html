@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="bg" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Сметки - Restaurant Manager</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<main>
+    <h1>Управление на сметки</h1>
+
+    <p th:if="${successMessage}"
+       th:text="${successMessage}">
+    </p>
+
+    <div th:if="${#lists.isEmpty(bills)}">
+        <p>Все още няма създадени сметки.</p>
+    </div>
+
+    <div th:each="bill : ${bills}">
+        <hr>
+
+        <h2>Сметка №
+            <span th:text="${bill.id}"></span>
+        </h2>
+
+        <p>Поръчка №:
+            <strong th:text="${bill.order.id}"></strong>
+        </p>
+
+        <p>Маса:
+            <strong th:text="${bill.order.table.tableNumber}"></strong>
+        </p>
+
+        <p>Първоначална сума:
+            <strong th:text="${bill.subtotalAmount} + ' лв.'"></strong>
+        </p>
+
+        <p>Отстъпка:
+            <strong th:text="${bill.discountAmount} + ' лв.'"></strong>
+        </p>
+
+        <p>Крайна сума:
+            <strong th:text="${bill.totalAmount} + ' лв.'"></strong>
+        </p>
+
+        <p th:if="${bill.discountName != null}">
+            Приложена отстъпка:
+            <strong th:text="${bill.discountName}"></strong>
+        </p>
+
+        <div th:if="${bill.discountId == null}">
+            <h3>Приложи отстъпка</h3>
+
+            <form th:action="@{/manager/bills/{id}/discount(id=${bill.id})}"
+                  method="post">
+
+                <label for="discountId">Избери отстъпка:</label>
+
+                <select name="discountId" required>
+                    <option value="">-- Избери --</option>
+
+                    <option th:each="discount : ${discounts}"
+                            th:value="${discount.id}"
+                            th:text="${discount.name + ' (' + discount.type + ': ' + discount.value + ')'}">
+                    </option>
+                </select>
+
+                <button type="submit"
+                        th:disabled="${#lists.isEmpty(discounts)}">
+                    Приложи отстъпката
+                </button>
+            </form>
+        </div>
+
+        <p th:if="${bill.discountId != null}">
+            За тази сметка вече е приложена отстъпка.
+        </p>
+    </div>
+
+    <hr>
+
+    <a th:href="@{/dashboard}">Обратно към таблото</a>
+</main>
+
+</body>
+</html>
