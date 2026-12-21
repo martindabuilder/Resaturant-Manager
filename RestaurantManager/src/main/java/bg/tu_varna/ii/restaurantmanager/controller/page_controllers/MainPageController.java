@@ -21,7 +21,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import java.time.LocalDateTime;
 
 @Controller
-public class PageController {
+public class MainPageController {
 
     private final TableService tableService;
     private final DishService dishService;
@@ -32,7 +32,7 @@ public class PageController {
     private final NotificationService notificationService;
     private final UserRepository userRepository;
 
-    public PageController(
+    public MainPageController(
             TableService tableService,
             DishService dishService,
             CategoryService categoryService,

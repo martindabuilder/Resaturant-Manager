@@ -1,4 +1,4 @@
-package bg.tu_varna.ii.restaurantmanager.controller;
+package bg.tu_varna.ii.restaurantmanager.controller.page_controllers;
 import bg.tu_varna.ii.restaurantmanager.exception.BusinessRuleException;
 import bg.tu_varna.ii.restaurantmanager.model.entity.functionality.PaymentMethod;
 import bg.tu_varna.ii.restaurantmanager.service.BillService;
@@ -12,13 +12,13 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
 @Controller
-public class CustomerPaymentController {
+public class CustomerPaymentPageController {
 
     private final BillService billService;
     private final PaymentService paymentService;
     private final OrderService orderService;
 
-    public CustomerPaymentController(BillService billService, PaymentService paymentService, OrderService orderService) {
+    public CustomerPaymentPageController(BillService billService, PaymentService paymentService, OrderService orderService) {
         this.billService = billService;
         this.paymentService = paymentService;
         this.orderService = orderService;

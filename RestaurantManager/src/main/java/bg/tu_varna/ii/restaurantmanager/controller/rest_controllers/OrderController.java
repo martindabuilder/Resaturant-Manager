@@ -1,4 +1,4 @@
-package bg.tu_varna.ii.restaurantmanager.controller;
+package bg.tu_varna.ii.restaurantmanager.controller.rest_controllers;
 import bg.tu_varna.ii.restaurantmanager.model.dto.response.OrderItemResponseDto;
 import bg.tu_varna.ii.restaurantmanager.model.dto.response.OrderResponseDto;
 import bg.tu_varna.ii.restaurantmanager.model.entity.functionality.OrderItemStatus;

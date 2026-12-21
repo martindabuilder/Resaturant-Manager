@@ -1,5 +1,5 @@
 
-package bg.tu_varna.ii.restaurantmanager.controller;
+package bg.tu_varna.ii.restaurantmanager.controller.page_controllers;
 
 import bg.tu_varna.ii.restaurantmanager.exception.BusinessRuleException;
 import bg.tu_varna.ii.restaurantmanager.model.dto.response.DishResponseDto;
@@ -23,14 +23,14 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 
 @Controller
-public class CustomerCartController {
+public class CustomerCartPageController {
 
     private final DishService dishService;
     private final OrderService orderService;
     private final TableService tableService;
     private final ReservationService reservationService;
 
-    public CustomerCartController(
+    public CustomerCartPageController(
             DishService dishService,
             OrderService orderService, TableService tableService, ReservationService reservationService) {
         this.dishService = dishService;

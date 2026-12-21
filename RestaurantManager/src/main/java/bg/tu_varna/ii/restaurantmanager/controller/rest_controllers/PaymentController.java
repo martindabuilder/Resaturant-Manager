@@ -1,11 +1,10 @@
-package bg.tu_varna.ii.restaurantmanager.controller;
+package bg.tu_varna.ii.restaurantmanager.controller.rest_controllers;
 import bg.tu_varna.ii.restaurantmanager.model.dto.response.PaymentResponseDto;
 import bg.tu_varna.ii.restaurantmanager.model.entity.functionality.PaymentMethod;
 import bg.tu_varna.ii.restaurantmanager.service.PaymentService;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
-import java.math.BigDecimal;
 
 @RestController
 @RequestMapping("/restaurant/payments")

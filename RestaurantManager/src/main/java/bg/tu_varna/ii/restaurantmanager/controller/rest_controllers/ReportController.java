@@ -1,4 +1,4 @@
-package bg.tu_varna.ii.restaurantmanager.controller;
+package bg.tu_varna.ii.restaurantmanager.controller.rest_controllers;
 import bg.tu_varna.ii.restaurantmanager.model.dto.response.reports.*;
 import bg.tu_varna.ii.restaurantmanager.service.ReportService;
 import org.springframework.format.annotation.DateTimeFormat;
