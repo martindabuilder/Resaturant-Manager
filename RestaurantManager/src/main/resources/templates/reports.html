@@ -23,19 +23,19 @@
 
     <h2>Избор на период</h2>
 
-    <form th:action="@{/reports}" method="get">
+    <form th:action="@{/reports}" method="get" class="report-period-form">
 
-        <p>
-            <label>Начална дата:</label><br>
-            <input type="date" name="startDate"
+        <div class="report-date-field">
+            <label for="startDate">Начална дата:</label>
+            <input type="date" id="startDate" name="startDate"
                    th:value="${startDate}" required>
-        </p>
+        </div>
 
-        <p>
-            <label>Крайна дата:</label><br>
-            <input type="date" name="endDate"
+        <div class="report-date-field">
+            <label for="endDate">Крайна дата:</label>
+            <input type="date" id="endDate" name="endDate"
                    th:value="${endDate}" required>
-        </p>
+        </div>
 
         <button type="submit">Генерирай отчети</button>
 

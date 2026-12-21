@@ -7,58 +7,77 @@
     <title>Направи резервация - Restaurant Manager</title>
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
-<body>
 
+<body>
 <main>
     <h1>Restaurant Manager</h1>
     <h2>Направи резервация</h2>
 
     <p>Попълнете данните, за да изпратите заявка за резервация.</p>
 
-    <form th:action="@{/reservation/submit}" method="post">
+    <form class="reservation-form"
+          th:action="@{/reservation/submit}"
+          method="post">
 
-        <label for="customerName">Име и фамилия:</label>
-        <input type="text"
-               id="customerName"
-               name="customerName"
-               required>
+        <div class="reservation-form-group">
+            <label for="customerName">Име и фамилия:</label>
+            <input type="text"
+                   id="customerName"
+                   name="customerName"
+                   placeholder="Въведете име и фамилия"
+                   required>
+        </div>
 
-        <label for="phoneNumber">Телефон:</label>
-        <input type="tel"
-               id="phoneNumber"
-               name="phoneNumber"
-               required>
+        <div class="reservation-form-group">
+            <label for="phoneNumber">Телефон:</label>
+            <input type="tel"
+                   id="phoneNumber"
+                   name="phoneNumber"
+                   placeholder="Въведете телефон"
+                   required>
+        </div>
 
-        <label for="tableId">Изберете маса:</label>
-        <select id="tableId" name="tableId" required>
-            <option value="">-- Изберете маса --</option>
-            <option th:each="table : ${tables}"
-                    th:value="${table.id}"
-                    th:text="'Маса №' + ${table.tableNumber}
-                             + ' (места: ' + ${table.capacity} + ')'">
-            </option>
-        </select>
+        <div class="reservation-form-group">
+            <label for="tableId">Изберете маса:</label>
+            <select id="tableId" name="tableId" required>
+                <option value="">-- Изберете маса --</option>
+                <option th:each="table : ${tables}"
+                        th:value="${table.id}"
+                        th:text="'Маса №' + ${table.tableNumber}
+                                 + ' (места: ' + ${table.capacity} + ')'">
+                </option>
+            </select>
+        </div>
 
-        <label for="guestCount">Брой гости:</label>
-        <input type="number"
-               id="guestCount"
-               name="guestCount"
-               min="1"
-               required>
+        <div class="reservation-form-group">
+            <label for="guestCount">Брой гости:</label>
+            <input type="number"
+                   id="guestCount"
+                   name="guestCount"
+                   min="1"
+                   placeholder="Брой гости"
+                   required>
+        </div>
 
-        <label for="startTime">Начало на резервацията:</label>
-        <input type="datetime-local"
-               id="startTime"
-               name="startTime"
-               required>
+        <div class="reservation-form-group">
+            <label for="startTime">Начало на резервацията:</label>
+            <input type="datetime-local"
+                   id="startTime"
+                   name="startTime"
+                   required>
+        </div>
 
-        <label for="endTime">Край на резервацията:</label>
-        <input type="datetime-local"
-               id="endTime"
-               name="endTime"
-               required>
+        <div class="reservation-form-group">
+            <label for="endTime">Край на резервацията:</label>
+            <input type="datetime-local"
+                   id="endTime"
+                   name="endTime"
+                   required>
+        </div>
 
-        <button type="submit">Изпрати резервация</button>
+        <div class="reservation-form-actions">
+            <button type="submit">Изпрати резервация</button>
+        </div>
 
     </form>
 
@@ -66,6 +85,5 @@
         <a th:href="@{/}">Назад към началната страница</a>
     </p>
 </main>
-
 </body>
 </html>

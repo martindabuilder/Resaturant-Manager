@@ -1,5 +1,3 @@
-
-/* Basic page settings */
 * {
     box-sizing: border-box;
 }
@@ -12,7 +10,6 @@ body {
     padding: 0;
 }
 
-/* Main content */
 main {
     max-width: 1000px;
     margin: 40px auto;
@@ -21,12 +18,16 @@ main {
     border-radius: 8px;
 }
 
-/* Headings */
+
+/* 2. ЗАГЛАВИЯ */
+
 h1, h2, h3 {
     color: #344e41;
 }
 
-/* Buttons */
+
+/* БУТОНИ */
+
 button {
     background-color: #344e41;
     color: white;
@@ -40,7 +41,9 @@ button:hover {
     background-color: #588157;
 }
 
-/* Forms */
+
+/* 4. ОБЩИ ПОЛЕТА И ФОРМИ*/
+
 input, select, textarea {
     padding: 9px;
     border: 1px solid #ccc;
@@ -48,7 +51,9 @@ input, select, textarea {
     font-size: 14px;
 }
 
-/* Tables */
+
+/* ОБЩИ ТАБЛИЦИ*/
+
 table {
     width: 100%;
     border-collapse: collapse;
@@ -67,7 +72,21 @@ th {
 }
 
 
-/* Table selection */
+/* СТАТУСИ */
+
+.available-status {
+    color: #588157;
+    font-weight: bold;
+}
+
+.unavailable-status {
+    color: #b23b3b;
+    font-weight: bold;
+}
+
+
+/* МАСИ */
+
 .table-list {
     display: flex;
     flex-wrap: wrap;
@@ -83,14 +102,128 @@ th {
     text-align: center;
 }
 
-.available-status {
-    color: #588157;
-    font-weight: bold;
-}
-
 .table-card button {
     margin-top: 10px;
 }
+
+.table-filter-form {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.filter-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.table-filter-form button {
+    min-width: 105px;
+    margin: 0;
+}
+
+.clear-filters {
+    padding: 10px 5px;
+    margin: 0;
+}
+
+.create-table-form {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.create-table-form .form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.create-table-form input {
+    width: 190px;
+}
+
+.table-actions-cell {
+    width: 260px;
+    min-width: 260px;
+    vertical-align: top !important;
+}
+
+.table-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    width: 100%;
+    min-width: 210px;
+}
+
+.table-actions button {
+    width: 100%;
+    min-height: 36px;
+    margin: 0;
+    padding: 9px 12px;
+}
+
+.edit-table-details {
+    padding: 10px;
+}
+
+.edit-table-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px 5px 5px;
+}
+
+.edit-table-form .form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.edit-table-form input {
+    width: 100%;
+}
+
+.change-status-form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 10px;
+}
+
+.change-status-form select {
+    width: 100%;
+    margin: 0;
+}
+
+.change-status-form button {
+    margin-top: 2px;
+}
+
+.activation-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.activation-actions form {
+    margin: 0;
+}
+
+.activation-actions button {
+    width: 100%;
+}
+
+
+/* ЯСТИЯ */
 
 .dish-list {
     display: flex;
@@ -111,18 +244,396 @@ th {
     margin-top: 0;
 }
 
-.available-status {
-    color: #588157;
-    font-weight: bold;
+.dish-filter-form {
+    display: flex;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
 }
 
-.unavailable-status {
-    color: #b23b3b;
+.dish-filter-form .filter-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.dish-filter-form button {
+    margin: 0;
+}
+
+.create-dish-form {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    align-items: end;
+    margin-top: 20px;
+}
+
+.dish-form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.dish-form-field input,
+.dish-form-field select,
+.dish-form-field textarea {
+    width: 100%;
+}
+
+.dish-form-field textarea {
+    min-height: 65px;
+    resize: vertical;
+}
+
+.dish-form-submit {
+    display: flex;
+    align-items: flex-end;
+}
+
+.dish-form-submit button {
+    margin: 0;
+}
+
+.dish-table-container {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 15px;
+}
+
+.dish-table {
+    width: 100%;
+    table-layout: fixed;
+    font-size: 12px;
+}
+
+.dish-table th,
+.dish-table td {
+    padding: 7px 5px;
+    overflow-wrap: anywhere;
+    vertical-align: top;
+}
+
+.dish-table th:nth-child(1) { width: 3%; }
+.dish-table th:nth-child(2) { width: 8%; }
+.dish-table th:nth-child(3) { width: 12%; }
+.dish-table th:nth-child(4) { width: 8%; }
+.dish-table th:nth-child(5) { width: 6%; }
+.dish-table th:nth-child(6) { width: 6%; }
+.dish-table th:nth-child(7) { width: 7%; }
+.dish-table th:nth-child(8) { width: 7%; }
+.dish-table th:nth-child(9) { width: 5%; }
+.dish-table th:nth-child(10) { width: 11%; }
+.dish-table th:nth-child(11) { width: 27%; }
+
+.dish-description {
+    line-height: 1.4;
+}
+
+.dish-date {
+    font-size: 11px;
+    word-break: break-word;
+}
+
+.dish-actions {
+    background-color: #f8f7f2;
+}
+
+.dish-actions details {
+    margin-bottom: 8px;
+}
+
+.dish-actions summary {
+    cursor: pointer;
     font-weight: bold;
+    color: #344e41;
+    margin-bottom: 8px;
+}
+
+.dish-edit-form,
+.dish-restock-form {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 8px 0;
+}
+
+.dish-edit-form input,
+.dish-edit-form select,
+.dish-edit-form textarea,
+.dish-restock-form input {
+    width: 100%;
+    min-width: 0;
+}
+
+.dish-edit-form textarea {
+    min-height: 55px;
+}
+
+.dish-actions button {
+    width: 100%;
+    padding: 7px 8px;
+    font-size: 11px;
+    margin: 3px 0;
+}
+
+.dish-action-form {
+    margin: 5px 0;
 }
 
 
-/* Reservation success page */
+/* КАТЕГОРИИ  */
+
+.category-filter-form,
+.category-edit-form {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 18px 0;
+}
+
+.category-form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.category-form-field input,
+.category-form-field select {
+    width: 190px;
+}
+
+.category-form-field textarea {
+    width: 260px;
+    resize: vertical;
+}
+
+.category-filter-form button,
+.category-edit-form button {
+    margin: 0;
+}
+
+.category-card {
+    padding: 12px 0;
+}
+
+.category-card h3 {
+    margin-top: 5px;
+}
+
+.category-card form {
+    margin-top: 10px;
+}
+
+
+/* СЛУЖИТЕЛИ */
+
+.user-form-layout {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.user-form-layout p {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 0;
+}
+
+.user-form-layout input,
+.user-form-layout select {
+    width: 180px;
+}
+
+.user-form-layout button {
+    margin: 0;
+}
+
+
+/* СМЕНИ */
+
+.create-shift-form {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+}
+
+.shift-waiters-field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.shift-waiters-field select {
+    width: 280px;
+    min-height: 125px;
+    background-color: #fff;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    padding: 8px;
+}
+
+.shift-waiters-field option {
+    padding: 5px;
+}
+
+.shift-waiters-field small {
+    color: #666;
+}
+
+.shift-time-fields {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.shift-time-field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.shift-time-field input {
+    width: 220px;
+}
+
+.create-shift-form button {
+    margin-top: 0;
+}
+
+
+/* ОТСТЪПКИ */
+
+.discount-filter-form {
+    display: flex;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.discount-form,
+.discount-edit-form {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    align-items: end;
+    margin-top: 20px;
+}
+
+.discount-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.discount-field input,
+.discount-field select,
+.discount-field textarea {
+    width: 100%;
+    min-width: 0;
+}
+
+.discount-field textarea {
+    max-width: 220px;
+    min-height: 55px;
+    resize: vertical;
+}
+
+.discount-submit {
+    display: flex;
+    align-items: flex-end;
+}
+
+.discount-submit button {
+    margin: 0;
+}
+
+.discount-table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.discount-table {
+    width: 100%;
+    font-size: 13px;
+}
+
+.discount-table th,
+.discount-table td {
+    padding: 8px;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+}
+
+.discount-actions {
+    min-width: 150px;
+}
+
+.discount-actions details {
+    margin-bottom: 10px;
+}
+
+.discount-actions summary {
+    cursor: pointer;
+    color: #344e41;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.discount-actions form {
+    margin-top: 8px;
+}
+
+.discount-actions button {
+    padding: 8px 12px;
+}
+
+
+/* СМЕТКИ */
+
+.bill-card {
+    padding: 10px 0;
+}
+
+.bill-discount-section {
+    margin: 20px 0;
+}
+
+.bill-discount-form {
+    display: flex;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.bill-discount-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+    min-width: 220px;
+}
+
+.bill-discount-field select {
+    width: 100%;
+}
+
+.bill-discount-form button {
+    margin: 0;
+    min-height: 38px;
+}
+
+
+/* РЕЗЕРВАЦИЯ */
 
 .success-container {
     max-width: 650px;
@@ -178,6 +689,40 @@ th {
     font-weight: bold;
 }
 
+.reservation-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 24px;
+    max-width: 850px;
+    margin-top: 25px;
+}
+
+.reservation-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.reservation-form-group label {
+    font-weight: 600;
+}
+
+.reservation-form-group input,
+.reservation-form-group select {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.reservation-form-actions {
+    grid-column: 1 / -1;
+    margin-top: 5px;
+}
+
+.reservation-form-actions button {
+    margin-top: 5px;
+}
+
 .status-message {
     margin-top: 25px;
     padding: 20px;
@@ -214,15 +759,8 @@ th {
     text-decoration: underline;
 }
 
-@media (max-width: 600px) {
-    .success-container {
-        margin: 20px;
-        padding: 25px 18px;
-    }
-}
 
-
-/* Dashboard */
+/*  ТАБЛО ЗА УПРАВЛЕНИЕ */
 
 .dashboard-container {
     max-width: 1100px;
@@ -247,8 +785,6 @@ th {
 .role-label {
     color: #588157;
 }
-
-/* Dashboard buttons */
 
 .dashboard-section {
     margin: 30px 0;
@@ -282,7 +818,8 @@ th {
     transform: translateY(-3px);
 }
 
-/* Notifications */
+
+/* ИЗВЕСТИЯ */
 
 .notifications-section {
     margin-top: 35px;
@@ -335,6 +872,9 @@ th {
     padding: 15px;
 }
 
+
+/* ИЗХОД ОТ СИСТЕМАТА */
+
 .logout-form {
     text-align: center;
     margin-top: 30px;
@@ -347,273 +887,4 @@ th {
 
 .logout-button:hover {
     background-color: #7d2929;
-}
-
-/* Responsive design */
-@media (max-width: 600px) {
-    .dashboard-container {
-        margin: 15px;
-        padding: 20px;
-    }
-
-    .dashboard-header h1 {
-        font-size: 25px;
-    }
-
-    .dashboard-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 10px;
-    }
-
-    .dashboard-button {
-        min-height: 60px;
-        padding: 10px;
-        font-size: 14px;
-    }
-}
-
-
-/* Подравняване на филтрите в един ред */
-
-.table-filter-form {
-    display: flex;
-    flex-direction: row;
-    align-items: flex-end;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 20px;
-}
-
-.filter-field {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-}
-
-.table-filter-form button {
-    min-width: 105px;
-    margin: 0;
-}
-
-.clear-filters {
-    padding: 10px 5px;
-    margin: 0;
-}
-
-/* Добавяне на маса - полетата едно до друго */
-
-.create-table-form {
-    display: flex;
-    flex-direction: row;
-    align-items: flex-end;
-    flex-wrap: wrap;
-    gap: 15px;
-}
-
-.create-table-form .form-field {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-}
-
-.create-table-form input {
-    width: 190px;
-}
-
-/* По-добро подравняване на действията */
-
-.table-actions-cell {
-    width: 260px;
-    min-width: 260px;
-    vertical-align: top !important;
-}
-
-.table-actions {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 10px;
-    width: 100%;
-    min-width: 210px;
-}
-
-.table-actions button {
-    width: 100%;
-    min-height: 36px;
-    margin: 0;
-    padding: 9px 12px;
-}
-
-/* Редактиране */
-
-.edit-table-details {
-    padding: 10px;
-}
-
-.edit-table-form {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    padding: 12px 5px 5px;
-}
-
-.edit-table-form .form-field {
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-}
-
-.edit-table-form input {
-    width: 100%;
-}
-
-/* Промяна на статус */
-
-.change-status-form {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    padding: 10px;
-}
-
-.change-status-form select {
-    width: 100%;
-    margin: 0;
-}
-
-.change-status-form button {
-    margin-top: 2px;
-}
-
-/* Активиране и деактивиране */
-
-.activation-actions {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-}
-
-.activation-actions form {
-    margin: 0;
-}
-
-.activation-actions button {
-    width: 100%;
-}
-
-/* На малък екран филтрите могат да се подредят вертикално */
-
-@media (max-width: 650px) {
-    .table-filter-form,
-    .create-table-form {
-        flex-direction: column;
-        align-items: stretch;
-    }
-
-    .filter-field select,
-    .create-table-form input {
-        width: 100%;
-    }
-}
-
-
-
-/* Подреждане на формата за създаване на смяна */
-
-.create-shift-form {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 18px;
-}
-
-.shift-waiters-field {
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
-}
-
-.shift-waiters-field select {
-    width: 280px;
-    min-height: 125px;
-    background-color: #fff;
-    border: 1px solid #ccc;
-    border-radius: 6px;
-    padding: 8px;
-}
-
-.shift-waiters-field option {
-    padding: 5px;
-}
-
-.shift-waiters-field small {
-    color: #666;
-}
-
-.shift-time-fields {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 20px;
-}
-
-.shift-time-field {
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
-}
-
-.shift-time-field input {
-    width: 220px;
-}
-
-.create-shift-form button {
-    margin-top: 0;
-}
-
-/* При тесен екран полетата се подреждат едно под друго */
-@media (max-width: 550px) {
-    .shift-time-fields {
-        flex-direction: column;
-    }
-}
-
-
-/* Подравняване на полетата в управлението на служители */
-
-.user-form-layout {
-    display: flex;
-    flex-direction: row;
-    align-items: flex-end;
-    flex-wrap: wrap;
-    gap: 15px;
-    margin-top: 20px;
-}
-
-.user-form-layout p {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    margin: 0;
-}
-
-.user-form-layout input,
-.user-form-layout select {
-    width: 180px;
-}
-
-.user-form-layout button {
-    margin: 0;
-}
-
-/* При малък екран полетата се подреждат едно под друго */
-@media (max-width: 650px) {
-    .user-form-layout {
-        flex-direction: column;
-        align-items: stretch;
-    }
-
-    .user-form-layout input,
-    .user-form-layout select {
-        width: 100%;
-    }
 }

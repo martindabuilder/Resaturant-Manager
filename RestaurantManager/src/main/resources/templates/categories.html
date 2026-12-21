@@ -22,173 +22,196 @@
 
     <hr>
 
-    <!-- Филтриране и търсене -->
-    <h2>Търсене на категории</h2>
+    <!-- ТЪРСЕНЕ И ФИЛТРИРАНЕ -->
+    <section>
+        <h2>Търсене на категории</h2>
 
-    <form th:action="@{/categories}" method="get">
+        <form th:action="@{/categories}"
+              method="get"
+              class="category-filter-form">
 
-        <label for="name">Име на категория:</label>
-        <input type="text"
-               id="name"
-               name="name"
-               th:value="${name}"
-               placeholder="Въведете име">
+            <div class="category-form-field">
+                <label for="name">Име на категория:</label>
+                <input type="text"
+                       id="name"
+                       name="name"
+                       th:value="${name}"
+                       placeholder="Въведете име">
+            </div>
 
-        <div sec:authorize="hasAnyRole('ADMIN', 'MANAGER')">
-            <label for="activeFilter">Статус:</label>
+            <div sec:authorize="hasAnyRole('ADMIN', 'MANAGER')"
+                 class="category-form-field">
 
-            <select id="activeFilter" name="activeFilter">
-                <option value="">Всички</option>
+                <label for="activeFilter">Статус:</label>
 
-                <option value="true"
-                        th:selected="${activeFilter != null and activeFilter == true}">
-                    Активни
-                </option>
+                <select id="activeFilter" name="activeFilter">
+                    <option value="">Всички</option>
 
-                <option value="false"
-                        th:selected="${activeFilter != null and activeFilter == false}">
-                    Неактивни
-                </option>
-            </select>
-        </div>
+                    <option value="true"
+                            th:selected="${activeFilter != null and activeFilter == true}">
+                        Активни
+                    </option>
 
-        <button type="submit">Търси</button>
+                    <option value="false"
+                            th:selected="${activeFilter != null and activeFilter == false}">
+                        Неактивни
+                    </option>
+                </select>
+            </div>
 
-        <a th:href="@{/categories}">Изчисти филтрите</a>
+            <button type="submit">Търси</button>
 
-    </form>
+            <a th:href="@{/categories}">Изчисти филтрите</a>
+
+        </form>
+    </section>
 
     <hr>
 
-    <!-- Добавяне на категория -->
-    <div sec:authorize="hasAnyRole('ADMIN', 'MANAGER')">
+    <!-- ДОБАВЯНЕ НА КАТЕГОРИЯ -->
+    <section sec:authorize="hasAnyRole('ADMIN', 'MANAGER')">
 
         <h2>Добавяне на нова категория</h2>
 
-        <form th:action="@{/categories/create}" method="post">
+        <form th:action="@{/categories/create}"
+              method="post"
+              class="category-edit-form">
 
-            <label for="categoryName">Име:</label>
-            <input type="text"
-                   id="categoryName"
-                   name="name"
-                   maxlength="100"
-                   required>
+            <div class="category-form-field">
+                <label for="categoryName">Име:</label>
 
-            <br><br>
+                <input type="text"
+                       id="categoryName"
+                       name="name"
+                       maxlength="100"
+                       required>
+            </div>
 
-            <label for="categoryDescription">Описание:</label>
-            <textarea id="categoryDescription"
-                      name="description"
-                      maxlength="500"
-                      rows="3"></textarea>
+            <div class="category-form-field">
+                <label for="categoryDescription">Описание:</label>
 
-            <br><br>
+                <textarea id="categoryDescription"
+                          name="description"
+                          maxlength="500"
+                          rows="3"></textarea>
+            </div>
 
             <button type="submit">Добави категория</button>
 
         </form>
 
-    </div>
+    </section>
 
     <hr>
 
-    <!-- Списък с категории -->
-    <h2>Списък с категории</h2>
+    <!-- СПИСЪК С КАТЕГОРИИ -->
+    <section>
 
-    <p th:if="${#lists.isEmpty(categories)}">
-        Няма намерени категории.
-    </p>
+        <h2>Списък с категории</h2>
 
-    <div th:each="category : ${categories}">
+        <p th:if="${#lists.isEmpty(categories)}">
+            Няма намерени категории.
+        </p>
 
-        <div class="category-card">
+        <div th:each="category : ${categories}">
 
-            <h3 th:text="${category.name}">Име на категория</h3>
+            <div class="category-card">
 
-            <p>
-                <strong>Описание:</strong>
-                <span th:text="${category.description}">
-                    Описание
-                </span>
-            </p>
+                <h3 th:text="${category.name}">
+                    Име на категория
+                </h3>
 
-            <p>
-                <strong>Статус:</strong>
+                <p>
+                    <strong>Описание:</strong>
+                    <span th:text="${category.description}">
+                        Описание
+                    </span>
+                </p>
 
-                <span th:if="${category.active}"
-                      class="available-status">
-                    Активна
-                </span>
+                <p>
+                    <strong>Статус:</strong>
 
-                <span th:unless="${category.active}"
-                      class="unavailable-status">
-                    Неактивна
-                </span>
-            </p>
+                    <span th:if="${category.active}"
+                          class="available-status">
+                        Активна
+                    </span>
 
-            <p>
-                <strong>Дата на създаване:</strong>
-                <span th:text="${category.createdAt}">
-                    Дата
-                </span>
-            </p>
+                    <span th:unless="${category.active}"
+                          class="unavailable-status">
+                        Неактивна
+                    </span>
+                </p>
 
-            <!-- Редактиране -->
-            <div sec:authorize="hasAnyRole('ADMIN', 'MANAGER')">
+                <p>
+                    <strong>Дата на създаване:</strong>
+                    <span th:text="${category.createdAt}">
+                        Дата
+                    </span>
+                </p>
 
-                <h4>Редактиране на категорията</h4>
+                <!-- РЕДАКТИРАНЕ -->
+                <div sec:authorize="hasAnyRole('ADMIN', 'MANAGER')">
 
-                <form th:action="@{/categories/{id}/update(id=${category.id})}"
-                      method="post">
+                    <h4>Редактиране на категорията</h4>
 
-                    <label>Име:</label>
-                    <input type="text"
-                           name="name"
-                           th:value="${category.name}"
-                           maxlength="100"
-                           required>
+                    <form th:action="@{/categories/{id}/update(id=${category.id})}"
+                          method="post"
+                          class="category-edit-form">
 
-                    <br><br>
+                        <div class="category-form-field">
+                            <label>Име:</label>
 
-                    <label>Описание:</label>
-                    <textarea name="description"
-                              maxlength="500"
-                              rows="3"
-                              th:text="${category.description}"></textarea>
+                            <input type="text"
+                                   name="name"
+                                   th:value="${category.name}"
+                                   maxlength="100"
+                                   required>
+                        </div>
 
-                    <br><br>
+                        <div class="category-form-field">
+                            <label>Описание:</label>
 
-                    <button type="submit">Запази промените</button>
+                            <textarea name="description"
+                                      maxlength="500"
+                                      rows="3"
+                                      th:text="${category.description}"></textarea>
+                        </div>
 
-                </form>
+                        <button type="submit">Запази промените</button>
 
-                <br>
+                    </form>
 
-                <!-- Активиране -->
-                <form th:if="${!category.active}"
-                      th:action="@{/categories/{id}/activate(id=${category.id})}"
-                      method="post">
+                    <!-- АКТИВИРАНЕ -->
+                    <form th:if="${!category.active}"
+                          th:action="@{/categories/{id}/activate(id=${category.id})}"
+                          method="post">
 
-                    <button type="submit">Активирай</button>
+                        <button type="submit">Активирай</button>
 
-                </form>
+                    </form>
 
-                <!-- Деактивиране -->
-                <form th:if="${category.active}"
-                      th:action="@{/categories/{id}/deactivate(id=${category.id})}"
-                      method="post">
+                    <!-- ДЕАКТИВИРАНЕ -->
+                    <form th:if="${category.active}"
+                          th:action="@{/categories/{id}/deactivate(id=${category.id})}"
+                          method="post">
 
-                    <button type="submit">Деактивирай</button>
+                        <button type="submit">Деактивирай</button>
 
-                </form>
+                    </form>
+
+                </div>
 
             </div>
 
+            <hr>
+
         </div>
 
-        <hr>
+    </section>
 
-    </div>
+    <p>
+        <a th:href="@{/dashboard}">Назад към таблото</a>
+    </p>
 
 </main>
 </body>
