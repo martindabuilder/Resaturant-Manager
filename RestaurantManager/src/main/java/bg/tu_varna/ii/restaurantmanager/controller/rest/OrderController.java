@@ -1,8 +1,11 @@
-package bg.tu_varna.ii.restaurantmanager.controller.rest_controllers;
+package bg.tu_varna.ii.restaurantmanager.controller.rest;
+import bg.tu_varna.ii.restaurantmanager.model.dto.request.OrderItemRequestDto;
+import bg.tu_varna.ii.restaurantmanager.model.dto.request.OrderRequestDto;
 import bg.tu_varna.ii.restaurantmanager.model.dto.response.OrderItemResponseDto;
 import bg.tu_varna.ii.restaurantmanager.model.dto.response.OrderResponseDto;
 import bg.tu_varna.ii.restaurantmanager.model.entity.functionality.OrderItemStatus;
 import bg.tu_varna.ii.restaurantmanager.service.OrderService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
@@ -22,8 +25,10 @@ public class OrderController {
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     @PreAuthorize("hasAnyRole('WAITER')")
-    public OrderResponseDto createOrder(@RequestParam Long tableId, org.springframework.security.core.Authentication authentication) {
-        return new OrderResponseDto(orderService.createOrder(tableId, authentication.getName()));
+    public OrderResponseDto createOrder(
+            @Valid @RequestBody OrderRequestDto request,
+            org.springframework.security.core.Authentication authentication) {
+        return new OrderResponseDto(orderService.createOrder(request.getTableId(), authentication.getName()));
     }
 
     // complete an order, accessible only to a waiter
@@ -65,8 +70,10 @@ public class OrderController {
     @PostMapping("/{orderId}/items")
     @ResponseStatus(HttpStatus.CREATED)
     @PreAuthorize("hasRole('WAITER')")
-    public OrderItemResponseDto addItem(@PathVariable Long orderId, @RequestParam Long dishId, @RequestParam Integer quantity) {
-        return new OrderItemResponseDto(orderService.addItem(orderId, dishId, quantity));
+    public OrderItemResponseDto addItem(
+            @PathVariable Long orderId,
+            @Valid @RequestBody OrderItemRequestDto request) {
+        return new OrderItemResponseDto(orderService.addItem(orderId, request.getDishId(), request.getQuantity()));
     }
 
     // remove a dish from an order, accessible only to a waiter only

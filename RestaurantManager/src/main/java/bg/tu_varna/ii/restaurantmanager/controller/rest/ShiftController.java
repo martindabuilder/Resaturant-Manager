@@ -1,9 +1,11 @@
-package bg.tu_varna.ii.restaurantmanager.controller.rest_controllers;
+package bg.tu_varna.ii.restaurantmanager.controller.rest;
 
+import bg.tu_varna.ii.restaurantmanager.model.dto.request.ShiftRequestDto;
 import bg.tu_varna.ii.restaurantmanager.model.dto.response.ShiftResponseDto;
 import bg.tu_varna.ii.restaurantmanager.model.entity.Shift;
 import bg.tu_varna.ii.restaurantmanager.model.entity.User;
 import bg.tu_varna.ii.restaurantmanager.service.ShiftService;
+import jakarta.validation.Valid;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
@@ -48,22 +50,12 @@ public class ShiftController {
 
     @PostMapping
     @PreAuthorize("hasAnyRole('ADMIN', 'MANAGER')")
-    public ShiftResponseDto createShift(
-            @RequestParam List<Long> waiterIds,
-
-            @RequestParam
-            @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
-            LocalDateTime startTime,
-
-            @RequestParam
-            @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
-            LocalDateTime endTime
-    ) {
+    public ShiftResponseDto createShift(@Valid @RequestBody ShiftRequestDto request) {
 
         Shift shift = shiftService.createShift(
-                waiterIds,
-                startTime,
-                endTime
+                request.getWaiterIds(),
+                request.getStartTime(),
+                request.getEndTime()
         );
 
         return convertToDto(shift);

@@ -1,4 +1,4 @@
-package bg.tu_varna.ii.restaurantmanager.controller.page_controllers;
+package bg.tu_varna.ii.restaurantmanager.controller.page;
 import org.springframework.ui.Model;
 import bg.tu_varna.ii.restaurantmanager.exception.BusinessRuleException;
 import bg.tu_varna.ii.restaurantmanager.model.dto.response.TableResponseDto;

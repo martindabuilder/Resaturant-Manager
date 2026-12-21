@@ -1,10 +1,12 @@
-package bg.tu_varna.ii.restaurantmanager.controller.rest_controllers;
+package bg.tu_varna.ii.restaurantmanager.controller.rest;
 
 
+import bg.tu_varna.ii.restaurantmanager.model.dto.request.DiscountRequestDto;
 import bg.tu_varna.ii.restaurantmanager.model.dto.response.DiscountResponseDto;
 import bg.tu_varna.ii.restaurantmanager.model.entity.Discount;
 import bg.tu_varna.ii.restaurantmanager.model.entity.functionality.DiscountType;
 import bg.tu_varna.ii.restaurantmanager.service.DiscountService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
@@ -27,15 +29,9 @@ public class DiscountController {
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     @PreAuthorize("hasAnyRole('ADMIN', 'MANAGER')")
-    public DiscountResponseDto createDiscount(
-            @RequestParam String name,
-            @RequestParam(required = false) String description,
-            @RequestParam DiscountType type,
-            @RequestParam BigDecimal value,
-            @RequestParam LocalDateTime startDate,
-            @RequestParam LocalDateTime endDate) {
+    public DiscountResponseDto createDiscount(@Valid @RequestBody DiscountRequestDto request) {
 
-        Discount discount = discountService.createDiscount(name, description, type, value, startDate, endDate);
+        Discount discount = discountService.createDiscount(request.getName(), request.getDescription(), request.getType(), request.getValue(), request.getStartDate(), request.getEndDate());
         return new DiscountResponseDto(discount);
     }
 
@@ -65,14 +61,9 @@ public class DiscountController {
     @PreAuthorize("hasAnyRole('ADMIN', 'MANAGER')")
     public DiscountResponseDto updateDiscount(
             @PathVariable Long discountId,
-            @RequestParam String name,
-            @RequestParam(required = false) String description,
-            @RequestParam DiscountType type,
-            @RequestParam BigDecimal value,
-            @RequestParam LocalDateTime startDate,
-            @RequestParam LocalDateTime endDate) {
+            @Valid @RequestBody DiscountRequestDto request) {
 
-        Discount discount = discountService.updateDiscount(discountId, name, description, type, value, startDate, endDate);
+        Discount discount = discountService.updateDiscount(discountId, request.getName(), request.getDescription(), request.getType(), request.getValue(), request.getStartDate(), request.getEndDate());
         return new DiscountResponseDto(discount);
     }
 

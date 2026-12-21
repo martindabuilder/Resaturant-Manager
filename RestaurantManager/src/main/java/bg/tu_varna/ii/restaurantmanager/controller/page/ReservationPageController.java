@@ -1,4 +1,4 @@
-package bg.tu_varna.ii.restaurantmanager.controller.page_controllers;
+package bg.tu_varna.ii.restaurantmanager.controller.page;
 import bg.tu_varna.ii.restaurantmanager.model.entity.functionality.ReservationStatus;
 import bg.tu_varna.ii.restaurantmanager.service.ReservationService;
 import bg.tu_varna.ii.restaurantmanager.service.TableService;

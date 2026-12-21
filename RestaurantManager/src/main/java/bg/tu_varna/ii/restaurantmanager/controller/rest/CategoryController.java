@@ -1,8 +1,10 @@
-package bg.tu_varna.ii.restaurantmanager.controller.rest_controllers;
+package bg.tu_varna.ii.restaurantmanager.controller.rest;
 
+import bg.tu_varna.ii.restaurantmanager.model.dto.request.CategoryRequestDto;
 import bg.tu_varna.ii.restaurantmanager.model.dto.response.CategoryResponseDto;
 import bg.tu_varna.ii.restaurantmanager.model.entity.Category;
 import bg.tu_varna.ii.restaurantmanager.service.CategoryService;
+import jakarta.validation.Valid;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
@@ -12,6 +14,7 @@ import java.util.List;
 @RequestMapping("/restaurant/categories")
 public class CategoryController {
 
+
     private final CategoryService categoryService;
 
     public CategoryController(CategoryService categoryService) {
@@ -20,11 +23,9 @@ public class CategoryController {
 
     @PostMapping
     @PreAuthorize("hasAnyRole('ADMIN', 'MANAGER')")
-    public CategoryResponseDto createCategory(
-            @RequestParam String name,
-            @RequestParam(required = false) String description) {
+    public CategoryResponseDto createCategory(@Valid @RequestBody CategoryRequestDto request) {
 
-        Category category = categoryService.createCategory(name, description);
+        Category category = categoryService.createCategory(request.getName(), request.getDescription());
         return new CategoryResponseDto(category);
     }
 
@@ -44,10 +45,9 @@ public class CategoryController {
     @PreAuthorize("hasAnyRole('ADMIN', 'MANAGER')")
     public CategoryResponseDto updateCategory(
             @PathVariable Long id,
-            @RequestParam String name,
-            @RequestParam(required = false) String description) {
+            @Valid @RequestBody CategoryRequestDto request) {
 
-        Category category = categoryService.updateCategory(id, name, description);
+        Category category = categoryService.updateCategory(id, request.getName(), request.getDescription());
         return new CategoryResponseDto(category);
     }
 

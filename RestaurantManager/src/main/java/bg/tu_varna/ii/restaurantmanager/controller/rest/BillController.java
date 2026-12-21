@@ -1,4 +1,4 @@
-package bg.tu_varna.ii.restaurantmanager.controller.rest_controllers;
+package bg.tu_varna.ii.restaurantmanager.controller.rest;
 import bg.tu_varna.ii.restaurantmanager.model.dto.response.BillResponseDto;
 import bg.tu_varna.ii.restaurantmanager.service.BillService;
 import org.springframework.http.HttpStatus;

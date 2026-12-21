@@ -1,4 +1,4 @@
-package bg.tu_varna.ii.restaurantmanager.controller.rest_controllers;
+package bg.tu_varna.ii.restaurantmanager.controller.rest;
 import bg.tu_varna.ii.restaurantmanager.model.dto.response.NotificationResponseDto;
 import bg.tu_varna.ii.restaurantmanager.model.entity.Notification;
 import bg.tu_varna.ii.restaurantmanager.repository.UserRepository;

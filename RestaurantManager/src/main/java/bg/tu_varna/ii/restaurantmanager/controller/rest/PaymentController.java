@@ -1,7 +1,9 @@
-package bg.tu_varna.ii.restaurantmanager.controller.rest_controllers;
+package bg.tu_varna.ii.restaurantmanager.controller.rest;
+import bg.tu_varna.ii.restaurantmanager.model.dto.request.PaymentRequestDto;
 import bg.tu_varna.ii.restaurantmanager.model.dto.response.PaymentResponseDto;
 import bg.tu_varna.ii.restaurantmanager.model.entity.functionality.PaymentMethod;
 import bg.tu_varna.ii.restaurantmanager.service.PaymentService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
@@ -19,8 +21,10 @@ public class PaymentController {
     @PostMapping("/bill/{billId}")
     @ResponseStatus(HttpStatus.CREATED)
     @PreAuthorize("hasRole('WAITER')")
-    public PaymentResponseDto createPayment(@PathVariable Long billId, @RequestParam PaymentMethod method) {
-        return new PaymentResponseDto(paymentService.createPayment(billId, method));
+    public PaymentResponseDto createPayment(
+            @PathVariable Long billId,
+            @Valid @RequestBody PaymentRequestDto request) {
+        return new PaymentResponseDto(paymentService.createPayment(billId, request.getMethod()));
     }
 
     // marks a payment as paid

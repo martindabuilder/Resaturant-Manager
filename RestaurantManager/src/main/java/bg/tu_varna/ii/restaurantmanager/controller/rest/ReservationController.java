@@ -1,8 +1,10 @@
-package bg.tu_varna.ii.restaurantmanager.controller.rest_controllers;
+package bg.tu_varna.ii.restaurantmanager.controller.rest;
+import bg.tu_varna.ii.restaurantmanager.model.dto.request.ReservationRequestDto;
 import bg.tu_varna.ii.restaurantmanager.model.dto.response.ReservationResponseDto;
 import bg.tu_varna.ii.restaurantmanager.model.entity.Reservation;
 import bg.tu_varna.ii.restaurantmanager.model.entity.functionality.ReservationStatus;
 import bg.tu_varna.ii.restaurantmanager.service.ReservationService;
+import jakarta.validation.Valid;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
@@ -20,8 +22,8 @@ public class ReservationController {
 
     // create a new reservation
     @PostMapping
-    public ReservationResponseDto createReservation(@RequestParam Long tableId, @RequestParam String customerName, @RequestParam String phoneNumber, @RequestParam Integer guestCount, @RequestParam LocalDateTime startTime, @RequestParam LocalDateTime endTime) {
-        Reservation reservation = reservationService.createReservation(tableId, customerName, phoneNumber, guestCount, startTime, endTime);
+    public ReservationResponseDto createReservation(@Valid @RequestBody ReservationRequestDto request) {
+        Reservation reservation = reservationService.createReservation(request.getTableId(), request.getCustomerName(), request.getPhoneNumber(), request.getGuestCount(), request.getStartTime(), request.getEndTime());
         return new ReservationResponseDto(reservation);
     }
 

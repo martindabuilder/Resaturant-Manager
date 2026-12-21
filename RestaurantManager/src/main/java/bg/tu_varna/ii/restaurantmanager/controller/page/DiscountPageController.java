@@ -1,4 +1,4 @@
-package bg.tu_varna.ii.restaurantmanager.controller.page_controllers;
+package bg.tu_varna.ii.restaurantmanager.controller.page;
 
 import bg.tu_varna.ii.restaurantmanager.model.dto.response.DiscountResponseDto;
 import bg.tu_varna.ii.restaurantmanager.model.entity.functionality.DiscountType;

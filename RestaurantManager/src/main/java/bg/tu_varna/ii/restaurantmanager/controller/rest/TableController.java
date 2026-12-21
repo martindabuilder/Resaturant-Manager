@@ -1,9 +1,11 @@
-package bg.tu_varna.ii.restaurantmanager.controller.rest_controllers;
+package bg.tu_varna.ii.restaurantmanager.controller.rest;
 
+import bg.tu_varna.ii.restaurantmanager.model.dto.request.TableRequestDto;
 import bg.tu_varna.ii.restaurantmanager.model.dto.response.TableResponseDto;
 import bg.tu_varna.ii.restaurantmanager.model.entity.RestaurantTable;
 import bg.tu_varna.ii.restaurantmanager.model.entity.functionality.TableStatus;
 import bg.tu_varna.ii.restaurantmanager.service.TableService;
+import jakarta.validation.Valid;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
@@ -21,8 +23,8 @@ public class TableController {
     // create a new table
     @PostMapping
     @PreAuthorize("hasAnyRole('ADMIN', 'MANAGER')")
-    public TableResponseDto createTable(@RequestParam Integer tableNumber, @RequestParam Integer capacity) {
-        RestaurantTable table = tableService.createTable(tableNumber, capacity);
+    public TableResponseDto createTable(@Valid @RequestBody TableRequestDto request) {
+        RestaurantTable table = tableService.createTable(request.getTableNumber(), request.getCapacity());
 
         return new TableResponseDto(table);
     }
@@ -51,10 +53,12 @@ public class TableController {
     // update a table's information
     @PutMapping("/{id}")
     @PreAuthorize("hasAnyRole('ADMIN', 'MANAGER')")
-    public TableResponseDto updateTable(@PathVariable Long id, @RequestParam Integer tableNumber, @RequestParam Integer capacity) {
-        return new TableResponseDto(tableService.updateTable(id, tableNumber, capacity));
+    public TableResponseDto updateTable(
+            @PathVariable Long id,
+            @Valid @RequestBody TableRequestDto request) {
+        return new TableResponseDto(tableService.updateTable(id, request.getTableNumber(), request.getCapacity()));
     }
-    
+
     // update table status
     @PutMapping("/{id}/status")
     @PreAuthorize("hasAnyRole('ADMIN', 'MANAGER')")

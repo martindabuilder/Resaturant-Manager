@@ -1,8 +1,10 @@
-package bg.tu_varna.ii.restaurantmanager.controller.rest_controllers;
+package bg.tu_varna.ii.restaurantmanager.controller.rest;
 
+import bg.tu_varna.ii.restaurantmanager.model.dto.request.UserRequestDto;
 import bg.tu_varna.ii.restaurantmanager.model.entity.functionality.Role;
 import bg.tu_varna.ii.restaurantmanager.model.entity.User;
 import bg.tu_varna.ii.restaurantmanager.service.UserService;
+import jakarta.validation.Valid;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import bg.tu_varna.ii.restaurantmanager.model.dto.response.UserResponseDto;
@@ -21,14 +23,8 @@ public class UserController {
 
     @PostMapping
     @PreAuthorize("hasAnyRole('ADMIN', 'MANAGER')")
-    public UserResponseDto createUser(
-            @RequestParam String username,
-            @RequestParam String password,
-            @RequestParam String firstName,
-            @RequestParam String lastName,
-            @RequestParam Role role
-    ) throws IllegalAccessException {
-        User user = userService.createUser(username, password, firstName, lastName, role);
+    public UserResponseDto createUser(@Valid @RequestBody UserRequestDto request) throws IllegalAccessException {
+        User user = userService.createUser(request.getUsername(), request.getPassword(), request.getFirstName(), request.getLastName(), request.getRole());
         return new UserResponseDto(user);
     }
 

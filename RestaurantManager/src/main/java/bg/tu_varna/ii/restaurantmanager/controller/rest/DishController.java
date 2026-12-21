@@ -1,7 +1,10 @@
-package bg.tu_varna.ii.restaurantmanager.controller.rest_controllers;
+package bg.tu_varna.ii.restaurantmanager.controller.rest;
 
+import bg.tu_varna.ii.restaurantmanager.model.dto.request.DishCreateRequestDto;
+import bg.tu_varna.ii.restaurantmanager.model.dto.request.DishUpdateRequestDto;
 import bg.tu_varna.ii.restaurantmanager.model.dto.response.DishResponseDto;
 import bg.tu_varna.ii.restaurantmanager.service.DishService;
+import jakarta.validation.Valid;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
@@ -20,15 +23,9 @@ public class DishController {
 
     @PostMapping
     @PreAuthorize("hasAnyRole('ADMIN', 'MANAGER')")
-    public DishResponseDto createDish(
-            @RequestParam String name,
-            @RequestParam(required = false) String description,
-            @RequestParam Integer weight,
-            @RequestParam BigDecimal price,
-            @RequestParam Long categoryId,
-            @RequestParam Integer quantity) {
+    public DishResponseDto createDish(@Valid @RequestBody DishCreateRequestDto request) {
 
-        return dishService.createDish(name, description, weight, price, categoryId, quantity);
+        return dishService.createDish(request.getName(), request.getDescription(), request.getWeight(), request.getPrice(), request.getCategoryId(), request.getQuantity());
     }
 
     @GetMapping
@@ -63,8 +60,10 @@ public class DishController {
 
     @PutMapping("/{id}")
     @PreAuthorize("hasAnyRole('ADMIN', 'MANAGER')")
-    public DishResponseDto updateDish(@PathVariable Long id, @RequestParam String name, @RequestParam(required = false) String description, @RequestParam Integer weight, @RequestParam BigDecimal price, @RequestParam Long categoryId) {
-        return dishService.updateDish(id, name, description, weight, price, categoryId);
+    public DishResponseDto updateDish(
+            @PathVariable Long id,
+            @Valid @RequestBody DishUpdateRequestDto request) {
+        return dishService.updateDish(id, request.getName(), request.getDescription(), request.getWeight(), request.getPrice(), request.getCategoryId());
     }
 
     @PutMapping("/{id}/active")
