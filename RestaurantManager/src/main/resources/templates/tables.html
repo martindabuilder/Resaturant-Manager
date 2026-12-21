@@ -7,68 +7,91 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Управление на маси</title>
+    <title>Управление на маси - Restaurant Manager</title>
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 
 <body>
-<main>
+<main class="tables-container">
 
     <h1>Управление на маси</h1>
 
-    <p>
+    <p class="back-link">
         <a th:href="@{/dashboard}">← Обратно към таблото</a>
     </p>
 
     <hr>
 
-    <h2>Филтриране на масите</h2>
+    <!-- Филтриране -->
+    <section class="tables-section">
 
-    <form th:action="@{/tables}" method="get">
+        <h2>Филтриране на масите</h2>
 
-        <label>Статус:</label>
+        <form th:action="@{/tables}" method="get" class="table-filter-form">
 
-        <select name="status">
-            <option value="">Всички статуси</option>
+            <div class="filter-field">
+                <label for="status">Статус:</label>
 
-            <option th:each="tableStatus : ${statuses}"
-                    th:value="${tableStatus}"
-                    th:text="${tableStatus}"
-                    th:selected="${status == tableStatus}">
-            </option>
-        </select>
+                <select id="status" name="status">
+                    <option value="">Всички статуси</option>
 
-        <label>Активност:</label>
+                    <option th:each="tableStatus : ${statuses}"
+                            th:value="${tableStatus}"
+                            th:text="${tableStatus}"
+                            th:selected="${status == tableStatus}">
+                    </option>
+                </select>
+            </div>
 
-        <select name="active">
-            <option value="">Всички</option>
-            <option value="true" th:selected="${active == true}">Активни</option>
-            <option value="false" th:selected="${active == false}">Неактивни</option>
-        </select>
+            <div class="filter-field">
+                <label for="active">Активност:</label>
 
-        <button type="submit">Филтрирай</button>
+                <select id="active" name="active">
+                    <option value="">Всички</option>
+                    <option value="true" th:selected="${active == true}">Активни</option>
+                    <option value="false" th:selected="${active == false}">Неактивни</option>
+                </select>
+            </div>
 
-        <a th:href="@{/tables}">Изчисти филтрите</a>
+            <button type="submit">Филтрирай</button>
 
-    </form>
+            <a class="clear-filters" th:href="@{/tables}">
+                Изчисти филтрите
+            </a>
+
+        </form>
+
+    </section>
 
     <hr>
 
-    <section sec:authorize="hasAnyRole('ADMIN', 'MANAGER')">
+    <!-- Добавяне на маса -->
+    <section class="tables-section"
+             sec:authorize="hasAnyRole('ADMIN', 'MANAGER')">
 
         <h2>Добавяне на нова маса</h2>
 
-        <form th:action="@{/tables/create}" method="post">
+        <form th:action="@{/tables/create}"
+              method="post"
+              class="create-table-form">
 
-            <p>
-                <label>Номер на масата:</label><br>
-                <input type="number" name="tableNumber" min="1" required>
-            </p>
+            <div class="form-field">
+                <label for="tableNumber">Номер на масата:</label>
+                <input type="number"
+                       id="tableNumber"
+                       name="tableNumber"
+                       min="1"
+                       required>
+            </div>
 
-            <p>
-                <label>Капацитет (брой места):</label><br>
-                <input type="number" name="capacity" min="1" required>
-            </p>
+            <div class="form-field">
+                <label for="capacity">Капацитет (брой места):</label>
+                <input type="number"
+                       id="capacity"
+                       name="capacity"
+                       min="1"
+                       required>
+            </div>
 
             <button type="submit">Добави маса</button>
 
@@ -78,107 +101,166 @@
 
     <hr>
 
-    <h2>Всички маси</h2>
+    <!-- Всички маси -->
+    <section class="tables-section">
 
-    <p th:if="${#lists.isEmpty(tables)}">
-        Няма намерени маси.
-    </p>
+        <h2>Всички маси</h2>
 
-    <table th:unless="${#lists.isEmpty(tables)}">
+        <p class="empty-tables"
+           th:if="${#lists.isEmpty(tables)}">
+            Няма намерени маси.
+        </p>
 
-        <thead>
-        <tr>
-            <th>ID</th>
-            <th>Номер</th>
-            <th>Капацитет</th>
-            <th>Статус</th>
-            <th>Активна</th>
-            <th>Създадена на</th>
-            <th>Действия</th>
-        </tr>
-        </thead>
+        <div class="tables-table-wrapper"
+             th:unless="${#lists.isEmpty(tables)}">
 
-        <tbody>
+            <table class="tables-table">
 
-        <tr th:each="table : ${tables}">
-            <td th:text="${table.id}"></td>
-            <td th:text="${table.tableNumber}"></td>
-            <td th:text="${table.capacity} + ' места'"></td>
-            <td th:text="${table.status}"></td>
-            <td th:text="${table.active ? 'Да' : 'Не'}"></td>
-            <td th:text="${table.createdAt}"></td>
-            <td>
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Номер</th>
+                    <th>Капацитет</th>
+                    <th>Статус</th>
+                    <th>Активна</th>
+                    <th>Създадена на</th>
+                    <th>Действия</th>
+                </tr>
+                </thead>
 
-                <details sec:authorize="hasAnyRole('ADMIN', 'MANAGER')">
-                    <summary>Редактирай</summary>
+                <tbody>
 
-                    <form th:action="@{/tables/{id}/update(id=${table.id})}"
-                          method="post">
+                <tr th:each="table : ${tables}">
 
-                        <p>
-                            <label>Номер:</label>
-                            <input type="number" name="tableNumber"
-                                   th:value="${table.tableNumber}"
-                                   min="1" required>
-                        </p>
+                    <td th:text="${table.id}"></td>
 
-                        <p>
-                            <label>Капацитет:</label>
-                            <input type="number" name="capacity"
-                                   th:value="${table.capacity}"
-                                   min="1" required>
-                        </p>
+                    <td>
+                        <strong th:text="${table.tableNumber}"></strong>
+                    </td>
 
-                        <button type="submit">Запази</button>
+                    <td th:text="${table.capacity} + ' места'"></td>
 
-                    </form>
-                </details>
+                    <td>
+                        <span class="table-status"
+                              th:classappend="${table.status.name() == 'AVAILABLE'} ? ' status-available' :
+                                              (${table.status.name() == 'OCCUPIED'} ? ' status-occupied' : ' status-reserved')"
+                              th:text="${table.status}">
+                        </span>
+                    </td>
 
-                <div sec:authorize="hasAnyRole('ADMIN', 'MANAGER', 'WAITER')">
+                    <td>
+                        <span th:if="${table.active}" class="active-label">
+                            Да
+                        </span>
 
-                    <form th:action="@{/tables/{id}/status(id=${table.id})}"
-                          method="post">
+                        <span th:unless="${table.active}" class="inactive-label">
+                            Не
+                        </span>
+                    </td>
 
-                        <label>Промени статус:</label>
+                    <td class="created-date" th:text="${table.createdAt}"></td>
 
-                        <select name="status" required>
-                            <option value="AVAILABLE">Свободна</option>
-                            <option value="OCCUPIED">Заета</option>
-                        </select>
+                    <td class="table-actions-cell">
 
-                        <button type="submit">Промени</button>
+                        <div class="table-actions">
 
-                    </form>
+                            <!-- Редактиране -->
+                            <details class="edit-table-details"
+                                     sec:authorize="hasAnyRole('ADMIN', 'MANAGER')">
 
-                </div>
+                                <summary>Редактирай</summary>
 
-                <div sec:authorize="hasAnyRole('ADMIN', 'MANAGER')">
+                                <form th:action="@{/tables/{id}/update(id=${table.id})}"
+                                      method="post"
+                                      class="edit-table-form">
 
-                    <form th:if="${table.active}"
-                          th:action="@{/tables/{id}/deactivate(id=${table.id})}"
-                          method="post">
+                                    <div class="form-field">
+                                        <label>Номер:</label>
+                                        <input type="number"
+                                               name="tableNumber"
+                                               th:value="${table.tableNumber}"
+                                               min="1"
+                                               required>
+                                    </div>
 
-                        <button type="submit">Деактивирай</button>
+                                    <div class="form-field">
+                                        <label>Капацитет:</label>
+                                        <input type="number"
+                                               name="capacity"
+                                               th:value="${table.capacity}"
+                                               min="1"
+                                               required>
+                                    </div>
 
-                    </form>
+                                    <button type="submit">Запази промените</button>
 
-                    <form th:unless="${table.active}"
-                          th:action="@{/tables/{id}/activate(id=${table.id})}"
-                          method="post">
+                                </form>
 
-                        <button type="submit">Активирай</button>
+                            </details>
 
-                    </form>
+                            <!-- Промяна на статус -->
+                            <form th:action="@{/tables/{id}/status(id=${table.id})}"
+                                  method="post"
+                                  class="change-status-form"
+                                  sec:authorize="hasAnyRole('ADMIN', 'MANAGER', 'WAITER')">
 
-                </div>
+                                <label>Промени статус:</label>
 
-            </td>
+                                <select name="status" required>
+                                    <option value="AVAILABLE"
+                                            th:selected="${table.status.name() == 'AVAILABLE'}">
+                                        Свободна
+                                    </option>
 
-        </tr>
+                                    <option value="OCCUPIED"
+                                            th:selected="${table.status.name() == 'OCCUPIED'}">
+                                        Заета
+                                    </option>
+                                </select>
 
-        </tbody>
+                                <button type="submit">Промени</button>
 
-    </table>
+                            </form>
+
+                            <!-- Активиране / деактивиране -->
+                            <div class="activation-actions"
+                                 sec:authorize="hasAnyRole('ADMIN', 'MANAGER')">
+
+                                <form th:if="${table.active}"
+                                      th:action="@{/tables/{id}/deactivate(id=${table.id})}"
+                                      method="post">
+
+                                    <button type="submit" class="deactivate-button">
+                                        Деактивирай
+                                    </button>
+
+                                </form>
+
+                                <form th:unless="${table.active}"
+                                      th:action="@{/tables/{id}/activate(id=${table.id})}"
+                                      method="post">
+
+                                    <button type="submit" class="activate-button">
+                                        Активирай
+                                    </button>
+
+                                </form>
+
+                            </div>
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
 
 </main>
 </body>

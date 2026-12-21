@@ -5,61 +5,116 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta th:if="${orderStatus != 'COMPLETED' and orderStatus != 'CANCELLED'}"
+    <meta th:if="${orderStatus != 'COMPLETED' and orderStatus != 'CANCELLED' and !allItemsServed}"
           http-equiv="refresh" content="10">
 
     <title>Поръчка - Restaurant Manager</title>
+
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
-<main>
+
+<main class="success-container">
+
+    <div class="success-icon">✓</div>
+
     <h1>Restaurant Manager</h1>
 
     <h2>Поръчка № <span th:text="${orderId}"></span></h2>
 
-    <p>
-        Маса:
-        <strong th:text="${tableNumber}"></strong>
+    <p class="success-intro">
+        Благодарим Ви за поръчката!
     </p>
 
-    <!-- Поръчката все още се приготвя -->
-    <div th:if="${orderStatus == 'OPEN' or orderStatus == 'IN_PROGRESS'}">
-        <h3>Поръчката се приготвя!</h3>
-        <p>Персоналът подготвя Вашите ястия.</p>
+    <div class="reservation-details">
+
+        <p>
+            Маса:
+            <strong th:text="${tableNumber}"></strong>
+        </p>
+
+        <p>
+            Статус:
+            <strong class="reservation-status"
+                    th:text="${orderStatus}"></strong>
+        </p>
+
     </div>
 
-    <!-- Поръчката е готова, но още не всички ястия са сервирани -->
-    <div th:if="${orderStatus == 'READY' and !allItemsServed}">
+    <!-- Поръчката се приготвя -->
+    <div th:if="${orderStatus == 'OPEN' or orderStatus == 'IN_PROGRESS'}"
+         class="status-message">
+
+        <h3>Поръчката се приготвя!</h3>
+
+        <p>
+            Персоналът подготвя Вашите ястия.
+            Моля, изчакайте малко.
+        </p>
+
+    </div>
+
+    <!-- Поръчката е готова, но не всички ястия са сервирани -->
+    <div th:if="${orderStatus == 'READY' and !allItemsServed}"
+         class="status-message">
+
         <h3>Вашата поръчка е готова!</h3>
-        <p>Сервитьорът скоро ще Ви я сервира.</p>
+
+        <p>
+            Сервитьорът скоро ще Ви я сервира.
+        </p>
+
     </div>
 
     <!-- Всички ястия са сервирани -->
-    <div th:if="${allItemsServed}">
+    <div th:if="${allItemsServed}"
+         class="status-message">
+
         <h3>Всички ястия са сервирани!</h3>
-        <p>Приятен апетит!</p>
-        <p>Можете да продължите към плащането.</p>
+
+        <p>
+            Приятен апетит!
+        </p>
+
+        <p>
+            Можете да продължите към плащането.
+        </p>
 
         <a th:href="@{/payment(orderId=${orderId})}">
             <button type="button">Плати</button>
         </a>
+
     </div>
 
-    <!-- Поръчката е платена и приключена -->
-    <div th:if="${orderStatus == 'COMPLETED'}">
+    <!-- Поръчката е приключена -->
+    <div th:if="${orderStatus == 'COMPLETED'}"
+         class="status-message">
+
         <h3>Плащането е успешно!</h3>
-        <p>Благодарим Ви, че посетихте нашия ресторант!</p>
+
+        <p>
+            Благодарим Ви, че посетихте нашия ресторант!
+        </p>
+
     </div>
 
     <!-- Поръчката е отменена -->
-    <div th:if="${orderStatus == 'CANCELLED'}">
+    <div th:if="${orderStatus == 'CANCELLED'}"
+         class="status-message">
+
         <h3>Поръчката е отменена.</h3>
-        <p>Моля, обърнете се към персонала.</p>
+
+        <p>
+            Моля, обърнете се към персонала за повече информация.
+        </p>
+
     </div>
 
-    <p>
+    <p class="home-link">
         <a th:href="@{/}">Към началната страница</a>
     </p>
+
 </main>
+
 </body>
 </html>

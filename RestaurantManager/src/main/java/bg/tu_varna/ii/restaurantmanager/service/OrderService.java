@@ -339,7 +339,7 @@ public class OrderService {
 
     // notifies when a dish is out of stock
     private void notifyWhenItemOutOfStock(Dish dish) {
-        List<Role> recipientRoles = List.of(Role.ADMIN, Role.MANAGER, Role.CHEF);
+        List<Role> recipientRoles = List.of(Role.ADMIN, Role.MANAGER, Role.WAITER, Role.CHEF);
         List<User> recipients = recipientRoles.stream().flatMap(role -> userRepository.findByRole(role).stream()).filter(User::isEnabled).toList();
 
         for (User recipient : recipients) {

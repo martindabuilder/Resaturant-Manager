@@ -1,4 +1,4 @@
-package bg.tu_varna.ii.restaurantmanager.model.dto.response.reports;
+package bg.tu_varna.ii.restaurantmanager.model.dto.response;
 import bg.tu_varna.ii.restaurantmanager.model.entity.Notification;
 import bg.tu_varna.ii.restaurantmanager.model.entity.functionality.NotificationType;
 import java.time.LocalDateTime;

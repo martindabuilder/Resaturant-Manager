@@ -37,6 +37,9 @@ public class Reservation {
     @Column(nullable = false, updatable = false)
     private LocalDateTime createdAt;
 
+    @Column(nullable = false)
+    private boolean upcomingNotificationSent = false;
+
     protected Reservation(){}
 
     public Reservation(
@@ -85,4 +88,7 @@ public class Reservation {
     protected void onCreate() {
         createdAt = LocalDateTime.now();
     }
+
+    public boolean isUpcomingNotificationSent() {return upcomingNotificationSent;}
+    public void setUpcomingNotificationSent(boolean upcomingNotificationSent) {this.upcomingNotificationSent = upcomingNotificationSent;}
 }

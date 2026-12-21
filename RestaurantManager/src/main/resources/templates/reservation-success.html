@@ -3,51 +3,92 @@
 <html lang="bg" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Успешна резервация</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Успешна резервация - Restaurant Manager</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
 
-<h1>Резервацията е изпратена успешно!</h1>
+<main class="success-container">
 
-<p>Благодарим Ви!</p>
+    <div class="success-icon">✓</div>
 
-<div th:if="${reservationId != null}">
-    <p>
-        Номер на резервацията:
-        <strong th:text="${reservationId}"></strong>
+    <h1>Restaurant Manager</h1>
+
+    <h2>Резервацията е изпратена успешно!</h2>
+
+    <p class="success-intro">
+        Благодарим Ви, че избрахте нашия ресторант!
     </p>
 
-    <p>
-        Статус:
-        <strong th:text="${reservationStatus}"></strong>
+    <div th:if="${reservationId != null}" class="reservation-details">
+
+        <p>
+            Номер на резервацията:
+            <strong th:text="${reservationId}"></strong>
+        </p>
+
+        <p>
+            Статус:
+            <span class="reservation-status"
+                  th:text="${reservationStatus}"></span>
+        </p>
+
+        <div th:if="${reservationStatus == 'PENDING'}"
+             class="status-message">
+            <h3>Очакваме потвърждение!</h3>
+            <p>
+                Вашата заявка е получена успешно.
+                Очаквайте потвърждение от ресторанта.
+            </p>
+        </div>
+
+        <div th:if="${reservationStatus == 'CONFIRMED'}"
+             class="status-message">
+            <h3>Вашата резервация е потвърдена!</h3>
+            <p>
+                Очакваме Ви с нетърпение!
+                Благодарим Ви за доверието.
+            </p>
+        </div>
+
+        <div th:if="${reservationStatus == 'SEATED'}"
+             class="status-message">
+            <h3>Добре дошли!</h3>
+            <p>
+                Вече сте настанени и можете да направите своята поръчка.
+            </p>
+
+            <a th:href="@{/menu(tableId=${tableId})}">
+                <button type="button">Отвори менюто</button>
+            </a>
+        </div>
+
+        <div th:if="${reservationStatus == 'CANCELLED'}"
+             class="status-message">
+            <h3>Резервацията е отменена.</h3>
+            <p>
+                Моля, свържете се с ресторанта за повече информация.
+            </p>
+        </div>
+
+        <div th:if="${reservationStatus == 'COMPLETED'}"
+             class="status-message">
+            <h3>Резервацията е приключила.</h3>
+            <p>
+                Благодарим Ви, че посетихте нашия ресторант!
+            </p>
+        </div>
+
+    </div>
+
+    <p class="home-link">
+        <a th:href="@{/}">Към началната страница</a>
     </p>
 
-    <div th:if="${reservationStatus == 'PENDING'}">
-        <p>Очаквайте потвърждение от ресторанта.</p>
-    </div>
-
-    <div th:if="${reservationStatus == 'CONFIRMED'}">
-        <p>Резервацията Ви е потвърдена. Очакваме Ви!</p>
-    </div>
-
-    <div th:if="${reservationStatus == 'SEATED'}">
-        <p>Настанени сте! Вече можете да направите поръчка.</p>
-
-        <a th:href="@{/menu(tableId=${tableId})}">
-            <button type="button">Отвори менюто</button>
-        </a>
-    </div>
-
-    <div th:if="${reservationStatus == 'CANCELLED'}">
-        <p>Резервацията е отказана или отменена.</p>
-    </div>
-
-    <div th:if="${reservationStatus == 'COMPLETED'}">
-        <p>Резервацията е приключила.</p>
-    </div>
-</div>
-
-<a th:href="@{/}">Към началната страница</a>
+</main>
 
 </body>
 </html>

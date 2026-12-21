@@ -31,4 +31,17 @@ public interface ReservationRepository extends JpaRepository<Reservation, Long> 
     // Checks for OTHER reservations active at the current moment
     @Query("SELECT COUNT(r) > 0 FROM Reservation r WHERE r.table.id = :tableId AND r.id <> :reservationId AND r.status IN :statuses AND r.startTime <= :currentTime AND r.endTime > :currentTime")
     boolean existsOtherBlockingReservation(@Param("tableId") Long tableId, @Param("reservationId") Long reservationId, @Param("currentTime") LocalDateTime currentTime, @Param("statuses") List<ReservationStatus> statuses);
+
+    @Query("""
+        SELECT r FROM Reservation r
+        WHERE r.status = :status
+        AND r.startTime > :currentTime
+        AND r.startTime <= :reminderTime
+        AND r.upcomingNotificationSent = false
+        """)
+    List<Reservation> findReservationsForUpcomingNotification(
+            @Param("status") ReservationStatus status,
+            @Param("currentTime") LocalDateTime currentTime,
+            @Param("reminderTime") LocalDateTime reminderTime
+    );
 }

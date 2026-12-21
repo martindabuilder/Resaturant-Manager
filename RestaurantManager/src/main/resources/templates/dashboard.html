@@ -1,50 +1,152 @@
-
 <!DOCTYPE html>
 <html lang="bg" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Restaurant Manager - Dashboard</title>
+
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
 
-<main>
-    <h1>Restaurant Manager</h1>
+<main class="dashboard-container">
 
-    <h2>Табло за управление</h2>
+    <header class="dashboard-header">
+        <h1>Restaurant Manager</h1>
+        <h2>Табло за управление</h2>
 
-    <p>
-        Добре дошли,
-        <strong th:text="${username}">Username</strong>!
-    </p>
+        <p>
+            Добре дошли,
+            <strong th:text="${username}">Username</strong>!
+        </p>
 
-    <p>
-        Ваша роля:
-        <strong th:text="${role}">ROLE</strong>
-    </p>
+        <p>
+            Ваша роля:
+            <strong class="role-label" th:text="${role}">ROLE</strong>
+        </p>
+    </header>
 
     <hr>
 
-    <h3>Управление на ресторанта</h3>
+    <section class="dashboard-section">
 
-    <ul>
-        <li><a th:href="@{/users}">Служители</a></li>
-        <li><a th:href="@{/categories}">Категории</a></li>
-        <li><a th:href="@{/shifts}">Управление на смени</a></li>
-        <li><a th:href="@{/dishes}">Ястия</a></li>
-        <li><a th:href="@{/tables}">Управление на маси</a></li>
-        <li><a th:href="@{/reservations}">Резервации</a></li>
-        <li><a th:href="@{/orders}">Поръчки</a></li>
-        <li><a th:href="@{/discounts}">Отстъпки</a></li>
-        <li><a th:href="@{/manager/bills}">Управление на сметки</a></li>
-        <li><a th:href="@{/reports}">Справки и отчети</a></li>
-        <li><a th:href="@{/notifications}">Известия</a></li>
-    </ul>
+        <h3>Управление на ресторанта</h3>
 
+        <nav class="dashboard-grid">
 
-    <form th:action="@{/logout}" method="post">
-        <button type="submit">Изход</button>
+            <a class="dashboard-button" th:href="@{/users}">
+                Служители
+            </a>
+
+            <a class="dashboard-button" th:href="@{/categories}">
+                Категории
+            </a>
+
+            <a class="dashboard-button" th:href="@{/shifts}">
+                Управление на смени
+            </a>
+
+            <a class="dashboard-button" th:href="@{/dishes}">
+                Ястия
+            </a>
+
+            <a class="dashboard-button" th:href="@{/tables}">
+                Управление на маси
+            </a>
+
+            <a class="dashboard-button" th:href="@{/reservations}">
+                Резервации
+            </a>
+
+            <a class="dashboard-button" th:href="@{/orders}">
+                Поръчки
+            </a>
+
+            <a class="dashboard-button" th:href="@{/discounts}">
+                Отстъпки
+            </a>
+
+            <a class="dashboard-button" th:href="@{/manager/bills}">
+                Управление на сметки
+            </a>
+
+            <a class="dashboard-button" th:href="@{/reports}">
+                Справки и отчети
+            </a>
+
+        </nav>
+
+    </section>
+
+    <hr>
+
+    <section class="notifications-section">
+
+        <h3>Известия</h3>
+
+        <p class="notification-counter">
+            Непрочетени известия:
+            <strong th:text="${unreadNotificationCount}">0</strong>
+        </p>
+
+        <p class="empty-notifications"
+           th:if="${#lists.isEmpty(notifications)}">
+            Нямате известия.
+        </p>
+
+        <div th:each="notification : ${notifications}"
+             class="notification-card"
+             th:classappend="${!notification.read} ? ' unread-notification' : ''">
+
+            <div class="notification-header">
+                <strong th:text="${notification.type}">
+                    Тип известие
+                </strong>
+
+                <span th:if="${notification.read}"
+                      class="read-status">
+                    Прочетено
+                </span>
+
+                <span th:unless="${notification.read}"
+                      class="unread-status">
+                    Непрочетено
+                </span>
+            </div>
+
+            <p th:text="${notification.message}">
+                Описание на известието
+            </p>
+
+            <p class="notification-date">
+                Дата:
+                <span th:text="${notification.createdAt}">Дата</span>
+            </p>
+
+            <form th:if="${!notification.read}"
+                  th:action="@{/notifications/{id}/read(id=${notification.id})}"
+                  method="post">
+
+                <button type="submit">
+                    Маркирай като прочетено
+                </button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+    <hr>
+
+    <form th:action="@{/logout}" method="post"
+          class="logout-form">
+
+        <button type="submit" class="logout-button">
+            Изход
+        </button>
+
     </form>
 
 </main>

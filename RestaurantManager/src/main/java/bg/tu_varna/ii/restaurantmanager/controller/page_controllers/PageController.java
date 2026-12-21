@@ -6,6 +6,7 @@ import bg.tu_varna.ii.restaurantmanager.model.dto.response.OrderResponseDto;
 import bg.tu_varna.ii.restaurantmanager.model.entity.functionality.OrderItemStatus;
 import bg.tu_varna.ii.restaurantmanager.model.entity.functionality.ReservationStatus;
 import bg.tu_varna.ii.restaurantmanager.model.entity.functionality.TableStatus;
+import bg.tu_varna.ii.restaurantmanager.repository.UserRepository;
 import bg.tu_varna.ii.restaurantmanager.service.*;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -26,6 +27,8 @@ public class PageController {
     private final OrderService orderService;
     private final UserService userService;
     private final ReservationService reservationService;
+    private final NotificationService notificationService;
+    private final UserRepository userRepository;
 
     public PageController(
             TableService tableService,
@@ -33,7 +36,9 @@ public class PageController {
             CategoryService categoryService,
             OrderService orderService,
             UserService userService,
-            ReservationService reservationService) {
+            ReservationService reservationService,
+            NotificationService notificationService,
+            UserRepository userRepository) {
 
         this.tableService = tableService;
         this.dishService = dishService;
@@ -41,6 +46,8 @@ public class PageController {
         this.orderService = orderService;
         this.userService = userService;
         this.reservationService = reservationService;
+        this.notificationService = notificationService;
+        this.userRepository = userRepository;
     }
 
     @GetMapping("/")
@@ -63,7 +70,31 @@ public class PageController {
                 .orElse("UNKNOWN");
 
         model.addAttribute("role", role);
+
+        var user = userRepository.findByUsername(authentication.getName())
+                .orElseThrow(() -> new IllegalStateException("Authenticated user not found."));
+
+        var notifications = notificationService.getUserNotifications(user.getId())
+                .stream()
+                .map(bg.tu_varna.ii.restaurantmanager.model.dto.response.NotificationResponseDto::new)
+                .toList();
+
+        model.addAttribute("notifications", notifications);
+
+        model.addAttribute(
+                "unreadNotificationCount",
+                notificationService.getUnreadNotificationCount(user.getId())
+        );
+
         return "dashboard";
+    }
+
+    @PostMapping("/notifications/{notificationId}/read")
+    public String markNotificationAsRead(@PathVariable Long notificationId, Authentication authentication) throws IllegalAccessException {
+        var user = userRepository.findByUsername(authentication.getName()).orElseThrow(() -> new IllegalStateException("Authenticated user not found."));
+        notificationService.markAsRead(notificationId, user.getId());
+
+        return "redirect:/dashboard";
     }
 
     @GetMapping("/tables-selection")
@@ -73,21 +104,14 @@ public class PageController {
     }
 
     @GetMapping("/menu")
-    public String menuPage(
-            @RequestParam Long tableId,
-            HttpSession session,
-            Model model) {
-
+    public String menuPage(@RequestParam Long tableId, HttpSession session, Model model) {
         var table = tableService.getTableById(tableId);
 
         if (!table.isActive()) {
             throw new BusinessRuleException("Масата не е активна.");
         }
 
-        // Свободните маси са достъпни за всички клиенти.
         boolean isAvailable = table.getStatus() == TableStatus.AVAILABLE;
-
-        // Проверка за клиент със собствена резервация.
         boolean hasSeatedReservation = false;
 
         Object reservationIdObject = session.getAttribute("customerReservationId");
