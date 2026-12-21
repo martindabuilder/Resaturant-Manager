@@ -3,8 +3,12 @@ package bg.tu_varna.ii.restaurantmanager.controller;
 
 import bg.tu_varna.ii.restaurantmanager.exception.BusinessRuleException;
 import bg.tu_varna.ii.restaurantmanager.model.dto.response.DishResponseDto;
+import bg.tu_varna.ii.restaurantmanager.model.entity.functionality.ReservationStatus;
+import bg.tu_varna.ii.restaurantmanager.model.entity.functionality.TableStatus;
 import bg.tu_varna.ii.restaurantmanager.service.DishService;
 import bg.tu_varna.ii.restaurantmanager.service.OrderService;
+import bg.tu_varna.ii.restaurantmanager.service.ReservationService;
+import bg.tu_varna.ii.restaurantmanager.service.TableService;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -13,6 +17,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
 import java.math.BigDecimal;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -22,12 +27,16 @@ public class CustomerCartController {
 
     private final DishService dishService;
     private final OrderService orderService;
+    private final TableService tableService;
+    private final ReservationService reservationService;
 
     public CustomerCartController(
             DishService dishService,
-            OrderService orderService) {
+            OrderService orderService, TableService tableService, ReservationService reservationService) {
         this.dishService = dishService;
         this.orderService = orderService;
+        this.tableService = tableService;
+        this.reservationService = reservationService;
     }
 
     @SuppressWarnings("unchecked")
@@ -43,11 +52,46 @@ public class CustomerCartController {
         return cart;
     }
 
+    private void validateTableAccess(Long tableId, HttpSession session) {
+        var table = tableService.getTableById(tableId);
+
+        if (!table.isActive()) {
+            throw new BusinessRuleException("Масата не е активна.");
+        }
+
+        Object reservationIdObject = session.getAttribute("customerReservationId");
+
+        if (reservationIdObject instanceof Long reservationId) {
+
+            var reservation = reservationService.getReservationById(reservationId);
+
+            LocalDateTime now = LocalDateTime.now();
+
+            boolean validReservation =
+                    reservation.getTable().getId().equals(tableId)
+                            && reservation.getStatus() == ReservationStatus.SEATED
+                            && !now.isBefore(reservation.getStartTime())
+                            && now.isBefore(reservation.getEndTime());
+
+            if (!validReservation) {
+                throw new BusinessRuleException("Нямате право да поръчвате от тази маса чрез резервацията.");
+            }
+
+            return;
+        }
+
+        if (table.getStatus() != TableStatus.AVAILABLE) {
+            throw new BusinessRuleException("Масата не е свободна за поръчка.");
+        }
+    }
+
     @PostMapping("/cart/add")
     public String addToCart(
             @RequestParam Long tableId,
             @RequestParam Long dishId,
             HttpSession session) {
+
+        validateTableAccess(tableId, session);
 
         DishResponseDto dish = dishService.getDishById(dishId);
 
@@ -70,10 +114,14 @@ public class CustomerCartController {
     }
 
     @PostMapping("/cart/remove")
-    public String removeFromCart(
-            @RequestParam Long tableId,
-            @RequestParam Long dishId,
-            HttpSession session) {
+    public String removeFromCart(@RequestParam Long tableId, @RequestParam Long dishId, HttpSession session) {
+        validateTableAccess(tableId, session);
+
+        Object selectedTable = session.getAttribute("customerTableId");
+
+        if (selectedTable == null || !selectedTable.equals(tableId)) {
+            throw new BusinessRuleException("Избраната маса не съвпада с масата в количката.");
+        }
 
         getCart(session).remove(dishId);
 
@@ -81,10 +129,15 @@ public class CustomerCartController {
     }
 
     @GetMapping("/cart")
-    public String viewCart(
-            @RequestParam Long tableId,
-            HttpSession session,
-            Model model) {
+    public String viewCart(@RequestParam Long tableId, HttpSession session, Model model) {
+        validateTableAccess(tableId, session);
+
+        Object selectedTable = session.getAttribute("customerTableId");
+
+        if (selectedTable == null || !selectedTable.equals(tableId)) {
+            throw new BusinessRuleException("Избраната маса не съвпада с масата в количката.");
+        }
+
 
         Map<Long, Integer> cart = getCart(session);
 
@@ -116,11 +169,11 @@ public class CustomerCartController {
 
 
     @PostMapping("/cart/submit")
-    public String submitOrder(
-            @RequestParam Long tableId,
-            HttpSession session) {
+    public String submitOrder(@RequestParam Long tableId, HttpSession session) {
 
         Map<Long, Integer> cart = getCart(session);
+
+        validateTableAccess(tableId, session);
 
         if (cart.isEmpty()) {
             throw new BusinessRuleException("Количката е празна.");

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="bg" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Достъп до резервация</title>
+    <link rel="stylesheet" th:href="@{/css/reservation-access.css}">
+</head>
+<body>
+
+<div class="reservation-access-container">
+    <h1>Настани се по резервация</h1>
+    <p>Въведи името и телефона, използвани при резервацията.</p>
+
+    <form th:action="@{/reservation-access/verify}" method="post">
+
+        <label for="customerName">Име</label>
+        <input type="text"
+               id="customerName"
+               name="customerName"
+               required>
+
+        <label for="phoneNumber">Телефонен номер</label>
+        <input type="tel"
+               id="phoneNumber"
+               name="phoneNumber"
+               required>
+
+        <p class="error-message"
+           th:if="${error}"
+           th:text="${error}">
+        </p>
+
+        <button type="submit">Продължи към менюто</button>
+    </form>
+
+    <a th:href="@{/}">Обратно към началната страница</a>
+</div>
+
+</body>
+</html>

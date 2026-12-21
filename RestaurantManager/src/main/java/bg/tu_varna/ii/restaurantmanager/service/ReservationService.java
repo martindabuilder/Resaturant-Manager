@@ -146,7 +146,7 @@ public class ReservationService {
 
         // When the reservation is completed, check for unfinished orders and other active reservations
         if (newStatus == ReservationStatus.COMPLETED) {
-            List<OrderStatus> unfinishedStatuses = List.of(OrderStatus.OPEN, OrderStatus.IN_PROGRESS, OrderStatus.READY);
+            List<OrderStatus> unfinishedStatuses = List.of(OrderStatus.OPEN, OrderStatus.IN_PROGRESS, OrderStatus.READY, OrderStatus.SERVED);
 
             boolean hasUnfinishedOrder = orderRepository.existsByTable_IdAndStatusIn(table.getId(), unfinishedStatuses);
 
@@ -172,6 +172,28 @@ public class ReservationService {
                 .stream()
                 .map(ReservationResponseDto::new)
                 .toList();
+    }
+
+    // Finds a confirmed reservation using customer name and phone number
+    @Transactional(readOnly = true)
+    public Reservation findReservationForCustomer(String customerName, String phoneNumber) {
+        if (customerName == null || customerName.isBlank()) {
+            throw new BusinessRuleException("Моля, въведете име.");
+        }
+
+        if (phoneNumber == null || phoneNumber.isBlank()) {
+            throw new BusinessRuleException("Моля, въведете телефонен номер.");
+        }
+
+        Reservation reservation = reservationRepository.findByCustomerNameIgnoreCaseAndPhoneNumberAndStatus(customerName.trim(), phoneNumber.trim(), ReservationStatus.SEATED).orElseThrow(() -> new BusinessRuleException("Не е намерена настанена резервация с тези данни."));
+
+        LocalDateTime now = LocalDateTime.now();
+
+        if (now.isBefore(reservation.getStartTime()) || !now.isBefore(reservation.getEndTime())) {
+            throw new BusinessRuleException("Резервацията не е активна в момента.");
+        }
+
+        return reservation;
     }
 
 }

@@ -66,6 +66,8 @@ public class SecurityConfig {
                                 "/order-success",
                                 "/reservation",
                                 "/reservation-success",
+                                "/reservation-access",
+                                "/reservation-access/**",
                                 "/payment",
                                 "/payment-success",
                                 "/access-denied",

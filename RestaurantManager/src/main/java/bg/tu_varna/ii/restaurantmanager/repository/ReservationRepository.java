@@ -42,6 +42,12 @@ public interface ReservationRepository extends JpaRepository<Reservation, Long> 
     List<Reservation> findReservationsForUpcomingNotification(
             @Param("status") ReservationStatus status,
             @Param("currentTime") LocalDateTime currentTime,
-            @Param("reminderTime") LocalDateTime reminderTime
+            @Param("reminderTime") LocalDateTime reminderTime);
+
+    @EntityGraph(attributePaths = {"table"})
+    Optional<Reservation> findByCustomerNameIgnoreCaseAndPhoneNumberAndStatus(
+            String customerName,
+            String phoneNumber,
+            ReservationStatus status
     );
 }

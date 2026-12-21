@@ -18,6 +18,8 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
+import java.time.LocalDateTime;
+
 @Controller
 public class PageController {
 
@@ -103,6 +105,26 @@ public class PageController {
         return "tables-selection";
     }
 
+    @GetMapping("/reservation-access")
+    public String reservationAccessPage() {
+        return "reservation-access";
+    }
+
+    @PostMapping("/reservation-access/verify")
+    public String verifyReservation(@RequestParam String customerName, @RequestParam String phoneNumber, HttpSession session, Model model) {
+        try {
+            var reservation = reservationService.findReservationForCustomer(customerName, phoneNumber);
+
+            session.setAttribute("customerReservationId", reservation.getId());
+
+            return "redirect:/menu?tableId=" + reservation.getTable().getId();
+
+        } catch (BusinessRuleException exception) {
+            model.addAttribute("error", exception.getMessage());
+            return "reservation-access";
+        }
+    }
+
     @GetMapping("/menu")
     public String menuPage(@RequestParam Long tableId, HttpSession session, Model model) {
         var table = tableService.getTableById(tableId);
@@ -118,7 +140,14 @@ public class PageController {
 
         if (reservationIdObject instanceof Long reservationId) {
             var reservation = reservationService.getReservationById(reservationId);
-            hasSeatedReservation = reservation.getTable().getId().equals(tableId) && reservation.getStatus() == ReservationStatus.SEATED;
+
+            LocalDateTime now = LocalDateTime.now();
+
+            hasSeatedReservation =
+                    reservation.getTable().getId().equals(tableId)
+                            && reservation.getStatus() == ReservationStatus.SEATED
+                            && !now.isBefore(reservation.getStartTime())
+                            && now.isBefore(reservation.getEndTime());
         }
 
         if (!isAvailable && !hasSeatedReservation) {

@@ -326,15 +326,22 @@ public class OrderService {
         RestaurantOrder order = getOrderById(orderId);
 
         if (order.getStatus() != OrderStatus.SERVED) {
-            throw new BusinessRuleException("Only served orders can be completed.");
+            throw new BusinessRuleException(
+                    "Only served orders can be completed."
+            );
         }
 
         RestaurantTable table = order.getTable();
         order.setStatus(OrderStatus.COMPLETED);
         orderRepository.save(order);
 
-        table.setStatus(TableStatus.AVAILABLE);
-        tableRepository.save(table);
+        // Проверяваме дали има настанена резервация за масата
+        boolean hasSeatedReservation = reservationRepository.findByTable_Id(table.getId()).stream().anyMatch(reservation -> reservation.getStatus() == ReservationStatus.SEATED);
+
+        if (!hasSeatedReservation) {
+            table.setStatus(TableStatus.AVAILABLE);
+            tableRepository.save(table);
+        }
     }
 
     // notifies when a dish is out of stock
@@ -446,9 +453,7 @@ public class OrderService {
 
 
     // Creates an order for a customer with a seated reservation
-    public RestaurantOrder createCustomerOrderForReservation(
-            Long tableId,
-            Long reservationId) {
+    public RestaurantOrder createCustomerOrderForReservation(Long tableId, Long reservationId) {
 
         Reservation reservation = reservationRepository.findWithTableById(reservationId).orElseThrow(() -> new ResourceNotFoundException("Reservation not found."));
 
@@ -458,6 +463,12 @@ public class OrderService {
 
         if (!reservation.getTable().getId().equals(tableId)) {
             throw new BusinessRuleException("The reservation does not belong to this table.");
+        }
+
+        java.time.LocalDateTime now = java.time.LocalDateTime.now();
+
+        if (now.isBefore(reservation.getStartTime()) || !now.isBefore(reservation.getEndTime())) {
+            throw new BusinessRuleException("The reservation is not active at this time.");
         }
 
         RestaurantTable table = tableRepository.findById(tableId).orElseThrow(() -> new ResourceNotFoundException("Table not found."));
