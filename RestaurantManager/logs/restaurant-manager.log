@@ -2749,3 +2749,1853 @@ Identify and stop the process that's listening on port 8081 or configure this ap
 	{ [/error], produces [text/html]}: errorHtml(HttpServletRequest,HttpServletResponse)
 2026-12-21 13:13:26 [main] DEBUG org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 143 mappings in 'requestMappingHandlerMapping'
 2026-12-21 13:13:28 [main] INFO  bg.tu_varna.ii.restaurantmanager.RestaurantManagerApplication - Started RestaurantManagerApplication in 18.215 seconds (process running for 20.717)
+2026-12-21 13:14:34 [http-nio-8081-exec-1] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - Mapped to bg.tu_varna.ii.restaurantmanager.controller.page_controllers.PageController#loginPage()
+2026-12-21 13:14:40 [http-nio-8081-exec-5] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - Mapped to bg.tu_varna.ii.restaurantmanager.controller.page_controllers.PageController#dashboard(Authentication, Model)
+2026-12-21 13:14:41 [http-nio-8081-exec-7] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - Mapped to bg.tu_varna.ii.restaurantmanager.controller.page_controllers.TablePageController#tablesPage(TableStatus, Boolean, Model)
+2026-12-21 13:15:06 [http-nio-8081-exec-9] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - Mapped to bg.tu_varna.ii.restaurantmanager.controller.page_controllers.TablePageController#updateTableStatus(Long, TableStatus)
+2026-12-21 13:15:06 [http-nio-8081-exec-10] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - Mapped to bg.tu_varna.ii.restaurantmanager.controller.page_controllers.TablePageController#tablesPage(TableStatus, Boolean, Model)
+2026-12-21 13:17:25 [main] INFO  bg.tu_varna.ii.restaurantmanager.RestaurantManagerApplication - Starting RestaurantManagerApplication using Java 21.0.13 with PID 10620 (C:\Users\User\Desktop\saitchetaproekti\Resaturant Manager\RestaurantManager\target\classes started by User in C:\Users\User\Desktop\saitchetaproekti\Resaturant Manager\RestaurantManager)
+2026-12-21 13:17:25 [main] INFO  bg.tu_varna.ii.restaurantmanager.RestaurantManagerApplication - No active profile set, falling back to 1 default profile: "default"
+2026-12-21 13:17:40 [main] WARN  org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with an AuthenticationProvider bean. UserDetailsService beans will not be used by Spring Security for automatically configuring username/password login. Consider removing the AuthenticationProvider bean. Alternatively, consider using the UserDetailsService in a manually instantiated DaoAuthenticationProvider. If the current configuration is intentional, to turn off this warning, increase the logging level of 'org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer' to ERROR
+2026-12-21 13:17:41 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.BillController:
+	{PUT [/restaurant/bills/{billId}/discount/{discountId}]}: applyDiscount(Long,Long)
+	{GET [/restaurant/bills/{billId}]}: getBillById(Long)
+	{GET [/restaurant/bills/order/{orderId}]}: getBillByOrder(Long)
+	{POST [/restaurant/bills/order/{orderId}]}: createBill(Long)
+2026-12-21 13:17:41 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.CategoryController:
+	{GET [/restaurant/categories]}: getAllCategories()
+	{PUT [/restaurant/categories/{id}/activate]}: activateCategory(Long)
+	{GET [/restaurant/categories/search]}: searchCategories(String)
+	{GET [/restaurant/categories/{id}]}: getCategoryById(Long)
+	{PUT [/restaurant/categories/{id}]}: updateCategory(Long,String,String)
+	{POST [/restaurant/categories]}: createCategory(String,String)
+	{PUT [/restaurant/categories/{id}/deactivate]}: deactivateCategory(Long)
+	{GET [/restaurant/categories/status]}: getCategoriesByStatus(boolean)
+2026-12-21 13:17:41 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.CustomerCartController:
+	{POST [/cart/remove]}: removeFromCart(Long,Long,HttpSession)
+	{POST [/cart/submit]}: submitOrder(Long,HttpSession)
+	{GET [/cart]}: viewCart(Long,HttpSession,Model)
+	{POST [/cart/add]}: addToCart(Long,Long,HttpSession)
+2026-12-21 13:17:41 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.CustomerPaymentController:
+	{GET [/payment-success]}: paymentSuccess(Long,HttpSession,Model)
+	{POST [/payment/submit]}: submitPayment(Long,PaymentMethod,HttpSession)
+	{GET [/payment]}: paymentPage(Long,HttpSession,Model)
+2026-12-21 13:17:41 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.DiscountController:
+	{GET [/restaurant/discounts]}: getAllDiscounts()
+	{PUT [/restaurant/discounts/{discountId}/activate]}: activateDiscount(Long)
+	{PUT [/restaurant/discounts/{discountId}/deactivate]}: deactivateDiscount(Long)
+	{POST [/restaurant/discounts]}: createDiscount(String,String,DiscountType,BigDecimal,LocalDateTime,LocalDateTime)
+	{PUT [/restaurant/discounts/{discountId}]}: updateDiscount(Long,String,String,DiscountType,BigDecimal,LocalDateTime,LocalDateTime)
+	{GET [/restaurant/discounts/{discountId}]}: getDiscountById(Long)
+	{GET [/restaurant/discounts/status]}: getDiscountsByStatus(boolean)
+2026-12-21 13:17:41 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.DishController:
+	{GET [/restaurant/dishes]}: getAllDishes()
+	{GET [/restaurant/dishes/search]}: searchDishes(String)
+	{GET [/restaurant/dishes/{id}]}: getDishById(Long)
+	{PATCH [/restaurant/dishes/{id}/restock]}: restockDish(Long,Integer)
+	{PUT [/restaurant/dishes/{id}/active]}: updateDishActive(Long,boolean)
+	{PUT [/restaurant/dishes/{id}]}: updateDish(Long,String,String,Integer,BigDecimal,Long)
+	{POST [/restaurant/dishes]}: createDish(String,String,Integer,BigDecimal,Long,Integer)
+	{PATCH [/restaurant/dishes/{id}/availability]}: setDishAvailability(Long,boolean)
+	{GET [/restaurant/dishes/availability]}: getDishesByAvailability(boolean)
+	{GET [/restaurant/dishes/category/{categoryId}]}: getDishesByCategory(Long)
+2026-12-21 13:17:41 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.NotificationController:
+	{PATCH [/restaurant/notifications/{notificationId}/read]}: markAsRead(Long,Authentication)
+	{GET [/restaurant/notifications/unread/count]}: getMyUnreadNotificationCount(Authentication)
+	{GET [/restaurant/notifications/unread]}: getMyUnreadNotifications(Authentication)
+	{GET [/restaurant/notifications]}: getMyNotifications(Authentication)
+2026-12-21 13:17:41 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.OrderController:
+	{DELETE [/restaurant/orders/{orderId}/items/{itemId}]}: removeItem(Long,Long)
+	{POST [/restaurant/orders/{orderId}/items]}: addItem(Long,Long,Integer)
+	{GET [/restaurant/orders/{orderId}]}: getOrderById(Long)
+	{PATCH [/restaurant/orders/items/{itemId}/status]}: updateOrderItemStatus(Long,OrderItemStatus)
+	{GET [/restaurant/orders/waiter/{waiterId}]}: getOrdersByWaiter(Long)
+	{GET [/restaurant/orders/table/{tableId}]}: getOrderByTable(Long)
+	{GET [/restaurant/orders]}: getAllOrders()
+	{POST [/restaurant/orders]}: createOrder(Long,Authentication)
+	{PATCH [/restaurant/orders/{orderId}/complete]}: completeOrder(Long)
+2026-12-21 13:17:41 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.p.BillPageController:
+	{POST [/manager/bills/{billId}/discount]}: applyDiscount(Long,Long,RedirectAttributes)
+	{GET [/manager/bills]}: billsPage(Model)
+2026-12-21 13:17:41 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.p.CategoryPageController:
+	{POST [/categories/{id}/activate]}: activateCategory(Long)
+	{POST [/categories/{id}/update]}: updateCategory(Long,String,String)
+	{POST [/categories/create]}: createCategory(String,String)
+	{POST [/categories/{id}/deactivate]}: deactivateCategory(Long)
+	{GET [/categories]}: categoriesPage(String,Boolean,Model)
+2026-12-21 13:17:41 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.p.DiscountPageController:
+	{POST [/discounts/{id}/activate]}: activateDiscount(Long)
+	{POST [/discounts/{id}/deactivate]}: deactivateDiscount(Long)
+	{POST [/discounts/create]}: createDiscount(String,String,DiscountType,BigDecimal,LocalDateTime,LocalDateTime)
+	{POST [/discounts/{id}/update]}: updateDiscount(Long,String,String,DiscountType,BigDecimal,LocalDateTime,LocalDateTime)
+	{GET [/discounts]}: discountsPage(Boolean,Model)
+2026-12-21 13:17:41 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.p.DishPageController:
+	{POST [/dishes/{id}/restock]}: restockDish(Long,Integer)
+	{POST [/dishes/{id}/active]}: updateDishActive(Long,boolean)
+	{POST [/dishes/{id}/update]}: updateDish(Long,String,String,Integer,BigDecimal,Long)
+	{POST [/dishes/create]}: createDish(String,String,Integer,BigDecimal,Long,Integer)
+	{GET [/dishes]}: dishesPage(Authentication,String,Long,Boolean,Model)
+	{POST [/dishes/{id}/availability]}: setDishAvailability(Long,boolean)
+2026-12-21 13:17:41 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.p.PageController:
+	{GET [/login]}: loginPage()
+	{GET [/orders]}: ordersPage(Authentication,Model)
+	{GET [/]}: homePage()
+	{GET [/dashboard]}: dashboard(Authentication,Model)
+	{GET [/menu]}: menuPage(Long,HttpSession,Model)
+	{POST [/orders/items/{itemId}/status]}: updateOrderItemStatus(Long,OrderItemStatus)
+	{POST [/notifications/{notificationId}/read]}: markNotificationAsRead(Long,Authentication)
+	{GET [/order-success]}: orderSuccess(Long,HttpSession,Model)
+	{GET [/tables-selection]}: tablesSelection(Model)
+	{GET [/access-denied]}: accessDenied()
+2026-12-21 13:17:41 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.p.ReportPageController:
+	{GET [/reports]}: reportsPage(LocalDate,LocalDate,Model)
+2026-12-21 13:17:41 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.p.ReservationPageController:
+	{POST [/reservations/{id}/complete]}: completeReservation(Long)
+	{POST [/reservations/{id}/confirm]}: confirmReservation(Long)
+	{POST [/reservations/{id}/cancel]}: cancelReservation(Long)
+	{GET [/reservations]}: reservationsPage(Model)
+	{POST [/reservations/{id}/seat]}: seatReservation(Long)
+	{GET [/reservation]}: reservationForm(Model)
+	{POST [/reservation/submit]}: submitReservation(Long,String,String,Integer,LocalDateTime,LocalDateTime,HttpSession)
+	{GET [/reservation-success]}: reservationSuccess(HttpSession,Model)
+2026-12-21 13:17:41 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.p.ShiftPageController:
+	{GET [/shifts]}: shiftsPage(Model)
+	{POST [/shifts/delete]}: deleteShift(Long,RedirectAttributes)
+	{POST [/shifts/create]}: createShift(List,LocalDateTime,LocalDateTime,RedirectAttributes)
+2026-12-21 13:17:41 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.p.TablePageController:
+	{GET [/tables]}: tablesPage(TableStatus,Boolean,Model)
+	{POST [/tables/create]}: createTable(Integer,Integer)
+	{POST [/tables/{id}/update]}: updateTable(Long,Integer,Integer)
+	{POST [/tables/{id}/activate]}: activateTable(Long)
+	{POST [/tables/{id}/status]}: updateTableStatus(Long,TableStatus)
+	{POST [/tables/{id}/deactivate]}: deactivateTable(Long)
+2026-12-21 13:17:41 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.p.UserPageController:
+	{GET [/users]}: usersPage(Authentication,String,Role,Boolean,Model)
+	{POST [/users/create]}: createUser(String,String,String,String,Role,RedirectAttributes)
+	{POST [/users/{id}/deactivate]}: deactivateUser(Long,RedirectAttributes)
+	{POST [/users/{id}/activate]}: activateUser(Long,RedirectAttributes)
+2026-12-21 13:17:41 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.PaymentController:
+	{POST [/restaurant/payments/bill/{billId}]}: createPayment(Long,PaymentMethod)
+	{PUT [/restaurant/payments/{paymentId}/pay]}: markPaymentAsPaid(Long)
+	{GET [/restaurant/payments/{paymentId}]}: getPaymentById(Long)
+2026-12-21 13:17:41 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.ReportController:
+	{GET [/restaurant/reports/revenue-by-payment-method]}: getRevenueByPaymentMethod(LocalDateTime,LocalDateTime)
+	{GET [/restaurant/reports/applied-discounts]}: getAppliedDiscounts(LocalDateTime,LocalDateTime)
+	{GET [/restaurant/reports/table-occupancy]}: getTableOccupancy()
+	{GET [/restaurant/reports/sales-by-dish]}: getSalesByDish(LocalDateTime,LocalDateTime)
+	{GET [/restaurant/reports/current-orders]}: getCurrentOrders(LocalDateTime,LocalDateTime)
+	{GET [/restaurant/reports/revenue-by-shift]}: getRevenueByShift(LocalDateTime,LocalDateTime)
+	{GET [/restaurant/reports/sales-by-waiter]}: getSalesByWaiter(LocalDateTime,LocalDateTime)
+	{GET [/restaurant/reports/sales-by-category]}: getSalesByCategory(LocalDateTime,LocalDateTime)
+2026-12-21 13:17:41 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.ReservationController:
+	{PUT [/restaurant/reservations/{id}/status]}: updateReservationStatus(Long,ReservationStatus)
+	{GET [/restaurant/reservations/status/{status}]}: getReservationsByStatus(ReservationStatus)
+	{GET [/restaurant/reservations/table/{tableId}]}: getReservationsByTable(Long)
+	{GET [/restaurant/reservations/{id}]}: getReservationById(Long)
+	{GET [/restaurant/reservations]}: getAllReservations()
+	{GET [/restaurant/reservations/search]}: searchReservations(String)
+	{POST [/restaurant/reservations]}: createReservation(Long,String,String,Integer,LocalDateTime,LocalDateTime)
+	{GET [/restaurant/reservations/phone]}: getReservationsByPhoneNumber(String)
+2026-12-21 13:17:41 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.ShiftController:
+	{GET [/restaurant/shifts/waiter/{waiterId}]}: getAllShiftsByWaiter(Long)
+	{DELETE [/restaurant/shifts/{shiftId}]}: deleteShift(Long)
+	{GET [/restaurant/shifts]}: getAllShifts()
+	{POST [/restaurant/shifts]}: createShift(List,LocalDateTime,LocalDateTime)
+2026-12-21 13:17:41 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.TableController:
+	{GET [/restaurant/tables/capacity]}: getTablesByCapacity(Integer)
+	{GET [/restaurant/tables/active]}: getTablesByActiveStatus(boolean)
+	{GET [/restaurant/tables/{id}]}: getTableById(Long)
+	{POST [/restaurant/tables]}: createTable(Integer,Integer)
+	{PUT [/restaurant/tables/{id}]}: updateTable(Long,Integer,Integer)
+	{PUT [/restaurant/tables/{id}/activate]}: activateTable(Long)
+	{PUT [/restaurant/tables/{id}/status]}: updateTableStatus(Long,TableStatus)
+	{GET [/restaurant/tables]}: getAllTables()
+	{PUT [/restaurant/tables/{id}/deactivate]}: deactivateTable(Long)
+	{GET [/restaurant/tables/status]}: getTablesByStatus(TableStatus)
+	{GET [/restaurant/tables/number/{tableNumber}]}: getTableByNumber(Integer)
+2026-12-21 13:17:41 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.UserController:
+	{POST [/restaurant/users]}: createUser(String,String,String,String,Role)
+	{PUT [/restaurant/users/{id}/deactivate]}: deactivateUser(Long)
+	{PUT [/restaurant/users/{id}/activate]}: activateUser(Long)
+	{GET [/restaurant/users]}: getAllUsers()
+	{GET [/restaurant/users/{id}]}: getUserById(Long)
+	{GET [/restaurant/users/search]}: searchUsers(String)
+	{GET [/restaurant/users/status]}: getUsersByStatus(boolean)
+	{GET [/restaurant/users/role/{role}]}: getUsersByRole(Role)
+2026-12-21 13:17:41 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	o.s.b.w.a.e.BasicErrorController:
+	{ [/error]}: error(HttpServletRequest)
+	{ [/error], produces [text/html]}: errorHtml(HttpServletRequest,HttpServletResponse)
+2026-12-21 13:17:41 [main] DEBUG org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 143 mappings in 'requestMappingHandlerMapping'
+2026-12-21 13:17:42 [main] INFO  bg.tu_varna.ii.restaurantmanager.RestaurantManagerApplication - Started RestaurantManagerApplication in 18.098 seconds (process running for 20.018)
+2026-12-21 13:18:06 [http-nio-8081-exec-2] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - Mapped to bg.tu_varna.ii.restaurantmanager.controller.page_controllers.PageController#loginPage()
+2026-12-21 13:18:11 [http-nio-8081-exec-5] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - Mapped to bg.tu_varna.ii.restaurantmanager.controller.page_controllers.PageController#dashboard(Authentication, Model)
+2026-12-21 13:18:12 [http-nio-8081-exec-7] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - Mapped to bg.tu_varna.ii.restaurantmanager.controller.page_controllers.TablePageController#tablesPage(TableStatus, Boolean, Model)
+2026-12-21 13:19:00 [http-nio-8081-exec-9] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - Mapped to bg.tu_varna.ii.restaurantmanager.controller.page_controllers.PageController#dashboard(Authentication, Model)
+2026-12-21 13:19:06 [http-nio-8081-exec-2] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - Mapped to bg.tu_varna.ii.restaurantmanager.controller.page_controllers.ReservationPageController#reservationsPage(Model)
+2026-12-21 13:19:12 [http-nio-8081-exec-4] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - Mapped to bg.tu_varna.ii.restaurantmanager.controller.page_controllers.PageController#dashboard(Authentication, Model)
+2026-12-21 13:19:13 [http-nio-8081-exec-6] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - Mapped to bg.tu_varna.ii.restaurantmanager.controller.page_controllers.PageController#ordersPage(Authentication, Model)
+2026-12-21 13:20:51 [main] INFO  bg.tu_varna.ii.restaurantmanager.RestaurantManagerApplication - Starting RestaurantManagerApplication using Java 21.0.13 with PID 26444 (C:\Users\User\Desktop\saitchetaproekti\Resaturant Manager\RestaurantManager\target\classes started by User in C:\Users\User\Desktop\saitchetaproekti\Resaturant Manager\RestaurantManager)
+2026-12-21 13:20:51 [main] INFO  bg.tu_varna.ii.restaurantmanager.RestaurantManagerApplication - No active profile set, falling back to 1 default profile: "default"
+2026-12-21 13:21:04 [main] WARN  org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with an AuthenticationProvider bean. UserDetailsService beans will not be used by Spring Security for automatically configuring username/password login. Consider removing the AuthenticationProvider bean. Alternatively, consider using the UserDetailsService in a manually instantiated DaoAuthenticationProvider. If the current configuration is intentional, to turn off this warning, increase the logging level of 'org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer' to ERROR
+2026-12-21 13:21:05 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.BillController:
+	{GET [/restaurant/bills/order/{orderId}]}: getBillByOrder(Long)
+	{PUT [/restaurant/bills/{billId}/discount/{discountId}]}: applyDiscount(Long,Long)
+	{GET [/restaurant/bills/{billId}]}: getBillById(Long)
+	{POST [/restaurant/bills/order/{orderId}]}: createBill(Long)
+2026-12-21 13:21:05 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.CategoryController:
+	{GET [/restaurant/categories]}: getAllCategories()
+	{GET [/restaurant/categories/status]}: getCategoriesByStatus(boolean)
+	{PUT [/restaurant/categories/{id}/deactivate]}: deactivateCategory(Long)
+	{POST [/restaurant/categories]}: createCategory(String,String)
+	{GET [/restaurant/categories/{id}]}: getCategoryById(Long)
+	{PUT [/restaurant/categories/{id}/activate]}: activateCategory(Long)
+	{GET [/restaurant/categories/search]}: searchCategories(String)
+	{PUT [/restaurant/categories/{id}]}: updateCategory(Long,String,String)
+2026-12-21 13:21:05 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.CustomerCartController:
+	{POST [/cart/remove]}: removeFromCart(Long,Long,HttpSession)
+	{POST [/cart/submit]}: submitOrder(Long,HttpSession)
+	{POST [/cart/add]}: addToCart(Long,Long,HttpSession)
+	{GET [/cart]}: viewCart(Long,HttpSession,Model)
+2026-12-21 13:21:05 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.CustomerPaymentController:
+	{GET [/payment-success]}: paymentSuccess(Long,HttpSession,Model)
+	{POST [/payment/submit]}: submitPayment(Long,PaymentMethod,HttpSession)
+	{GET [/payment]}: paymentPage(Long,HttpSession,Model)
+2026-12-21 13:21:05 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.DiscountController:
+	{POST [/restaurant/discounts]}: createDiscount(String,String,DiscountType,BigDecimal,LocalDateTime,LocalDateTime)
+	{GET [/restaurant/discounts]}: getAllDiscounts()
+	{GET [/restaurant/discounts/{discountId}]}: getDiscountById(Long)
+	{PUT [/restaurant/discounts/{discountId}]}: updateDiscount(Long,String,String,DiscountType,BigDecimal,LocalDateTime,LocalDateTime)
+	{PUT [/restaurant/discounts/{discountId}/activate]}: activateDiscount(Long)
+	{PUT [/restaurant/discounts/{discountId}/deactivate]}: deactivateDiscount(Long)
+	{GET [/restaurant/discounts/status]}: getDiscountsByStatus(boolean)
+2026-12-21 13:21:05 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.DishController:
+	{GET [/restaurant/dishes]}: getAllDishes()
+	{GET [/restaurant/dishes/search]}: searchDishes(String)
+	{PATCH [/restaurant/dishes/{id}/restock]}: restockDish(Long,Integer)
+	{GET [/restaurant/dishes/{id}]}: getDishById(Long)
+	{PUT [/restaurant/dishes/{id}]}: updateDish(Long,String,String,Integer,BigDecimal,Long)
+	{POST [/restaurant/dishes]}: createDish(String,String,Integer,BigDecimal,Long,Integer)
+	{PATCH [/restaurant/dishes/{id}/availability]}: setDishAvailability(Long,boolean)
+	{GET [/restaurant/dishes/category/{categoryId}]}: getDishesByCategory(Long)
+	{GET [/restaurant/dishes/availability]}: getDishesByAvailability(boolean)
+	{PUT [/restaurant/dishes/{id}/active]}: updateDishActive(Long,boolean)
+2026-12-21 13:21:05 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.NotificationController:
+	{PATCH [/restaurant/notifications/{notificationId}/read]}: markAsRead(Long,Authentication)
+	{GET [/restaurant/notifications/unread]}: getMyUnreadNotifications(Authentication)
+	{GET [/restaurant/notifications/unread/count]}: getMyUnreadNotificationCount(Authentication)
+	{GET [/restaurant/notifications]}: getMyNotifications(Authentication)
+2026-12-21 13:21:05 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.OrderController:
+	{POST [/restaurant/orders/{orderId}/items]}: addItem(Long,Long,Integer)
+	{DELETE [/restaurant/orders/{orderId}/items/{itemId}]}: removeItem(Long,Long)
+	{GET [/restaurant/orders/{orderId}]}: getOrderById(Long)
+	{PATCH [/restaurant/orders/items/{itemId}/status]}: updateOrderItemStatus(Long,OrderItemStatus)
+	{GET [/restaurant/orders/waiter/{waiterId}]}: getOrdersByWaiter(Long)
+	{PATCH [/restaurant/orders/{orderId}/complete]}: completeOrder(Long)
+	{GET [/restaurant/orders]}: getAllOrders()
+	{POST [/restaurant/orders]}: createOrder(Long,Authentication)
+	{GET [/restaurant/orders/table/{tableId}]}: getOrderByTable(Long)
+2026-12-21 13:21:05 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.p.BillPageController:
+	{POST [/manager/bills/{billId}/discount]}: applyDiscount(Long,Long,RedirectAttributes)
+	{GET [/manager/bills]}: billsPage(Model)
+2026-12-21 13:21:05 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.p.CategoryPageController:
+	{POST [/categories/{id}/deactivate]}: deactivateCategory(Long)
+	{POST [/categories/create]}: createCategory(String,String)
+	{POST [/categories/{id}/activate]}: activateCategory(Long)
+	{POST [/categories/{id}/update]}: updateCategory(Long,String,String)
+	{GET [/categories]}: categoriesPage(String,Boolean,Model)
+2026-12-21 13:21:05 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.p.DiscountPageController:
+	{POST [/discounts/create]}: createDiscount(String,String,DiscountType,BigDecimal,LocalDateTime,LocalDateTime)
+	{POST [/discounts/{id}/update]}: updateDiscount(Long,String,String,DiscountType,BigDecimal,LocalDateTime,LocalDateTime)
+	{POST [/discounts/{id}/activate]}: activateDiscount(Long)
+	{POST [/discounts/{id}/deactivate]}: deactivateDiscount(Long)
+	{GET [/discounts]}: discountsPage(Boolean,Model)
+2026-12-21 13:21:05 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.p.DishPageController:
+	{POST [/dishes/{id}/restock]}: restockDish(Long,Integer)
+	{POST [/dishes/{id}/update]}: updateDish(Long,String,String,Integer,BigDecimal,Long)
+	{POST [/dishes/create]}: createDish(String,String,Integer,BigDecimal,Long,Integer)
+	{GET [/dishes]}: dishesPage(Authentication,String,Long,Boolean,Model)
+	{POST [/dishes/{id}/availability]}: setDishAvailability(Long,boolean)
+	{POST [/dishes/{id}/active]}: updateDishActive(Long,boolean)
+2026-12-21 13:21:05 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.p.PageController:
+	{GET [/login]}: loginPage()
+	{GET [/]}: homePage()
+	{GET [/menu]}: menuPage(Long,HttpSession,Model)
+	{GET [/dashboard]}: dashboard(Authentication,Model)
+	{GET [/orders]}: ordersPage(Authentication,Model)
+	{POST [/orders/items/{itemId}/status]}: updateOrderItemStatus(Long,OrderItemStatus)
+	{POST [/notifications/{notificationId}/read]}: markNotificationAsRead(Long,Authentication)
+	{GET [/tables-selection]}: tablesSelection(Model)
+	{GET [/order-success]}: orderSuccess(Long,HttpSession,Model)
+	{GET [/access-denied]}: accessDenied()
+2026-12-21 13:21:05 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.p.ReportPageController:
+	{GET [/reports]}: reportsPage(LocalDate,LocalDate,Model)
+2026-12-21 13:21:05 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.p.ReservationPageController:
+	{POST [/reservations/{id}/complete]}: completeReservation(Long)
+	{POST [/reservations/{id}/cancel]}: cancelReservation(Long)
+	{GET [/reservation]}: reservationForm(Model)
+	{GET [/reservation-success]}: reservationSuccess(HttpSession,Model)
+	{POST [/reservations/{id}/seat]}: seatReservation(Long)
+	{POST [/reservation/submit]}: submitReservation(Long,String,String,Integer,LocalDateTime,LocalDateTime,HttpSession)
+	{POST [/reservations/{id}/confirm]}: confirmReservation(Long)
+	{GET [/reservations]}: reservationsPage(Model)
+2026-12-21 13:21:05 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.p.ShiftPageController:
+	{GET [/shifts]}: shiftsPage(Model)
+	{POST [/shifts/create]}: createShift(List,LocalDateTime,LocalDateTime,RedirectAttributes)
+	{POST [/shifts/delete]}: deleteShift(Long,RedirectAttributes)
+2026-12-21 13:21:05 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.p.TablePageController:
+	{GET [/tables]}: tablesPage(TableStatus,Boolean,Model)
+	{POST [/tables/{id}/deactivate]}: deactivateTable(Long)
+	{POST [/tables/create]}: createTable(Integer,Integer)
+	{POST [/tables/{id}/activate]}: activateTable(Long)
+	{POST [/tables/{id}/update]}: updateTable(Long,Integer,Integer)
+	{POST [/tables/{id}/status]}: updateTableStatus(Long,TableStatus)
+2026-12-21 13:21:05 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.p.UserPageController:
+	{GET [/users]}: usersPage(Authentication,String,Role,Boolean,Model)
+	{POST [/users/create]}: createUser(String,String,String,String,Role,RedirectAttributes)
+	{POST [/users/{id}/activate]}: activateUser(Long,RedirectAttributes)
+	{POST [/users/{id}/deactivate]}: deactivateUser(Long,RedirectAttributes)
+2026-12-21 13:21:05 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.PaymentController:
+	{POST [/restaurant/payments/bill/{billId}]}: createPayment(Long,PaymentMethod)
+	{PUT [/restaurant/payments/{paymentId}/pay]}: markPaymentAsPaid(Long)
+	{GET [/restaurant/payments/{paymentId}]}: getPaymentById(Long)
+2026-12-21 13:21:05 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.ReportController:
+	{GET [/restaurant/reports/revenue-by-payment-method]}: getRevenueByPaymentMethod(LocalDateTime,LocalDateTime)
+	{GET [/restaurant/reports/applied-discounts]}: getAppliedDiscounts(LocalDateTime,LocalDateTime)
+	{GET [/restaurant/reports/sales-by-category]}: getSalesByCategory(LocalDateTime,LocalDateTime)
+	{GET [/restaurant/reports/table-occupancy]}: getTableOccupancy()
+	{GET [/restaurant/reports/sales-by-waiter]}: getSalesByWaiter(LocalDateTime,LocalDateTime)
+	{GET [/restaurant/reports/current-orders]}: getCurrentOrders(LocalDateTime,LocalDateTime)
+	{GET [/restaurant/reports/sales-by-dish]}: getSalesByDish(LocalDateTime,LocalDateTime)
+	{GET [/restaurant/reports/revenue-by-shift]}: getRevenueByShift(LocalDateTime,LocalDateTime)
+2026-12-21 13:21:05 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.ReservationController:
+	{PUT [/restaurant/reservations/{id}/status]}: updateReservationStatus(Long,ReservationStatus)
+	{GET [/restaurant/reservations/table/{tableId}]}: getReservationsByTable(Long)
+	{GET [/restaurant/reservations/status/{status}]}: getReservationsByStatus(ReservationStatus)
+	{GET [/restaurant/reservations/phone]}: getReservationsByPhoneNumber(String)
+	{POST [/restaurant/reservations]}: createReservation(Long,String,String,Integer,LocalDateTime,LocalDateTime)
+	{GET [/restaurant/reservations/search]}: searchReservations(String)
+	{GET [/restaurant/reservations]}: getAllReservations()
+	{GET [/restaurant/reservations/{id}]}: getReservationById(Long)
+2026-12-21 13:21:06 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.ShiftController:
+	{GET [/restaurant/shifts/waiter/{waiterId}]}: getAllShiftsByWaiter(Long)
+	{POST [/restaurant/shifts]}: createShift(List,LocalDateTime,LocalDateTime)
+	{DELETE [/restaurant/shifts/{shiftId}]}: deleteShift(Long)
+	{GET [/restaurant/shifts]}: getAllShifts()
+2026-12-21 13:21:06 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.TableController:
+	{GET [/restaurant/tables/capacity]}: getTablesByCapacity(Integer)
+	{GET [/restaurant/tables/active]}: getTablesByActiveStatus(boolean)
+	{GET [/restaurant/tables]}: getAllTables()
+	{PUT [/restaurant/tables/{id}/deactivate]}: deactivateTable(Long)
+	{POST [/restaurant/tables]}: createTable(Integer,Integer)
+	{PUT [/restaurant/tables/{id}/activate]}: activateTable(Long)
+	{PUT [/restaurant/tables/{id}]}: updateTable(Long,Integer,Integer)
+	{PUT [/restaurant/tables/{id}/status]}: updateTableStatus(Long,TableStatus)
+	{GET [/restaurant/tables/number/{tableNumber}]}: getTableByNumber(Integer)
+	{GET [/restaurant/tables/status]}: getTablesByStatus(TableStatus)
+	{GET [/restaurant/tables/{id}]}: getTableById(Long)
+2026-12-21 13:21:06 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.UserController:
+	{POST [/restaurant/users]}: createUser(String,String,String,String,Role)
+	{PUT [/restaurant/users/{id}/activate]}: activateUser(Long)
+	{PUT [/restaurant/users/{id}/deactivate]}: deactivateUser(Long)
+	{GET [/restaurant/users]}: getAllUsers()
+	{GET [/restaurant/users/{id}]}: getUserById(Long)
+	{GET [/restaurant/users/search]}: searchUsers(String)
+	{GET [/restaurant/users/role/{role}]}: getUsersByRole(Role)
+	{GET [/restaurant/users/status]}: getUsersByStatus(boolean)
+2026-12-21 13:21:06 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	o.s.b.w.a.e.BasicErrorController:
+	{ [/error]}: error(HttpServletRequest)
+	{ [/error], produces [text/html]}: errorHtml(HttpServletRequest,HttpServletResponse)
+2026-12-21 13:21:06 [main] DEBUG org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 143 mappings in 'requestMappingHandlerMapping'
+2026-12-21 13:21:06 [main] INFO  bg.tu_varna.ii.restaurantmanager.RestaurantManagerApplication - Started RestaurantManagerApplication in 16.48 seconds (process running for 18.913)
+2026-12-21 13:21:41 [http-nio-8081-exec-2] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - Mapped to bg.tu_varna.ii.restaurantmanager.controller.page_controllers.PageController#loginPage()
+2026-12-21 13:21:46 [http-nio-8081-exec-5] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - Mapped to bg.tu_varna.ii.restaurantmanager.controller.page_controllers.PageController#dashboard(Authentication, Model)
+2026-12-21 13:21:53 [http-nio-8081-exec-6] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - Mapped to bg.tu_varna.ii.restaurantmanager.controller.page_controllers.PageController#ordersPage(Authentication, Model)
+2026-12-21 13:28:56 [main] INFO  bg.tu_varna.ii.restaurantmanager.RestaurantManagerApplication - Starting RestaurantManagerApplication using Java 21.0.13 with PID 8148 (C:\Users\User\Desktop\saitchetaproekti\Resaturant Manager\RestaurantManager\target\classes started by User in C:\Users\User\Desktop\saitchetaproekti\Resaturant Manager\RestaurantManager)
+2026-12-21 13:28:56 [main] INFO  bg.tu_varna.ii.restaurantmanager.RestaurantManagerApplication - No active profile set, falling back to 1 default profile: "default"
+2026-12-21 13:29:10 [main] WARN  org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with an AuthenticationProvider bean. UserDetailsService beans will not be used by Spring Security for automatically configuring username/password login. Consider removing the AuthenticationProvider bean. Alternatively, consider using the UserDetailsService in a manually instantiated DaoAuthenticationProvider. If the current configuration is intentional, to turn off this warning, increase the logging level of 'org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer' to ERROR
+2026-12-21 13:29:11 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.BillController:
+	{POST [/restaurant/bills/order/{orderId}]}: createBill(Long)
+	{GET [/restaurant/bills/{billId}]}: getBillById(Long)
+	{GET [/restaurant/bills/order/{orderId}]}: getBillByOrder(Long)
+	{PUT [/restaurant/bills/{billId}/discount/{discountId}]}: applyDiscount(Long,Long)
+2026-12-21 13:29:11 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.CategoryController:
+	{GET [/restaurant/categories]}: getAllCategories()
+	{POST [/restaurant/categories]}: createCategory(String,String)
+	{GET [/restaurant/categories/{id}]}: getCategoryById(Long)
+	{PUT [/restaurant/categories/{id}]}: updateCategory(Long,String,String)
+	{PUT [/restaurant/categories/{id}/activate]}: activateCategory(Long)
+	{PUT [/restaurant/categories/{id}/deactivate]}: deactivateCategory(Long)
+	{GET [/restaurant/categories/status]}: getCategoriesByStatus(boolean)
+	{GET [/restaurant/categories/search]}: searchCategories(String)
+2026-12-21 13:29:11 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.CustomerCartController:
+	{POST [/cart/submit]}: submitOrder(Long,HttpSession)
+	{POST [/cart/remove]}: removeFromCart(Long,Long,HttpSession)
+	{POST [/cart/add]}: addToCart(Long,Long,HttpSession)
+	{GET [/cart]}: viewCart(Long,HttpSession,Model)
+2026-12-21 13:29:11 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.CustomerPaymentController:
+	{GET [/payment-success]}: paymentSuccess(Long,HttpSession,Model)
+	{POST [/payment/submit]}: submitPayment(Long,PaymentMethod,HttpSession)
+	{GET [/payment]}: paymentPage(Long,HttpSession,Model)
+2026-12-21 13:29:11 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.DiscountController:
+	{GET [/restaurant/discounts/status]}: getDiscountsByStatus(boolean)
+	{PUT [/restaurant/discounts/{discountId}/activate]}: activateDiscount(Long)
+	{PUT [/restaurant/discounts/{discountId}/deactivate]}: deactivateDiscount(Long)
+	{GET [/restaurant/discounts/{discountId}]}: getDiscountById(Long)
+	{POST [/restaurant/discounts]}: createDiscount(String,String,DiscountType,BigDecimal,LocalDateTime,LocalDateTime)
+	{GET [/restaurant/discounts]}: getAllDiscounts()
+	{PUT [/restaurant/discounts/{discountId}]}: updateDiscount(Long,String,String,DiscountType,BigDecimal,LocalDateTime,LocalDateTime)
+2026-12-21 13:29:11 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.DishController:
+	{PATCH [/restaurant/dishes/{id}/availability]}: setDishAvailability(Long,boolean)
+	{GET [/restaurant/dishes/category/{categoryId}]}: getDishesByCategory(Long)
+	{GET [/restaurant/dishes/availability]}: getDishesByAvailability(boolean)
+	{GET [/restaurant/dishes/{id}]}: getDishById(Long)
+	{PATCH [/restaurant/dishes/{id}/restock]}: restockDish(Long,Integer)
+	{GET [/restaurant/dishes]}: getAllDishes()
+	{GET [/restaurant/dishes/search]}: searchDishes(String)
+	{PUT [/restaurant/dishes/{id}/active]}: updateDishActive(Long,boolean)
+	{PUT [/restaurant/dishes/{id}]}: updateDish(Long,String,String,Integer,BigDecimal,Long)
+	{POST [/restaurant/dishes]}: createDish(String,String,Integer,BigDecimal,Long,Integer)
+2026-12-21 13:29:11 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.NotificationController:
+	{GET [/restaurant/notifications/unread/count]}: getMyUnreadNotificationCount(Authentication)
+	{GET [/restaurant/notifications/unread]}: getMyUnreadNotifications(Authentication)
+	{GET [/restaurant/notifications]}: getMyNotifications(Authentication)
+	{PATCH [/restaurant/notifications/{notificationId}/read]}: markAsRead(Long,Authentication)
+2026-12-21 13:29:11 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.OrderController:
+	{DELETE [/restaurant/orders/{orderId}/items/{itemId}]}: removeItem(Long,Long)
+	{POST [/restaurant/orders/{orderId}/items]}: addItem(Long,Long,Integer)
+	{PATCH [/restaurant/orders/items/{itemId}/status]}: updateOrderItemStatus(Long,OrderItemStatus)
+	{GET [/restaurant/orders/{orderId}]}: getOrderById(Long)
+	{POST [/restaurant/orders]}: createOrder(Long,Authentication)
+	{GET [/restaurant/orders]}: getAllOrders()
+	{GET [/restaurant/orders/table/{tableId}]}: getOrderByTable(Long)
+	{GET [/restaurant/orders/waiter/{waiterId}]}: getOrdersByWaiter(Long)
+	{PATCH [/restaurant/orders/{orderId}/complete]}: completeOrder(Long)
+2026-12-21 13:29:11 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.p.BillPageController:
+	{POST [/manager/bills/{billId}/discount]}: applyDiscount(Long,Long,RedirectAttributes)
+	{GET [/manager/bills]}: billsPage(Model)
+2026-12-21 13:29:11 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.p.CategoryPageController:
+	{POST [/categories/create]}: createCategory(String,String)
+	{POST [/categories/{id}/update]}: updateCategory(Long,String,String)
+	{POST [/categories/{id}/activate]}: activateCategory(Long)
+	{POST [/categories/{id}/deactivate]}: deactivateCategory(Long)
+	{GET [/categories]}: categoriesPage(String,Boolean,Model)
+2026-12-21 13:29:11 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.p.DiscountPageController:
+	{POST [/discounts/{id}/activate]}: activateDiscount(Long)
+	{POST [/discounts/{id}/deactivate]}: deactivateDiscount(Long)
+	{POST [/discounts/create]}: createDiscount(String,String,DiscountType,BigDecimal,LocalDateTime,LocalDateTime)
+	{POST [/discounts/{id}/update]}: updateDiscount(Long,String,String,DiscountType,BigDecimal,LocalDateTime,LocalDateTime)
+	{GET [/discounts]}: discountsPage(Boolean,Model)
+2026-12-21 13:29:11 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.p.DishPageController:
+	{POST [/dishes/{id}/availability]}: setDishAvailability(Long,boolean)
+	{POST [/dishes/{id}/restock]}: restockDish(Long,Integer)
+	{POST [/dishes/{id}/active]}: updateDishActive(Long,boolean)
+	{POST [/dishes/{id}/update]}: updateDish(Long,String,String,Integer,BigDecimal,Long)
+	{POST [/dishes/create]}: createDish(String,String,Integer,BigDecimal,Long,Integer)
+	{GET [/dishes]}: dishesPage(Authentication,String,Long,Boolean,Model)
+2026-12-21 13:29:11 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.p.PageController:
+	{GET [/login]}: loginPage()
+	{POST [/orders/items/{itemId}/status]}: updateOrderItemStatus(Long,OrderItemStatus)
+	{POST [/notifications/{notificationId}/read]}: markNotificationAsRead(Long,Authentication)
+	{GET [/access-denied]}: accessDenied()
+	{GET [/order-success]}: orderSuccess(Long,HttpSession,Model)
+	{GET [/tables-selection]}: tablesSelection(Model)
+	{GET [/orders]}: ordersPage(Authentication,Model)
+	{GET [/]}: homePage()
+	{GET [/dashboard]}: dashboard(Authentication,Model)
+	{GET [/menu]}: menuPage(Long,HttpSession,Model)
+2026-12-21 13:29:11 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.p.ReportPageController:
+	{GET [/reports]}: reportsPage(LocalDate,LocalDate,Model)
+2026-12-21 13:29:11 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.p.ReservationPageController:
+	{GET [/reservation]}: reservationForm(Model)
+	{GET [/reservations]}: reservationsPage(Model)
+	{POST [/reservations/{id}/confirm]}: confirmReservation(Long)
+	{POST [/reservation/submit]}: submitReservation(Long,String,String,Integer,LocalDateTime,LocalDateTime,HttpSession)
+	{GET [/reservation-success]}: reservationSuccess(HttpSession,Model)
+	{POST [/reservations/{id}/cancel]}: cancelReservation(Long)
+	{POST [/reservations/{id}/complete]}: completeReservation(Long)
+	{POST [/reservations/{id}/seat]}: seatReservation(Long)
+2026-12-21 13:29:11 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.p.ShiftPageController:
+	{GET [/shifts]}: shiftsPage(Model)
+	{POST [/shifts/delete]}: deleteShift(Long,RedirectAttributes)
+	{POST [/shifts/create]}: createShift(List,LocalDateTime,LocalDateTime,RedirectAttributes)
+2026-12-21 13:29:11 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.p.TablePageController:
+	{GET [/tables]}: tablesPage(TableStatus,Boolean,Model)
+	{POST [/tables/{id}/status]}: updateTableStatus(Long,TableStatus)
+	{POST [/tables/{id}/activate]}: activateTable(Long)
+	{POST [/tables/{id}/deactivate]}: deactivateTable(Long)
+	{POST [/tables/create]}: createTable(Integer,Integer)
+	{POST [/tables/{id}/update]}: updateTable(Long,Integer,Integer)
+2026-12-21 13:29:11 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.p.UserPageController:
+	{POST [/users/create]}: createUser(String,String,String,String,Role,RedirectAttributes)
+	{GET [/users]}: usersPage(Authentication,String,Role,Boolean,Model)
+	{POST [/users/{id}/activate]}: activateUser(Long,RedirectAttributes)
+	{POST [/users/{id}/deactivate]}: deactivateUser(Long,RedirectAttributes)
+2026-12-21 13:29:11 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.PaymentController:
+	{POST [/restaurant/payments/bill/{billId}]}: createPayment(Long,PaymentMethod)
+	{PUT [/restaurant/payments/{paymentId}/pay]}: markPaymentAsPaid(Long)
+	{GET [/restaurant/payments/{paymentId}]}: getPaymentById(Long)
+2026-12-21 13:29:11 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.ReportController:
+	{GET [/restaurant/reports/table-occupancy]}: getTableOccupancy()
+	{GET [/restaurant/reports/sales-by-waiter]}: getSalesByWaiter(LocalDateTime,LocalDateTime)
+	{GET [/restaurant/reports/current-orders]}: getCurrentOrders(LocalDateTime,LocalDateTime)
+	{GET [/restaurant/reports/sales-by-dish]}: getSalesByDish(LocalDateTime,LocalDateTime)
+	{GET [/restaurant/reports/sales-by-category]}: getSalesByCategory(LocalDateTime,LocalDateTime)
+	{GET [/restaurant/reports/revenue-by-shift]}: getRevenueByShift(LocalDateTime,LocalDateTime)
+	{GET [/restaurant/reports/applied-discounts]}: getAppliedDiscounts(LocalDateTime,LocalDateTime)
+	{GET [/restaurant/reports/revenue-by-payment-method]}: getRevenueByPaymentMethod(LocalDateTime,LocalDateTime)
+2026-12-21 13:29:11 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.ReservationController:
+	{GET [/restaurant/reservations/phone]}: getReservationsByPhoneNumber(String)
+	{POST [/restaurant/reservations]}: createReservation(Long,String,String,Integer,LocalDateTime,LocalDateTime)
+	{GET [/restaurant/reservations/{id}]}: getReservationById(Long)
+	{GET [/restaurant/reservations/table/{tableId}]}: getReservationsByTable(Long)
+	{GET [/restaurant/reservations/status/{status}]}: getReservationsByStatus(ReservationStatus)
+	{PUT [/restaurant/reservations/{id}/status]}: updateReservationStatus(Long,ReservationStatus)
+	{GET [/restaurant/reservations]}: getAllReservations()
+	{GET [/restaurant/reservations/search]}: searchReservations(String)
+2026-12-21 13:29:11 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.ShiftController:
+	{GET [/restaurant/shifts/waiter/{waiterId}]}: getAllShiftsByWaiter(Long)
+	{DELETE [/restaurant/shifts/{shiftId}]}: deleteShift(Long)
+	{GET [/restaurant/shifts]}: getAllShifts()
+	{POST [/restaurant/shifts]}: createShift(List,LocalDateTime,LocalDateTime)
+2026-12-21 13:29:11 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.TableController:
+	{GET [/restaurant/tables/{id}]}: getTableById(Long)
+	{GET [/restaurant/tables/capacity]}: getTablesByCapacity(Integer)
+	{GET [/restaurant/tables/active]}: getTablesByActiveStatus(boolean)
+	{PUT [/restaurant/tables/{id}/status]}: updateTableStatus(Long,TableStatus)
+	{PUT [/restaurant/tables/{id}/activate]}: activateTable(Long)
+	{PUT [/restaurant/tables/{id}/deactivate]}: deactivateTable(Long)
+	{GET [/restaurant/tables/number/{tableNumber}]}: getTableByNumber(Integer)
+	{GET [/restaurant/tables/status]}: getTablesByStatus(TableStatus)
+	{POST [/restaurant/tables]}: createTable(Integer,Integer)
+	{PUT [/restaurant/tables/{id}]}: updateTable(Long,Integer,Integer)
+	{GET [/restaurant/tables]}: getAllTables()
+2026-12-21 13:29:11 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.UserController:
+	{POST [/restaurant/users]}: createUser(String,String,String,String,Role)
+	{GET [/restaurant/users/{id}]}: getUserById(Long)
+	{GET [/restaurant/users/role/{role}]}: getUsersByRole(Role)
+	{GET [/restaurant/users/status]}: getUsersByStatus(boolean)
+	{GET [/restaurant/users/search]}: searchUsers(String)
+	{PUT [/restaurant/users/{id}/activate]}: activateUser(Long)
+	{PUT [/restaurant/users/{id}/deactivate]}: deactivateUser(Long)
+	{GET [/restaurant/users]}: getAllUsers()
+2026-12-21 13:29:11 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	o.s.b.w.a.e.BasicErrorController:
+	{ [/error]}: error(HttpServletRequest)
+	{ [/error], produces [text/html]}: errorHtml(HttpServletRequest,HttpServletResponse)
+2026-12-21 13:29:11 [main] DEBUG org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 143 mappings in 'requestMappingHandlerMapping'
+2026-12-21 13:29:12 [main] INFO  bg.tu_varna.ii.restaurantmanager.RestaurantManagerApplication - Started RestaurantManagerApplication in 17.183 seconds (process running for 19.111)
+2026-12-21 13:30:50 [http-nio-8081-exec-2] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - Mapped to bg.tu_varna.ii.restaurantmanager.controller.page_controllers.PageController#loginPage()
+2026-12-21 13:30:54 [http-nio-8081-exec-5] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - Mapped to bg.tu_varna.ii.restaurantmanager.controller.page_controllers.PageController#dashboard(Authentication, Model)
+2026-12-21 13:31:02 [http-nio-8081-exec-7] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - Mapped to bg.tu_varna.ii.restaurantmanager.controller.page_controllers.PageController#ordersPage(Authentication, Model)
+2026-12-21 13:31:20 [http-nio-8081-exec-9] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - Mapped to bg.tu_varna.ii.restaurantmanager.controller.page_controllers.BillPageController#billsPage(Model)
+2026-12-21 13:31:24 [http-nio-8081-exec-1] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - Mapped to bg.tu_varna.ii.restaurantmanager.controller.page_controllers.ShiftPageController#shiftsPage(Model)
+2026-12-21 13:34:43 [main] INFO  bg.tu_varna.ii.restaurantmanager.RestaurantManagerApplication - Starting RestaurantManagerApplication using Java 21.0.13 with PID 7032 (C:\Users\User\Desktop\saitchetaproekti\Resaturant Manager\RestaurantManager\target\classes started by User in C:\Users\User\Desktop\saitchetaproekti\Resaturant Manager\RestaurantManager)
+2026-12-21 13:34:43 [main] INFO  bg.tu_varna.ii.restaurantmanager.RestaurantManagerApplication - No active profile set, falling back to 1 default profile: "default"
+2026-12-21 13:34:55 [main] WARN  org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with an AuthenticationProvider bean. UserDetailsService beans will not be used by Spring Security for automatically configuring username/password login. Consider removing the AuthenticationProvider bean. Alternatively, consider using the UserDetailsService in a manually instantiated DaoAuthenticationProvider. If the current configuration is intentional, to turn off this warning, increase the logging level of 'org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer' to ERROR
+2026-12-21 13:34:56 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.BillController:
+	{PUT [/restaurant/bills/{billId}/discount/{discountId}]}: applyDiscount(Long,Long)
+	{GET [/restaurant/bills/{billId}]}: getBillById(Long)
+	{GET [/restaurant/bills/order/{orderId}]}: getBillByOrder(Long)
+	{POST [/restaurant/bills/order/{orderId}]}: createBill(Long)
+2026-12-21 13:34:56 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.CategoryController:
+	{GET [/restaurant/categories]}: getAllCategories()
+	{GET [/restaurant/categories/{id}]}: getCategoryById(Long)
+	{PUT [/restaurant/categories/{id}/activate]}: activateCategory(Long)
+	{PUT [/restaurant/categories/{id}/deactivate]}: deactivateCategory(Long)
+	{POST [/restaurant/categories]}: createCategory(String,String)
+	{PUT [/restaurant/categories/{id}]}: updateCategory(Long,String,String)
+	{GET [/restaurant/categories/search]}: searchCategories(String)
+	{GET [/restaurant/categories/status]}: getCategoriesByStatus(boolean)
+2026-12-21 13:34:56 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.CustomerCartController:
+	{POST [/cart/add]}: addToCart(Long,Long,HttpSession)
+	{GET [/cart]}: viewCart(Long,HttpSession,Model)
+	{POST [/cart/submit]}: submitOrder(Long,HttpSession)
+	{POST [/cart/remove]}: removeFromCart(Long,Long,HttpSession)
+2026-12-21 13:34:56 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.CustomerPaymentController:
+	{GET [/payment]}: paymentPage(Long,HttpSession,Model)
+	{POST [/payment/submit]}: submitPayment(Long,PaymentMethod,HttpSession)
+	{GET [/payment-success]}: paymentSuccess(Long,HttpSession,Model)
+2026-12-21 13:34:56 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.DiscountController:
+	{PUT [/restaurant/discounts/{discountId}/activate]}: activateDiscount(Long)
+	{PUT [/restaurant/discounts/{discountId}/deactivate]}: deactivateDiscount(Long)
+	{GET [/restaurant/discounts]}: getAllDiscounts()
+	{GET [/restaurant/discounts/{discountId}]}: getDiscountById(Long)
+	{PUT [/restaurant/discounts/{discountId}]}: updateDiscount(Long,String,String,DiscountType,BigDecimal,LocalDateTime,LocalDateTime)
+	{POST [/restaurant/discounts]}: createDiscount(String,String,DiscountType,BigDecimal,LocalDateTime,LocalDateTime)
+	{GET [/restaurant/discounts/status]}: getDiscountsByStatus(boolean)
+2026-12-21 13:34:56 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.DishController:
+	{PUT [/restaurant/dishes/{id}]}: updateDish(Long,String,String,Integer,BigDecimal,Long)
+	{POST [/restaurant/dishes]}: createDish(String,String,Integer,BigDecimal,Long,Integer)
+	{GET [/restaurant/dishes/search]}: searchDishes(String)
+	{GET [/restaurant/dishes]}: getAllDishes()
+	{PUT [/restaurant/dishes/{id}/active]}: updateDishActive(Long,boolean)
+	{GET [/restaurant/dishes/{id}]}: getDishById(Long)
+	{PATCH [/restaurant/dishes/{id}/restock]}: restockDish(Long,Integer)
+	{GET [/restaurant/dishes/category/{categoryId}]}: getDishesByCategory(Long)
+	{GET [/restaurant/dishes/availability]}: getDishesByAvailability(boolean)
+	{PATCH [/restaurant/dishes/{id}/availability]}: setDishAvailability(Long,boolean)
+2026-12-21 13:34:56 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.NotificationController:
+	{PATCH [/restaurant/notifications/{notificationId}/read]}: markAsRead(Long,Authentication)
+	{GET [/restaurant/notifications]}: getMyNotifications(Authentication)
+	{GET [/restaurant/notifications/unread/count]}: getMyUnreadNotificationCount(Authentication)
+	{GET [/restaurant/notifications/unread]}: getMyUnreadNotifications(Authentication)
+2026-12-21 13:34:56 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.OrderController:
+	{POST [/restaurant/orders/{orderId}/items]}: addItem(Long,Long,Integer)
+	{DELETE [/restaurant/orders/{orderId}/items/{itemId}]}: removeItem(Long,Long)
+	{GET [/restaurant/orders/waiter/{waiterId}]}: getOrdersByWaiter(Long)
+	{GET [/restaurant/orders]}: getAllOrders()
+	{POST [/restaurant/orders]}: createOrder(Long,Authentication)
+	{PATCH [/restaurant/orders/{orderId}/complete]}: completeOrder(Long)
+	{GET [/restaurant/orders/table/{tableId}]}: getOrderByTable(Long)
+	{GET [/restaurant/orders/{orderId}]}: getOrderById(Long)
+	{PATCH [/restaurant/orders/items/{itemId}/status]}: updateOrderItemStatus(Long,OrderItemStatus)
+2026-12-21 13:34:56 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.p.BillPageController:
+	{POST [/manager/bills/{billId}/discount]}: applyDiscount(Long,Long,RedirectAttributes)
+	{GET [/manager/bills]}: billsPage(Model)
+2026-12-21 13:34:56 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.p.CategoryPageController:
+	{GET [/categories]}: categoriesPage(String,Boolean,Model)
+	{POST [/categories/{id}/activate]}: activateCategory(Long)
+	{POST [/categories/{id}/deactivate]}: deactivateCategory(Long)
+	{POST [/categories/create]}: createCategory(String,String)
+	{POST [/categories/{id}/update]}: updateCategory(Long,String,String)
+2026-12-21 13:34:56 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.p.DiscountPageController:
+	{GET [/discounts]}: discountsPage(Boolean,Model)
+	{POST [/discounts/{id}/activate]}: activateDiscount(Long)
+	{POST [/discounts/{id}/deactivate]}: deactivateDiscount(Long)
+	{POST [/discounts/{id}/update]}: updateDiscount(Long,String,String,DiscountType,BigDecimal,LocalDateTime,LocalDateTime)
+	{POST [/discounts/create]}: createDiscount(String,String,DiscountType,BigDecimal,LocalDateTime,LocalDateTime)
+2026-12-21 13:34:56 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.p.DishPageController:
+	{POST [/dishes/{id}/update]}: updateDish(Long,String,String,Integer,BigDecimal,Long)
+	{GET [/dishes]}: dishesPage(Authentication,String,Long,Boolean,Model)
+	{POST [/dishes/create]}: createDish(String,String,Integer,BigDecimal,Long,Integer)
+	{POST [/dishes/{id}/active]}: updateDishActive(Long,boolean)
+	{POST [/dishes/{id}/restock]}: restockDish(Long,Integer)
+	{POST [/dishes/{id}/availability]}: setDishAvailability(Long,boolean)
+2026-12-21 13:34:56 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.p.PageController:
+	{GET [/login]}: loginPage()
+	{GET [/]}: homePage()
+	{GET [/orders]}: ordersPage(Authentication,Model)
+	{GET [/dashboard]}: dashboard(Authentication,Model)
+	{GET [/menu]}: menuPage(Long,HttpSession,Model)
+	{GET [/access-denied]}: accessDenied()
+	{GET [/tables-selection]}: tablesSelection(Model)
+	{GET [/order-success]}: orderSuccess(Long,HttpSession,Model)
+	{POST [/orders/items/{itemId}/status]}: updateOrderItemStatus(Long,OrderItemStatus)
+	{POST [/notifications/{notificationId}/read]}: markNotificationAsRead(Long,Authentication)
+2026-12-21 13:34:56 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.p.ReportPageController:
+	{GET [/reports]}: reportsPage(LocalDate,LocalDate,Model)
+2026-12-21 13:34:56 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.p.ReservationPageController:
+	{GET [/reservation]}: reservationForm(Model)
+	{POST [/reservation/submit]}: submitReservation(Long,String,String,Integer,LocalDateTime,LocalDateTime,HttpSession)
+	{POST [/reservations/{id}/confirm]}: confirmReservation(Long)
+	{POST [/reservations/{id}/cancel]}: cancelReservation(Long)
+	{GET [/reservations]}: reservationsPage(Model)
+	{POST [/reservations/{id}/seat]}: seatReservation(Long)
+	{GET [/reservation-success]}: reservationSuccess(HttpSession,Model)
+	{POST [/reservations/{id}/complete]}: completeReservation(Long)
+2026-12-21 13:34:56 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.p.ShiftPageController:
+	{GET [/shifts]}: shiftsPage(Model)
+	{POST [/shifts/create]}: createShift(List,LocalDateTime,LocalDateTime,RedirectAttributes)
+	{POST [/shifts/delete]}: deleteShift(Long,RedirectAttributes)
+2026-12-21 13:34:56 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.p.TablePageController:
+	{GET [/tables]}: tablesPage(TableStatus,Boolean,Model)
+	{POST [/tables/create]}: createTable(Integer,Integer)
+	{POST [/tables/{id}/activate]}: activateTable(Long)
+	{POST [/tables/{id}/deactivate]}: deactivateTable(Long)
+	{POST [/tables/{id}/update]}: updateTable(Long,Integer,Integer)
+	{POST [/tables/{id}/status]}: updateTableStatus(Long,TableStatus)
+2026-12-21 13:34:56 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.p.UserPageController:
+	{POST [/users/create]}: createUser(String,String,String,String,Role,RedirectAttributes)
+	{GET [/users]}: usersPage(Authentication,String,Role,Boolean,Model)
+	{POST [/users/{id}/deactivate]}: deactivateUser(Long,RedirectAttributes)
+	{POST [/users/{id}/activate]}: activateUser(Long,RedirectAttributes)
+2026-12-21 13:34:56 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.PaymentController:
+	{PUT [/restaurant/payments/{paymentId}/pay]}: markPaymentAsPaid(Long)
+	{POST [/restaurant/payments/bill/{billId}]}: createPayment(Long,PaymentMethod)
+	{GET [/restaurant/payments/{paymentId}]}: getPaymentById(Long)
+2026-12-21 13:34:56 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.ReportController:
+	{GET [/restaurant/reports/sales-by-category]}: getSalesByCategory(LocalDateTime,LocalDateTime)
+	{GET [/restaurant/reports/table-occupancy]}: getTableOccupancy()
+	{GET [/restaurant/reports/sales-by-dish]}: getSalesByDish(LocalDateTime,LocalDateTime)
+	{GET [/restaurant/reports/current-orders]}: getCurrentOrders(LocalDateTime,LocalDateTime)
+	{GET [/restaurant/reports/sales-by-waiter]}: getSalesByWaiter(LocalDateTime,LocalDateTime)
+	{GET [/restaurant/reports/revenue-by-shift]}: getRevenueByShift(LocalDateTime,LocalDateTime)
+	{GET [/restaurant/reports/revenue-by-payment-method]}: getRevenueByPaymentMethod(LocalDateTime,LocalDateTime)
+	{GET [/restaurant/reports/applied-discounts]}: getAppliedDiscounts(LocalDateTime,LocalDateTime)
+2026-12-21 13:34:56 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.ReservationController:
+	{POST [/restaurant/reservations]}: createReservation(Long,String,String,Integer,LocalDateTime,LocalDateTime)
+	{GET [/restaurant/reservations/{id}]}: getReservationById(Long)
+	{GET [/restaurant/reservations/phone]}: getReservationsByPhoneNumber(String)
+	{GET [/restaurant/reservations/table/{tableId}]}: getReservationsByTable(Long)
+	{GET [/restaurant/reservations/status/{status}]}: getReservationsByStatus(ReservationStatus)
+	{GET [/restaurant/reservations]}: getAllReservations()
+	{GET [/restaurant/reservations/search]}: searchReservations(String)
+	{PUT [/restaurant/reservations/{id}/status]}: updateReservationStatus(Long,ReservationStatus)
+2026-12-21 13:34:56 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.ShiftController:
+	{GET [/restaurant/shifts/waiter/{waiterId}]}: getAllShiftsByWaiter(Long)
+	{POST [/restaurant/shifts]}: createShift(List,LocalDateTime,LocalDateTime)
+	{GET [/restaurant/shifts]}: getAllShifts()
+	{DELETE [/restaurant/shifts/{shiftId}]}: deleteShift(Long)
+2026-12-21 13:34:56 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.TableController:
+	{GET [/restaurant/tables/{id}]}: getTableById(Long)
+	{GET [/restaurant/tables/active]}: getTablesByActiveStatus(boolean)
+	{GET [/restaurant/tables/capacity]}: getTablesByCapacity(Integer)
+	{POST [/restaurant/tables]}: createTable(Integer,Integer)
+	{GET [/restaurant/tables/status]}: getTablesByStatus(TableStatus)
+	{PUT [/restaurant/tables/{id}/activate]}: activateTable(Long)
+	{PUT [/restaurant/tables/{id}/deactivate]}: deactivateTable(Long)
+	{PUT [/restaurant/tables/{id}]}: updateTable(Long,Integer,Integer)
+	{PUT [/restaurant/tables/{id}/status]}: updateTableStatus(Long,TableStatus)
+	{GET [/restaurant/tables]}: getAllTables()
+	{GET [/restaurant/tables/number/{tableNumber}]}: getTableByNumber(Integer)
+2026-12-21 13:34:56 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.UserController:
+	{POST [/restaurant/users]}: createUser(String,String,String,String,Role)
+	{GET [/restaurant/users/{id}]}: getUserById(Long)
+	{GET [/restaurant/users]}: getAllUsers()
+	{GET [/restaurant/users/role/{role}]}: getUsersByRole(Role)
+	{GET [/restaurant/users/status]}: getUsersByStatus(boolean)
+	{GET [/restaurant/users/search]}: searchUsers(String)
+	{PUT [/restaurant/users/{id}/deactivate]}: deactivateUser(Long)
+	{PUT [/restaurant/users/{id}/activate]}: activateUser(Long)
+2026-12-21 13:34:56 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	o.s.b.w.a.e.BasicErrorController:
+	{ [/error]}: error(HttpServletRequest)
+	{ [/error], produces [text/html]}: errorHtml(HttpServletRequest,HttpServletResponse)
+2026-12-21 13:34:56 [main] DEBUG org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 143 mappings in 'requestMappingHandlerMapping'
+2026-12-21 13:34:56 [main] INFO  bg.tu_varna.ii.restaurantmanager.RestaurantManagerApplication - Started RestaurantManagerApplication in 14.986 seconds (process running for 16.568)
+2026-12-21 13:36:16 [http-nio-8081-exec-2] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - Mapped to bg.tu_varna.ii.restaurantmanager.controller.page_controllers.PageController#loginPage()
+2026-12-21 13:36:20 [http-nio-8081-exec-5] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - Mapped to bg.tu_varna.ii.restaurantmanager.controller.page_controllers.PageController#dashboard(Authentication, Model)
+2026-12-21 13:36:30 [http-nio-8081-exec-7] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - Mapped to bg.tu_varna.ii.restaurantmanager.controller.page_controllers.ShiftPageController#shiftsPage(Model)
+2026-12-21 13:39:03 [main] INFO  bg.tu_varna.ii.restaurantmanager.RestaurantManagerApplication - Starting RestaurantManagerApplication using Java 21.0.13 with PID 13712 (C:\Users\User\Desktop\saitchetaproekti\Resaturant Manager\RestaurantManager\target\classes started by User in C:\Users\User\Desktop\saitchetaproekti\Resaturant Manager\RestaurantManager)
+2026-12-21 13:39:03 [main] INFO  bg.tu_varna.ii.restaurantmanager.RestaurantManagerApplication - No active profile set, falling back to 1 default profile: "default"
+2026-12-21 13:39:10 [main] WARN  org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with an AuthenticationProvider bean. UserDetailsService beans will not be used by Spring Security for automatically configuring username/password login. Consider removing the AuthenticationProvider bean. Alternatively, consider using the UserDetailsService in a manually instantiated DaoAuthenticationProvider. If the current configuration is intentional, to turn off this warning, increase the logging level of 'org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer' to ERROR
+2026-12-21 13:39:10 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.BillController:
+	{POST [/restaurant/bills/order/{orderId}]}: createBill(Long)
+	{GET [/restaurant/bills/order/{orderId}]}: getBillByOrder(Long)
+	{PUT [/restaurant/bills/{billId}/discount/{discountId}]}: applyDiscount(Long,Long)
+	{GET [/restaurant/bills/{billId}]}: getBillById(Long)
+2026-12-21 13:39:10 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.CategoryController:
+	{GET [/restaurant/categories]}: getAllCategories()
+	{PUT [/restaurant/categories/{id}]}: updateCategory(Long,String,String)
+	{PUT [/restaurant/categories/{id}/activate]}: activateCategory(Long)
+	{PUT [/restaurant/categories/{id}/deactivate]}: deactivateCategory(Long)
+	{GET [/restaurant/categories/search]}: searchCategories(String)
+	{POST [/restaurant/categories]}: createCategory(String,String)
+	{GET [/restaurant/categories/{id}]}: getCategoryById(Long)
+	{GET [/restaurant/categories/status]}: getCategoriesByStatus(boolean)
+2026-12-21 13:39:10 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.CustomerCartController:
+	{POST [/cart/submit]}: submitOrder(Long,HttpSession)
+	{POST [/cart/remove]}: removeFromCart(Long,Long,HttpSession)
+	{POST [/cart/add]}: addToCart(Long,Long,HttpSession)
+	{GET [/cart]}: viewCart(Long,HttpSession,Model)
+2026-12-21 13:39:10 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.CustomerPaymentController:
+	{POST [/payment/submit]}: submitPayment(Long,PaymentMethod,HttpSession)
+	{GET [/payment-success]}: paymentSuccess(Long,HttpSession,Model)
+	{GET [/payment]}: paymentPage(Long,HttpSession,Model)
+2026-12-21 13:39:10 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.DiscountController:
+	{GET [/restaurant/discounts]}: getAllDiscounts()
+	{POST [/restaurant/discounts]}: createDiscount(String,String,DiscountType,BigDecimal,LocalDateTime,LocalDateTime)
+	{GET [/restaurant/discounts/{discountId}]}: getDiscountById(Long)
+	{PUT [/restaurant/discounts/{discountId}/activate]}: activateDiscount(Long)
+	{PUT [/restaurant/discounts/{discountId}/deactivate]}: deactivateDiscount(Long)
+	{PUT [/restaurant/discounts/{discountId}]}: updateDiscount(Long,String,String,DiscountType,BigDecimal,LocalDateTime,LocalDateTime)
+	{GET [/restaurant/discounts/status]}: getDiscountsByStatus(boolean)
+2026-12-21 13:39:10 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.DishController:
+	{PATCH [/restaurant/dishes/{id}/restock]}: restockDish(Long,Integer)
+	{GET [/restaurant/dishes]}: getAllDishes()
+	{GET [/restaurant/dishes/search]}: searchDishes(String)
+	{PUT [/restaurant/dishes/{id}/active]}: updateDishActive(Long,boolean)
+	{GET [/restaurant/dishes/{id}]}: getDishById(Long)
+	{PATCH [/restaurant/dishes/{id}/availability]}: setDishAvailability(Long,boolean)
+	{GET [/restaurant/dishes/availability]}: getDishesByAvailability(boolean)
+	{GET [/restaurant/dishes/category/{categoryId}]}: getDishesByCategory(Long)
+	{POST [/restaurant/dishes]}: createDish(String,String,Integer,BigDecimal,Long,Integer)
+	{PUT [/restaurant/dishes/{id}]}: updateDish(Long,String,String,Integer,BigDecimal,Long)
+2026-12-21 13:39:10 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.NotificationController:
+	{GET [/restaurant/notifications/unread/count]}: getMyUnreadNotificationCount(Authentication)
+	{GET [/restaurant/notifications]}: getMyNotifications(Authentication)
+	{GET [/restaurant/notifications/unread]}: getMyUnreadNotifications(Authentication)
+	{PATCH [/restaurant/notifications/{notificationId}/read]}: markAsRead(Long,Authentication)
+2026-12-21 13:39:10 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.OrderController:
+	{DELETE [/restaurant/orders/{orderId}/items/{itemId}]}: removeItem(Long,Long)
+	{POST [/restaurant/orders/{orderId}/items]}: addItem(Long,Long,Integer)
+	{GET [/restaurant/orders/table/{tableId}]}: getOrderByTable(Long)
+	{GET [/restaurant/orders/waiter/{waiterId}]}: getOrdersByWaiter(Long)
+	{POST [/restaurant/orders]}: createOrder(Long,Authentication)
+	{PATCH [/restaurant/orders/{orderId}/complete]}: completeOrder(Long)
+	{GET [/restaurant/orders/{orderId}]}: getOrderById(Long)
+	{GET [/restaurant/orders]}: getAllOrders()
+	{PATCH [/restaurant/orders/items/{itemId}/status]}: updateOrderItemStatus(Long,OrderItemStatus)
+2026-12-21 13:39:10 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.p.BillPageController:
+	{POST [/manager/bills/{billId}/discount]}: applyDiscount(Long,Long,RedirectAttributes)
+	{GET [/manager/bills]}: billsPage(Model)
+2026-12-21 13:39:10 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.p.CategoryPageController:
+	{GET [/categories]}: categoriesPage(String,Boolean,Model)
+	{POST [/categories/{id}/update]}: updateCategory(Long,String,String)
+	{POST [/categories/{id}/activate]}: activateCategory(Long)
+	{POST [/categories/{id}/deactivate]}: deactivateCategory(Long)
+	{POST [/categories/create]}: createCategory(String,String)
+2026-12-21 13:39:10 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.p.DiscountPageController:
+	{POST [/discounts/create]}: createDiscount(String,String,DiscountType,BigDecimal,LocalDateTime,LocalDateTime)
+	{POST [/discounts/{id}/activate]}: activateDiscount(Long)
+	{POST [/discounts/{id}/deactivate]}: deactivateDiscount(Long)
+	{POST [/discounts/{id}/update]}: updateDiscount(Long,String,String,DiscountType,BigDecimal,LocalDateTime,LocalDateTime)
+	{GET [/discounts]}: discountsPage(Boolean,Model)
+2026-12-21 13:39:10 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.p.DishPageController:
+	{POST [/dishes/{id}/restock]}: restockDish(Long,Integer)
+	{POST [/dishes/{id}/active]}: updateDishActive(Long,boolean)
+	{POST [/dishes/{id}/availability]}: setDishAvailability(Long,boolean)
+	{GET [/dishes]}: dishesPage(Authentication,String,Long,Boolean,Model)
+	{POST [/dishes/create]}: createDish(String,String,Integer,BigDecimal,Long,Integer)
+	{POST [/dishes/{id}/update]}: updateDish(Long,String,String,Integer,BigDecimal,Long)
+2026-12-21 13:39:10 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.p.PageController:
+	{GET [/login]}: loginPage()
+	{GET [/tables-selection]}: tablesSelection(Model)
+	{GET [/order-success]}: orderSuccess(Long,HttpSession,Model)
+	{GET [/access-denied]}: accessDenied()
+	{POST [/notifications/{notificationId}/read]}: markNotificationAsRead(Long,Authentication)
+	{POST [/orders/items/{itemId}/status]}: updateOrderItemStatus(Long,OrderItemStatus)
+	{GET [/]}: homePage()
+	{GET [/menu]}: menuPage(Long,HttpSession,Model)
+	{GET [/orders]}: ordersPage(Authentication,Model)
+	{GET [/dashboard]}: dashboard(Authentication,Model)
+2026-12-21 13:39:10 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.p.ReportPageController:
+	{GET [/reports]}: reportsPage(LocalDate,LocalDate,Model)
+2026-12-21 13:39:10 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.p.ReservationPageController:
+	{GET [/reservation]}: reservationForm(Model)
+	{POST [/reservation/submit]}: submitReservation(Long,String,String,Integer,LocalDateTime,LocalDateTime,HttpSession)
+	{GET [/reservation-success]}: reservationSuccess(HttpSession,Model)
+	{POST [/reservations/{id}/confirm]}: confirmReservation(Long)
+	{POST [/reservations/{id}/cancel]}: cancelReservation(Long)
+	{POST [/reservations/{id}/seat]}: seatReservation(Long)
+	{GET [/reservations]}: reservationsPage(Model)
+	{POST [/reservations/{id}/complete]}: completeReservation(Long)
+2026-12-21 13:39:10 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.p.ShiftPageController:
+	{POST [/shifts/create]}: createShift(List,LocalDateTime,LocalDateTime,RedirectAttributes)
+	{GET [/shifts]}: shiftsPage(Model)
+	{POST [/shifts/delete]}: deleteShift(Long,RedirectAttributes)
+2026-12-21 13:39:10 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.p.TablePageController:
+	{GET [/tables]}: tablesPage(TableStatus,Boolean,Model)
+	{POST [/tables/create]}: createTable(Integer,Integer)
+	{POST [/tables/{id}/status]}: updateTableStatus(Long,TableStatus)
+	{POST [/tables/{id}/activate]}: activateTable(Long)
+	{POST [/tables/{id}/update]}: updateTable(Long,Integer,Integer)
+	{POST [/tables/{id}/deactivate]}: deactivateTable(Long)
+2026-12-21 13:39:10 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.p.UserPageController:
+	{GET [/users]}: usersPage(Authentication,String,Role,Boolean,Model)
+	{POST [/users/create]}: createUser(String,String,String,String,Role,RedirectAttributes)
+	{POST [/users/{id}/deactivate]}: deactivateUser(Long,RedirectAttributes)
+	{POST [/users/{id}/activate]}: activateUser(Long,RedirectAttributes)
+2026-12-21 13:39:10 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.PaymentController:
+	{PUT [/restaurant/payments/{paymentId}/pay]}: markPaymentAsPaid(Long)
+	{POST [/restaurant/payments/bill/{billId}]}: createPayment(Long,PaymentMethod)
+	{GET [/restaurant/payments/{paymentId}]}: getPaymentById(Long)
+2026-12-21 13:39:10 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.ReportController:
+	{GET [/restaurant/reports/sales-by-dish]}: getSalesByDish(LocalDateTime,LocalDateTime)
+	{GET [/restaurant/reports/table-occupancy]}: getTableOccupancy()
+	{GET [/restaurant/reports/current-orders]}: getCurrentOrders(LocalDateTime,LocalDateTime)
+	{GET [/restaurant/reports/sales-by-waiter]}: getSalesByWaiter(LocalDateTime,LocalDateTime)
+	{GET [/restaurant/reports/revenue-by-shift]}: getRevenueByShift(LocalDateTime,LocalDateTime)
+	{GET [/restaurant/reports/sales-by-category]}: getSalesByCategory(LocalDateTime,LocalDateTime)
+	{GET [/restaurant/reports/revenue-by-payment-method]}: getRevenueByPaymentMethod(LocalDateTime,LocalDateTime)
+	{GET [/restaurant/reports/applied-discounts]}: getAppliedDiscounts(LocalDateTime,LocalDateTime)
+2026-12-21 13:39:10 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.ReservationController:
+	{POST [/restaurant/reservations]}: createReservation(Long,String,String,Integer,LocalDateTime,LocalDateTime)
+	{GET [/restaurant/reservations/{id}]}: getReservationById(Long)
+	{PUT [/restaurant/reservations/{id}/status]}: updateReservationStatus(Long,ReservationStatus)
+	{GET [/restaurant/reservations/status/{status}]}: getReservationsByStatus(ReservationStatus)
+	{GET [/restaurant/reservations/table/{tableId}]}: getReservationsByTable(Long)
+	{GET [/restaurant/reservations/phone]}: getReservationsByPhoneNumber(String)
+	{GET [/restaurant/reservations]}: getAllReservations()
+	{GET [/restaurant/reservations/search]}: searchReservations(String)
+2026-12-21 13:39:10 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.ShiftController:
+	{GET [/restaurant/shifts]}: getAllShifts()
+	{POST [/restaurant/shifts]}: createShift(List,LocalDateTime,LocalDateTime)
+	{GET [/restaurant/shifts/waiter/{waiterId}]}: getAllShiftsByWaiter(Long)
+	{DELETE [/restaurant/shifts/{shiftId}]}: deleteShift(Long)
+2026-12-21 13:39:10 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.TableController:
+	{GET [/restaurant/tables/{id}]}: getTableById(Long)
+	{GET [/restaurant/tables/capacity]}: getTablesByCapacity(Integer)
+	{GET [/restaurant/tables/active]}: getTablesByActiveStatus(boolean)
+	{POST [/restaurant/tables]}: createTable(Integer,Integer)
+	{PUT [/restaurant/tables/{id}/status]}: updateTableStatus(Long,TableStatus)
+	{GET [/restaurant/tables/number/{tableNumber}]}: getTableByNumber(Integer)
+	{PUT [/restaurant/tables/{id}/activate]}: activateTable(Long)
+	{PUT [/restaurant/tables/{id}]}: updateTable(Long,Integer,Integer)
+	{PUT [/restaurant/tables/{id}/deactivate]}: deactivateTable(Long)
+	{GET [/restaurant/tables]}: getAllTables()
+	{GET [/restaurant/tables/status]}: getTablesByStatus(TableStatus)
+2026-12-21 13:39:10 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.UserController:
+	{POST [/restaurant/users]}: createUser(String,String,String,String,Role)
+	{GET [/restaurant/users/search]}: searchUsers(String)
+	{PUT [/restaurant/users/{id}/deactivate]}: deactivateUser(Long)
+	{PUT [/restaurant/users/{id}/activate]}: activateUser(Long)
+	{GET [/restaurant/users/role/{role}]}: getUsersByRole(Role)
+	{GET [/restaurant/users/status]}: getUsersByStatus(boolean)
+	{GET [/restaurant/users]}: getAllUsers()
+	{GET [/restaurant/users/{id}]}: getUserById(Long)
+2026-12-21 13:39:10 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	o.s.b.w.a.e.BasicErrorController:
+	{ [/error]}: error(HttpServletRequest)
+	{ [/error], produces [text/html]}: errorHtml(HttpServletRequest,HttpServletResponse)
+2026-12-21 13:39:10 [main] DEBUG org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 143 mappings in 'requestMappingHandlerMapping'
+2026-12-21 13:39:11 [main] INFO  bg.tu_varna.ii.restaurantmanager.RestaurantManagerApplication - Started RestaurantManagerApplication in 8.281 seconds (process running for 9.006)
+2026-12-21 13:39:27 [http-nio-8081-exec-3] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - Mapped to bg.tu_varna.ii.restaurantmanager.controller.page_controllers.PageController#loginPage()
+2026-12-21 13:39:32 [http-nio-8081-exec-5] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - Mapped to bg.tu_varna.ii.restaurantmanager.controller.page_controllers.PageController#dashboard(Authentication, Model)
+2026-12-21 13:39:33 [http-nio-8081-exec-7] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - Mapped to bg.tu_varna.ii.restaurantmanager.controller.page_controllers.TablePageController#tablesPage(TableStatus, Boolean, Model)
+2026-12-21 13:40:03 [http-nio-8081-exec-9] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - Mapped to bg.tu_varna.ii.restaurantmanager.controller.page_controllers.ShiftPageController#shiftsPage(Model)
+2026-12-21 13:40:12 [main] INFO  bg.tu_varna.ii.restaurantmanager.RestaurantManagerApplication - Starting RestaurantManagerApplication using Java 21.0.13 with PID 14608 (C:\Users\User\Desktop\saitchetaproekti\Resaturant Manager\RestaurantManager\target\classes started by User in C:\Users\User\Desktop\saitchetaproekti\Resaturant Manager\RestaurantManager)
+2026-12-21 13:40:12 [main] INFO  bg.tu_varna.ii.restaurantmanager.RestaurantManagerApplication - No active profile set, falling back to 1 default profile: "default"
+2026-12-21 13:40:19 [main] WARN  org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with an AuthenticationProvider bean. UserDetailsService beans will not be used by Spring Security for automatically configuring username/password login. Consider removing the AuthenticationProvider bean. Alternatively, consider using the UserDetailsService in a manually instantiated DaoAuthenticationProvider. If the current configuration is intentional, to turn off this warning, increase the logging level of 'org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer' to ERROR
+2026-12-21 13:40:19 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.BillController:
+	{POST [/restaurant/bills/order/{orderId}]}: createBill(Long)
+	{GET [/restaurant/bills/order/{orderId}]}: getBillByOrder(Long)
+	{GET [/restaurant/bills/{billId}]}: getBillById(Long)
+	{PUT [/restaurant/bills/{billId}/discount/{discountId}]}: applyDiscount(Long,Long)
+2026-12-21 13:40:19 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.CategoryController:
+	{GET [/restaurant/categories]}: getAllCategories()
+	{GET [/restaurant/categories/status]}: getCategoriesByStatus(boolean)
+	{GET [/restaurant/categories/search]}: searchCategories(String)
+	{PUT [/restaurant/categories/{id}/activate]}: activateCategory(Long)
+	{GET [/restaurant/categories/{id}]}: getCategoryById(Long)
+	{POST [/restaurant/categories]}: createCategory(String,String)
+	{PUT [/restaurant/categories/{id}/deactivate]}: deactivateCategory(Long)
+	{PUT [/restaurant/categories/{id}]}: updateCategory(Long,String,String)
+2026-12-21 13:40:19 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.CustomerCartController:
+	{POST [/cart/add]}: addToCart(Long,Long,HttpSession)
+	{GET [/cart]}: viewCart(Long,HttpSession,Model)
+	{POST [/cart/submit]}: submitOrder(Long,HttpSession)
+	{POST [/cart/remove]}: removeFromCart(Long,Long,HttpSession)
+2026-12-21 13:40:19 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.CustomerPaymentController:
+	{POST [/payment/submit]}: submitPayment(Long,PaymentMethod,HttpSession)
+	{GET [/payment-success]}: paymentSuccess(Long,HttpSession,Model)
+	{GET [/payment]}: paymentPage(Long,HttpSession,Model)
+2026-12-21 13:40:19 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.DiscountController:
+	{GET [/restaurant/discounts/status]}: getDiscountsByStatus(boolean)
+	{POST [/restaurant/discounts]}: createDiscount(String,String,DiscountType,BigDecimal,LocalDateTime,LocalDateTime)
+	{GET [/restaurant/discounts]}: getAllDiscounts()
+	{GET [/restaurant/discounts/{discountId}]}: getDiscountById(Long)
+	{PUT [/restaurant/discounts/{discountId}/deactivate]}: deactivateDiscount(Long)
+	{PUT [/restaurant/discounts/{discountId}]}: updateDiscount(Long,String,String,DiscountType,BigDecimal,LocalDateTime,LocalDateTime)
+	{PUT [/restaurant/discounts/{discountId}/activate]}: activateDiscount(Long)
+2026-12-21 13:40:19 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.DishController:
+	{GET [/restaurant/dishes/availability]}: getDishesByAvailability(boolean)
+	{PATCH [/restaurant/dishes/{id}/availability]}: setDishAvailability(Long,boolean)
+	{GET [/restaurant/dishes/category/{categoryId}]}: getDishesByCategory(Long)
+	{POST [/restaurant/dishes]}: createDish(String,String,Integer,BigDecimal,Long,Integer)
+	{PUT [/restaurant/dishes/{id}]}: updateDish(Long,String,String,Integer,BigDecimal,Long)
+	{GET [/restaurant/dishes/search]}: searchDishes(String)
+	{GET [/restaurant/dishes]}: getAllDishes()
+	{PUT [/restaurant/dishes/{id}/active]}: updateDishActive(Long,boolean)
+	{GET [/restaurant/dishes/{id}]}: getDishById(Long)
+	{PATCH [/restaurant/dishes/{id}/restock]}: restockDish(Long,Integer)
+2026-12-21 13:40:19 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.NotificationController:
+	{GET [/restaurant/notifications/unread/count]}: getMyUnreadNotificationCount(Authentication)
+	{GET [/restaurant/notifications/unread]}: getMyUnreadNotifications(Authentication)
+	{PATCH [/restaurant/notifications/{notificationId}/read]}: markAsRead(Long,Authentication)
+	{GET [/restaurant/notifications]}: getMyNotifications(Authentication)
+2026-12-21 13:40:19 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.OrderController:
+	{DELETE [/restaurant/orders/{orderId}/items/{itemId}]}: removeItem(Long,Long)
+	{POST [/restaurant/orders/{orderId}/items]}: addItem(Long,Long,Integer)
+	{PATCH [/restaurant/orders/items/{itemId}/status]}: updateOrderItemStatus(Long,OrderItemStatus)
+	{GET [/restaurant/orders/{orderId}]}: getOrderById(Long)
+	{GET [/restaurant/orders/table/{tableId}]}: getOrderByTable(Long)
+	{PATCH [/restaurant/orders/{orderId}/complete]}: completeOrder(Long)
+	{POST [/restaurant/orders]}: createOrder(Long,Authentication)
+	{GET [/restaurant/orders/waiter/{waiterId}]}: getOrdersByWaiter(Long)
+	{GET [/restaurant/orders]}: getAllOrders()
+2026-12-21 13:40:19 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.p.BillPageController:
+	{GET [/manager/bills]}: billsPage(Model)
+	{POST [/manager/bills/{billId}/discount]}: applyDiscount(Long,Long,RedirectAttributes)
+2026-12-21 13:40:19 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.p.CategoryPageController:
+	{POST [/categories/{id}/activate]}: activateCategory(Long)
+	{POST [/categories/create]}: createCategory(String,String)
+	{POST [/categories/{id}/deactivate]}: deactivateCategory(Long)
+	{POST [/categories/{id}/update]}: updateCategory(Long,String,String)
+	{GET [/categories]}: categoriesPage(String,Boolean,Model)
+2026-12-21 13:40:19 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.p.DiscountPageController:
+	{POST [/discounts/create]}: createDiscount(String,String,DiscountType,BigDecimal,LocalDateTime,LocalDateTime)
+	{POST [/discounts/{id}/deactivate]}: deactivateDiscount(Long)
+	{POST [/discounts/{id}/update]}: updateDiscount(Long,String,String,DiscountType,BigDecimal,LocalDateTime,LocalDateTime)
+	{POST [/discounts/{id}/activate]}: activateDiscount(Long)
+	{GET [/discounts]}: discountsPage(Boolean,Model)
+2026-12-21 13:40:19 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.p.DishPageController:
+	{POST [/dishes/{id}/availability]}: setDishAvailability(Long,boolean)
+	{GET [/dishes]}: dishesPage(Authentication,String,Long,Boolean,Model)
+	{POST [/dishes/create]}: createDish(String,String,Integer,BigDecimal,Long,Integer)
+	{POST [/dishes/{id}/update]}: updateDish(Long,String,String,Integer,BigDecimal,Long)
+	{POST [/dishes/{id}/active]}: updateDishActive(Long,boolean)
+	{POST [/dishes/{id}/restock]}: restockDish(Long,Integer)
+2026-12-21 13:40:19 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.p.PageController:
+	{POST [/orders/items/{itemId}/status]}: updateOrderItemStatus(Long,OrderItemStatus)
+	{POST [/notifications/{notificationId}/read]}: markNotificationAsRead(Long,Authentication)
+	{GET [/login]}: loginPage()
+	{GET [/]}: homePage()
+	{GET [/menu]}: menuPage(Long,HttpSession,Model)
+	{GET [/dashboard]}: dashboard(Authentication,Model)
+	{GET [/orders]}: ordersPage(Authentication,Model)
+	{GET [/access-denied]}: accessDenied()
+	{GET [/order-success]}: orderSuccess(Long,HttpSession,Model)
+	{GET [/tables-selection]}: tablesSelection(Model)
+2026-12-21 13:40:19 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.p.ReportPageController:
+	{GET [/reports]}: reportsPage(LocalDate,LocalDate,Model)
+2026-12-21 13:40:19 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.p.ReservationPageController:
+	{POST [/reservations/{id}/complete]}: completeReservation(Long)
+	{POST [/reservation/submit]}: submitReservation(Long,String,String,Integer,LocalDateTime,LocalDateTime,HttpSession)
+	{POST [/reservations/{id}/cancel]}: cancelReservation(Long)
+	{GET [/reservation]}: reservationForm(Model)
+	{POST [/reservations/{id}/seat]}: seatReservation(Long)
+	{POST [/reservations/{id}/confirm]}: confirmReservation(Long)
+	{GET [/reservation-success]}: reservationSuccess(HttpSession,Model)
+	{GET [/reservations]}: reservationsPage(Model)
+2026-12-21 13:40:19 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.p.ShiftPageController:
+	{GET [/shifts]}: shiftsPage(Model)
+	{POST [/shifts/create]}: createShift(List,LocalDateTime,LocalDateTime,RedirectAttributes)
+	{POST [/shifts/delete]}: deleteShift(Long,RedirectAttributes)
+2026-12-21 13:40:19 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.p.TablePageController:
+	{GET [/tables]}: tablesPage(TableStatus,Boolean,Model)
+	{POST [/tables/create]}: createTable(Integer,Integer)
+	{POST [/tables/{id}/status]}: updateTableStatus(Long,TableStatus)
+	{POST [/tables/{id}/activate]}: activateTable(Long)
+	{POST [/tables/{id}/update]}: updateTable(Long,Integer,Integer)
+	{POST [/tables/{id}/deactivate]}: deactivateTable(Long)
+2026-12-21 13:40:19 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.p.UserPageController:
+	{GET [/users]}: usersPage(Authentication,String,Role,Boolean,Model)
+	{POST [/users/create]}: createUser(String,String,String,String,Role,RedirectAttributes)
+	{POST [/users/{id}/deactivate]}: deactivateUser(Long,RedirectAttributes)
+	{POST [/users/{id}/activate]}: activateUser(Long,RedirectAttributes)
+2026-12-21 13:40:19 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.PaymentController:
+	{POST [/restaurant/payments/bill/{billId}]}: createPayment(Long,PaymentMethod)
+	{PUT [/restaurant/payments/{paymentId}/pay]}: markPaymentAsPaid(Long)
+	{GET [/restaurant/payments/{paymentId}]}: getPaymentById(Long)
+2026-12-21 13:40:19 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.ReportController:
+	{GET [/restaurant/reports/revenue-by-payment-method]}: getRevenueByPaymentMethod(LocalDateTime,LocalDateTime)
+	{GET [/restaurant/reports/applied-discounts]}: getAppliedDiscounts(LocalDateTime,LocalDateTime)
+	{GET [/restaurant/reports/current-orders]}: getCurrentOrders(LocalDateTime,LocalDateTime)
+	{GET [/restaurant/reports/table-occupancy]}: getTableOccupancy()
+	{GET [/restaurant/reports/sales-by-dish]}: getSalesByDish(LocalDateTime,LocalDateTime)
+	{GET [/restaurant/reports/sales-by-waiter]}: getSalesByWaiter(LocalDateTime,LocalDateTime)
+	{GET [/restaurant/reports/sales-by-category]}: getSalesByCategory(LocalDateTime,LocalDateTime)
+	{GET [/restaurant/reports/revenue-by-shift]}: getRevenueByShift(LocalDateTime,LocalDateTime)
+2026-12-21 13:40:19 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.ReservationController:
+	{GET [/restaurant/reservations/phone]}: getReservationsByPhoneNumber(String)
+	{GET [/restaurant/reservations/table/{tableId}]}: getReservationsByTable(Long)
+	{PUT [/restaurant/reservations/{id}/status]}: updateReservationStatus(Long,ReservationStatus)
+	{GET [/restaurant/reservations/status/{status}]}: getReservationsByStatus(ReservationStatus)
+	{GET [/restaurant/reservations/{id}]}: getReservationById(Long)
+	{GET [/restaurant/reservations]}: getAllReservations()
+	{GET [/restaurant/reservations/search]}: searchReservations(String)
+	{POST [/restaurant/reservations]}: createReservation(Long,String,String,Integer,LocalDateTime,LocalDateTime)
+2026-12-21 13:40:19 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.ShiftController:
+	{GET [/restaurant/shifts/waiter/{waiterId}]}: getAllShiftsByWaiter(Long)
+	{POST [/restaurant/shifts]}: createShift(List,LocalDateTime,LocalDateTime)
+	{GET [/restaurant/shifts]}: getAllShifts()
+	{DELETE [/restaurant/shifts/{shiftId}]}: deleteShift(Long)
+2026-12-21 13:40:19 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.TableController:
+	{GET [/restaurant/tables/active]}: getTablesByActiveStatus(boolean)
+	{GET [/restaurant/tables/capacity]}: getTablesByCapacity(Integer)
+	{GET [/restaurant/tables/{id}]}: getTableById(Long)
+	{POST [/restaurant/tables]}: createTable(Integer,Integer)
+	{GET [/restaurant/tables]}: getAllTables()
+	{PUT [/restaurant/tables/{id}/status]}: updateTableStatus(Long,TableStatus)
+	{PUT [/restaurant/tables/{id}/activate]}: activateTable(Long)
+	{PUT [/restaurant/tables/{id}]}: updateTable(Long,Integer,Integer)
+	{PUT [/restaurant/tables/{id}/deactivate]}: deactivateTable(Long)
+	{GET [/restaurant/tables/status]}: getTablesByStatus(TableStatus)
+	{GET [/restaurant/tables/number/{tableNumber}]}: getTableByNumber(Integer)
+2026-12-21 13:40:19 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.UserController:
+	{POST [/restaurant/users]}: createUser(String,String,String,String,Role)
+	{PUT [/restaurant/users/{id}/deactivate]}: deactivateUser(Long)
+	{PUT [/restaurant/users/{id}/activate]}: activateUser(Long)
+	{GET [/restaurant/users]}: getAllUsers()
+	{GET [/restaurant/users/status]}: getUsersByStatus(boolean)
+	{GET [/restaurant/users/role/{role}]}: getUsersByRole(Role)
+	{GET [/restaurant/users/{id}]}: getUserById(Long)
+	{GET [/restaurant/users/search]}: searchUsers(String)
+2026-12-21 13:40:19 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	o.s.b.w.a.e.BasicErrorController:
+	{ [/error]}: error(HttpServletRequest)
+	{ [/error], produces [text/html]}: errorHtml(HttpServletRequest,HttpServletResponse)
+2026-12-21 13:40:19 [main] DEBUG org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 143 mappings in 'requestMappingHandlerMapping'
+2026-12-21 13:40:20 [main] INFO  bg.tu_varna.ii.restaurantmanager.RestaurantManagerApplication - Started RestaurantManagerApplication in 7.875 seconds (process running for 8.786)
+2026-12-21 13:40:44 [http-nio-8081-exec-6] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - Mapped to bg.tu_varna.ii.restaurantmanager.controller.page_controllers.PageController#loginPage()
+2026-12-21 13:40:49 [http-nio-8081-exec-5] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - Mapped to bg.tu_varna.ii.restaurantmanager.controller.page_controllers.PageController#dashboard(Authentication, Model)
+2026-12-21 13:40:50 [http-nio-8081-exec-7] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - Mapped to bg.tu_varna.ii.restaurantmanager.controller.page_controllers.ShiftPageController#shiftsPage(Model)
+2026-12-21 16:33:01 [main] INFO  bg.tu_varna.ii.restaurantmanager.RestaurantManagerApplication - Starting RestaurantManagerApplication using Java 21.0.13 with PID 17376 (C:\Users\User\Desktop\saitchetaproekti\Resaturant Manager\RestaurantManager\target\classes started by User in C:\Users\User\Desktop\saitchetaproekti\Resaturant Manager\RestaurantManager)
+2026-12-21 16:33:01 [main] INFO  bg.tu_varna.ii.restaurantmanager.RestaurantManagerApplication - No active profile set, falling back to 1 default profile: "default"
+2026-12-21 16:33:16 [main] WARN  org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with an AuthenticationProvider bean. UserDetailsService beans will not be used by Spring Security for automatically configuring username/password login. Consider removing the AuthenticationProvider bean. Alternatively, consider using the UserDetailsService in a manually instantiated DaoAuthenticationProvider. If the current configuration is intentional, to turn off this warning, increase the logging level of 'org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer' to ERROR
+2026-12-21 16:33:16 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.BillController:
+	{GET [/restaurant/bills/{billId}]}: getBillById(Long)
+	{GET [/restaurant/bills/order/{orderId}]}: getBillByOrder(Long)
+	{PUT [/restaurant/bills/{billId}/discount/{discountId}]}: applyDiscount(Long,Long)
+	{POST [/restaurant/bills/order/{orderId}]}: createBill(Long)
+2026-12-21 16:33:16 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.CategoryController:
+	{GET [/restaurant/categories]}: getAllCategories()
+	{POST [/restaurant/categories]}: createCategory(String,String)
+	{GET [/restaurant/categories/search]}: searchCategories(String)
+	{PUT [/restaurant/categories/{id}/activate]}: activateCategory(Long)
+	{PUT [/restaurant/categories/{id}/deactivate]}: deactivateCategory(Long)
+	{PUT [/restaurant/categories/{id}]}: updateCategory(Long,String,String)
+	{GET [/restaurant/categories/{id}]}: getCategoryById(Long)
+	{GET [/restaurant/categories/status]}: getCategoriesByStatus(boolean)
+2026-12-21 16:33:16 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.CustomerCartController:
+	{POST [/cart/submit]}: submitOrder(Long,HttpSession)
+	{POST [/cart/remove]}: removeFromCart(Long,Long,HttpSession)
+	{GET [/cart]}: viewCart(Long,HttpSession,Model)
+	{POST [/cart/add]}: addToCart(Long,Long,HttpSession)
+2026-12-21 16:33:16 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.CustomerPaymentController:
+	{GET [/payment-success]}: paymentSuccess(Long,HttpSession,Model)
+	{POST [/payment/submit]}: submitPayment(Long,PaymentMethod,HttpSession)
+	{GET [/payment]}: paymentPage(Long,HttpSession,Model)
+2026-12-21 16:33:16 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.DiscountController:
+	{PUT [/restaurant/discounts/{discountId}/activate]}: activateDiscount(Long)
+	{POST [/restaurant/discounts]}: createDiscount(String,String,DiscountType,BigDecimal,LocalDateTime,LocalDateTime)
+	{GET [/restaurant/discounts]}: getAllDiscounts()
+	{GET [/restaurant/discounts/{discountId}]}: getDiscountById(Long)
+	{PUT [/restaurant/discounts/{discountId}]}: updateDiscount(Long,String,String,DiscountType,BigDecimal,LocalDateTime,LocalDateTime)
+	{PUT [/restaurant/discounts/{discountId}/deactivate]}: deactivateDiscount(Long)
+	{GET [/restaurant/discounts/status]}: getDiscountsByStatus(boolean)
+2026-12-21 16:33:16 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.DishController:
+	{GET [/restaurant/dishes]}: getAllDishes()
+	{GET [/restaurant/dishes/{id}]}: getDishById(Long)
+	{PATCH [/restaurant/dishes/{id}/restock]}: restockDish(Long,Integer)
+	{GET [/restaurant/dishes/search]}: searchDishes(String)
+	{PUT [/restaurant/dishes/{id}/active]}: updateDishActive(Long,boolean)
+	{PATCH [/restaurant/dishes/{id}/availability]}: setDishAvailability(Long,boolean)
+	{GET [/restaurant/dishes/availability]}: getDishesByAvailability(boolean)
+	{GET [/restaurant/dishes/category/{categoryId}]}: getDishesByCategory(Long)
+	{PUT [/restaurant/dishes/{id}]}: updateDish(Long,String,String,Integer,BigDecimal,Long)
+	{POST [/restaurant/dishes]}: createDish(String,String,Integer,BigDecimal,Long,Integer)
+2026-12-21 16:33:16 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.NotificationController:
+	{GET [/restaurant/notifications]}: getMyNotifications(Authentication)
+	{GET [/restaurant/notifications/unread]}: getMyUnreadNotifications(Authentication)
+	{PATCH [/restaurant/notifications/{notificationId}/read]}: markAsRead(Long,Authentication)
+	{GET [/restaurant/notifications/unread/count]}: getMyUnreadNotificationCount(Authentication)
+2026-12-21 16:33:16 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.OrderController:
+	{POST [/restaurant/orders/{orderId}/items]}: addItem(Long,Long,Integer)
+	{DELETE [/restaurant/orders/{orderId}/items/{itemId}]}: removeItem(Long,Long)
+	{GET [/restaurant/orders/{orderId}]}: getOrderById(Long)
+	{POST [/restaurant/orders]}: createOrder(Long,Authentication)
+	{PATCH [/restaurant/orders/{orderId}/complete]}: completeOrder(Long)
+	{GET [/restaurant/orders/table/{tableId}]}: getOrderByTable(Long)
+	{GET [/restaurant/orders/waiter/{waiterId}]}: getOrdersByWaiter(Long)
+	{GET [/restaurant/orders]}: getAllOrders()
+	{PATCH [/restaurant/orders/items/{itemId}/status]}: updateOrderItemStatus(Long,OrderItemStatus)
+2026-12-21 16:33:16 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.p.BillPageController:
+	{POST [/manager/bills/{billId}/discount]}: applyDiscount(Long,Long,RedirectAttributes)
+	{GET [/manager/bills]}: billsPage(Model)
+2026-12-21 16:33:16 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.p.CategoryPageController:
+	{POST [/categories/create]}: createCategory(String,String)
+	{POST [/categories/{id}/activate]}: activateCategory(Long)
+	{POST [/categories/{id}/deactivate]}: deactivateCategory(Long)
+	{POST [/categories/{id}/update]}: updateCategory(Long,String,String)
+	{GET [/categories]}: categoriesPage(String,Boolean,Model)
+2026-12-21 16:33:16 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.p.DiscountPageController:
+	{POST [/discounts/{id}/activate]}: activateDiscount(Long)
+	{POST [/discounts/create]}: createDiscount(String,String,DiscountType,BigDecimal,LocalDateTime,LocalDateTime)
+	{POST [/discounts/{id}/update]}: updateDiscount(Long,String,String,DiscountType,BigDecimal,LocalDateTime,LocalDateTime)
+	{POST [/discounts/{id}/deactivate]}: deactivateDiscount(Long)
+	{GET [/discounts]}: discountsPage(Boolean,Model)
+2026-12-21 16:33:16 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.p.DishPageController:
+	{POST [/dishes/{id}/restock]}: restockDish(Long,Integer)
+	{POST [/dishes/{id}/active]}: updateDishActive(Long,boolean)
+	{POST [/dishes/{id}/availability]}: setDishAvailability(Long,boolean)
+	{POST [/dishes/{id}/update]}: updateDish(Long,String,String,Integer,BigDecimal,Long)
+	{GET [/dishes]}: dishesPage(Authentication,String,Long,Boolean,Model)
+	{POST [/dishes/create]}: createDish(String,String,Integer,BigDecimal,Long,Integer)
+2026-12-21 16:33:16 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.p.PageController:
+	{GET [/order-success]}: orderSuccess(Long,HttpSession,Model)
+	{GET [/tables-selection]}: tablesSelection(Model)
+	{GET [/access-denied]}: accessDenied()
+	{POST [/orders/items/{itemId}/status]}: updateOrderItemStatus(Long,OrderItemStatus)
+	{POST [/notifications/{notificationId}/read]}: markNotificationAsRead(Long,Authentication)
+	{GET [/dashboard]}: dashboard(Authentication,Model)
+	{GET [/]}: homePage()
+	{GET [/menu]}: menuPage(Long,HttpSession,Model)
+	{GET [/orders]}: ordersPage(Authentication,Model)
+	{GET [/login]}: loginPage()
+2026-12-21 16:33:17 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.p.ReportPageController:
+	{GET [/reports]}: reportsPage(LocalDate,LocalDate,Model)
+2026-12-21 16:33:17 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.p.ReservationPageController:
+	{POST [/reservations/{id}/confirm]}: confirmReservation(Long)
+	{GET [/reservations]}: reservationsPage(Model)
+	{GET [/reservation-success]}: reservationSuccess(HttpSession,Model)
+	{POST [/reservations/{id}/cancel]}: cancelReservation(Long)
+	{POST [/reservation/submit]}: submitReservation(Long,String,String,Integer,LocalDateTime,LocalDateTime,HttpSession)
+	{POST [/reservations/{id}/seat]}: seatReservation(Long)
+	{GET [/reservation]}: reservationForm(Model)
+	{POST [/reservations/{id}/complete]}: completeReservation(Long)
+2026-12-21 16:33:17 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.p.ShiftPageController:
+	{POST [/shifts/create]}: createShift(List,LocalDateTime,LocalDateTime,RedirectAttributes)
+	{POST [/shifts/delete]}: deleteShift(Long,RedirectAttributes)
+	{GET [/shifts]}: shiftsPage(Model)
+2026-12-21 16:33:17 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.p.TablePageController:
+	{POST [/tables/create]}: createTable(Integer,Integer)
+	{POST [/tables/{id}/activate]}: activateTable(Long)
+	{POST [/tables/{id}/deactivate]}: deactivateTable(Long)
+	{POST [/tables/{id}/update]}: updateTable(Long,Integer,Integer)
+	{POST [/tables/{id}/status]}: updateTableStatus(Long,TableStatus)
+	{GET [/tables]}: tablesPage(TableStatus,Boolean,Model)
+2026-12-21 16:33:17 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.p.UserPageController:
+	{POST [/users/{id}/deactivate]}: deactivateUser(Long,RedirectAttributes)
+	{POST [/users/{id}/activate]}: activateUser(Long,RedirectAttributes)
+	{POST [/users/create]}: createUser(String,String,String,String,Role,RedirectAttributes)
+	{GET [/users]}: usersPage(Authentication,String,Role,Boolean,Model)
+2026-12-21 16:33:17 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.PaymentController:
+	{PUT [/restaurant/payments/{paymentId}/pay]}: markPaymentAsPaid(Long)
+	{POST [/restaurant/payments/bill/{billId}]}: createPayment(Long,PaymentMethod)
+	{GET [/restaurant/payments/{paymentId}]}: getPaymentById(Long)
+2026-12-21 16:33:17 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.ReportController:
+	{GET [/restaurant/reports/sales-by-category]}: getSalesByCategory(LocalDateTime,LocalDateTime)
+	{GET [/restaurant/reports/sales-by-waiter]}: getSalesByWaiter(LocalDateTime,LocalDateTime)
+	{GET [/restaurant/reports/revenue-by-shift]}: getRevenueByShift(LocalDateTime,LocalDateTime)
+	{GET [/restaurant/reports/table-occupancy]}: getTableOccupancy()
+	{GET [/restaurant/reports/current-orders]}: getCurrentOrders(LocalDateTime,LocalDateTime)
+	{GET [/restaurant/reports/sales-by-dish]}: getSalesByDish(LocalDateTime,LocalDateTime)
+	{GET [/restaurant/reports/revenue-by-payment-method]}: getRevenueByPaymentMethod(LocalDateTime,LocalDateTime)
+	{GET [/restaurant/reports/applied-discounts]}: getAppliedDiscounts(LocalDateTime,LocalDateTime)
+2026-12-21 16:33:17 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.ReservationController:
+	{GET [/restaurant/reservations/{id}]}: getReservationById(Long)
+	{GET [/restaurant/reservations]}: getAllReservations()
+	{GET [/restaurant/reservations/search]}: searchReservations(String)
+	{POST [/restaurant/reservations]}: createReservation(Long,String,String,Integer,LocalDateTime,LocalDateTime)
+	{PUT [/restaurant/reservations/{id}/status]}: updateReservationStatus(Long,ReservationStatus)
+	{GET [/restaurant/reservations/table/{tableId}]}: getReservationsByTable(Long)
+	{GET [/restaurant/reservations/status/{status}]}: getReservationsByStatus(ReservationStatus)
+	{GET [/restaurant/reservations/phone]}: getReservationsByPhoneNumber(String)
+2026-12-21 16:33:17 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.ShiftController:
+	{POST [/restaurant/shifts]}: createShift(List,LocalDateTime,LocalDateTime)
+	{DELETE [/restaurant/shifts/{shiftId}]}: deleteShift(Long)
+	{GET [/restaurant/shifts]}: getAllShifts()
+	{GET [/restaurant/shifts/waiter/{waiterId}]}: getAllShiftsByWaiter(Long)
+2026-12-21 16:33:17 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.TableController:
+	{GET [/restaurant/tables/{id}]}: getTableById(Long)
+	{GET [/restaurant/tables/status]}: getTablesByStatus(TableStatus)
+	{POST [/restaurant/tables]}: createTable(Integer,Integer)
+	{PUT [/restaurant/tables/{id}/activate]}: activateTable(Long)
+	{PUT [/restaurant/tables/{id}/deactivate]}: deactivateTable(Long)
+	{PUT [/restaurant/tables/{id}]}: updateTable(Long,Integer,Integer)
+	{GET [/restaurant/tables]}: getAllTables()
+	{GET [/restaurant/tables/number/{tableNumber}]}: getTableByNumber(Integer)
+	{PUT [/restaurant/tables/{id}/status]}: updateTableStatus(Long,TableStatus)
+	{GET [/restaurant/tables/capacity]}: getTablesByCapacity(Integer)
+	{GET [/restaurant/tables/active]}: getTablesByActiveStatus(boolean)
+2026-12-21 16:33:17 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.UserController:
+	{PUT [/restaurant/users/{id}/deactivate]}: deactivateUser(Long)
+	{GET [/restaurant/users]}: getAllUsers()
+	{PUT [/restaurant/users/{id}/activate]}: activateUser(Long)
+	{GET [/restaurant/users/{id}]}: getUserById(Long)
+	{GET [/restaurant/users/search]}: searchUsers(String)
+	{GET [/restaurant/users/role/{role}]}: getUsersByRole(Role)
+	{GET [/restaurant/users/status]}: getUsersByStatus(boolean)
+	{POST [/restaurant/users]}: createUser(String,String,String,String,Role)
+2026-12-21 16:33:17 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	o.s.b.w.a.e.BasicErrorController:
+	{ [/error]}: error(HttpServletRequest)
+	{ [/error], produces [text/html]}: errorHtml(HttpServletRequest,HttpServletResponse)
+2026-12-21 16:33:17 [main] DEBUG org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 143 mappings in 'requestMappingHandlerMapping'
+2026-12-21 16:33:17 [main] INFO  bg.tu_varna.ii.restaurantmanager.RestaurantManagerApplication - Started RestaurantManagerApplication in 18.161 seconds (process running for 20.506)
+2026-12-21 16:33:19 [http-nio-8081-exec-5] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - Mapped to bg.tu_varna.ii.restaurantmanager.controller.page_controllers.PageController#loginPage()
+2026-12-21 16:33:20 [http-nio-8081-exec-4] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - Mapped to bg.tu_varna.ii.restaurantmanager.controller.page_controllers.PageController#loginPage()
+2026-12-21 16:33:24 [http-nio-8081-exec-7] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - Mapped to bg.tu_varna.ii.restaurantmanager.controller.page_controllers.PageController#dashboard(Authentication, Model)
+2026-12-21 16:33:24 [http-nio-8081-exec-3] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 2 matching mappings: [{ [/error]}, { [/error], produces [text/html]}]
+2026-12-21 16:33:24 [http-nio-8081-exec-3] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - Mapped to org.springframework.boot.webmvc.autoconfigure.error.BasicErrorController#error(HttpServletRequest)
+2026-12-21 16:33:25 [http-nio-8081-exec-10] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - Mapped to bg.tu_varna.ii.restaurantmanager.controller.page_controllers.ShiftPageController#shiftsPage(Model)
+2026-12-21 16:36:15 [main] INFO  bg.tu_varna.ii.restaurantmanager.RestaurantManagerApplication - Starting RestaurantManagerApplication using Java 21.0.13 with PID 27236 (C:\Users\User\Desktop\saitchetaproekti\Resaturant Manager\RestaurantManager\target\classes started by User in C:\Users\User\Desktop\saitchetaproekti\Resaturant Manager\RestaurantManager)
+2026-12-21 16:36:15 [main] INFO  bg.tu_varna.ii.restaurantmanager.RestaurantManagerApplication - No active profile set, falling back to 1 default profile: "default"
+2026-12-21 16:36:26 [main] WARN  org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with an AuthenticationProvider bean. UserDetailsService beans will not be used by Spring Security for automatically configuring username/password login. Consider removing the AuthenticationProvider bean. Alternatively, consider using the UserDetailsService in a manually instantiated DaoAuthenticationProvider. If the current configuration is intentional, to turn off this warning, increase the logging level of 'org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer' to ERROR
+2026-12-21 16:36:27 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.BillController:
+	{POST [/restaurant/bills/order/{orderId}]}: createBill(Long)
+	{GET [/restaurant/bills/order/{orderId}]}: getBillByOrder(Long)
+	{PUT [/restaurant/bills/{billId}/discount/{discountId}]}: applyDiscount(Long,Long)
+	{GET [/restaurant/bills/{billId}]}: getBillById(Long)
+2026-12-21 16:36:27 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.CategoryController:
+	{GET [/restaurant/categories]}: getAllCategories()
+	{GET [/restaurant/categories/status]}: getCategoriesByStatus(boolean)
+	{POST [/restaurant/categories]}: createCategory(String,String)
+	{GET [/restaurant/categories/search]}: searchCategories(String)
+	{PUT [/restaurant/categories/{id}/deactivate]}: deactivateCategory(Long)
+	{PUT [/restaurant/categories/{id}/activate]}: activateCategory(Long)
+	{GET [/restaurant/categories/{id}]}: getCategoryById(Long)
+	{PUT [/restaurant/categories/{id}]}: updateCategory(Long,String,String)
+2026-12-21 16:36:27 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.CustomerCartController:
+	{POST [/cart/add]}: addToCart(Long,Long,HttpSession)
+	{GET [/cart]}: viewCart(Long,HttpSession,Model)
+	{POST [/cart/submit]}: submitOrder(Long,HttpSession)
+	{POST [/cart/remove]}: removeFromCart(Long,Long,HttpSession)
+2026-12-21 16:36:27 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.CustomerPaymentController:
+	{GET [/payment]}: paymentPage(Long,HttpSession,Model)
+	{POST [/payment/submit]}: submitPayment(Long,PaymentMethod,HttpSession)
+	{GET [/payment-success]}: paymentSuccess(Long,HttpSession,Model)
+2026-12-21 16:36:27 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.DiscountController:
+	{GET [/restaurant/discounts/status]}: getDiscountsByStatus(boolean)
+	{GET [/restaurant/discounts/{discountId}]}: getDiscountById(Long)
+	{GET [/restaurant/discounts]}: getAllDiscounts()
+	{PUT [/restaurant/discounts/{discountId}/deactivate]}: deactivateDiscount(Long)
+	{PUT [/restaurant/discounts/{discountId}/activate]}: activateDiscount(Long)
+	{POST [/restaurant/discounts]}: createDiscount(String,String,DiscountType,BigDecimal,LocalDateTime,LocalDateTime)
+	{PUT [/restaurant/discounts/{discountId}]}: updateDiscount(Long,String,String,DiscountType,BigDecimal,LocalDateTime,LocalDateTime)
+2026-12-21 16:36:27 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.DishController:
+	{POST [/restaurant/dishes]}: createDish(String,String,Integer,BigDecimal,Long,Integer)
+	{PUT [/restaurant/dishes/{id}]}: updateDish(Long,String,String,Integer,BigDecimal,Long)
+	{GET [/restaurant/dishes/availability]}: getDishesByAvailability(boolean)
+	{PATCH [/restaurant/dishes/{id}/availability]}: setDishAvailability(Long,boolean)
+	{GET [/restaurant/dishes/category/{categoryId}]}: getDishesByCategory(Long)
+	{GET [/restaurant/dishes]}: getAllDishes()
+	{GET [/restaurant/dishes/search]}: searchDishes(String)
+	{PUT [/restaurant/dishes/{id}/active]}: updateDishActive(Long,boolean)
+	{GET [/restaurant/dishes/{id}]}: getDishById(Long)
+	{PATCH [/restaurant/dishes/{id}/restock]}: restockDish(Long,Integer)
+2026-12-21 16:36:27 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.NotificationController:
+	{PATCH [/restaurant/notifications/{notificationId}/read]}: markAsRead(Long,Authentication)
+	{GET [/restaurant/notifications/unread/count]}: getMyUnreadNotificationCount(Authentication)
+	{GET [/restaurant/notifications/unread]}: getMyUnreadNotifications(Authentication)
+	{GET [/restaurant/notifications]}: getMyNotifications(Authentication)
+2026-12-21 16:36:27 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.OrderController:
+	{POST [/restaurant/orders/{orderId}/items]}: addItem(Long,Long,Integer)
+	{DELETE [/restaurant/orders/{orderId}/items/{itemId}]}: removeItem(Long,Long)
+	{PATCH [/restaurant/orders/items/{itemId}/status]}: updateOrderItemStatus(Long,OrderItemStatus)
+	{GET [/restaurant/orders/waiter/{waiterId}]}: getOrdersByWaiter(Long)
+	{GET [/restaurant/orders/{orderId}]}: getOrderById(Long)
+	{PATCH [/restaurant/orders/{orderId}/complete]}: completeOrder(Long)
+	{GET [/restaurant/orders]}: getAllOrders()
+	{POST [/restaurant/orders]}: createOrder(Long,Authentication)
+	{GET [/restaurant/orders/table/{tableId}]}: getOrderByTable(Long)
+2026-12-21 16:36:27 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.p.BillPageController:
+	{GET [/manager/bills]}: billsPage(Model)
+	{POST [/manager/bills/{billId}/discount]}: applyDiscount(Long,Long,RedirectAttributes)
+2026-12-21 16:36:27 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.p.CategoryPageController:
+	{GET [/categories]}: categoriesPage(String,Boolean,Model)
+	{POST [/categories/create]}: createCategory(String,String)
+	{POST [/categories/{id}/deactivate]}: deactivateCategory(Long)
+	{POST [/categories/{id}/activate]}: activateCategory(Long)
+	{POST [/categories/{id}/update]}: updateCategory(Long,String,String)
+2026-12-21 16:36:27 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.p.DiscountPageController:
+	{GET [/discounts]}: discountsPage(Boolean,Model)
+	{POST [/discounts/{id}/deactivate]}: deactivateDiscount(Long)
+	{POST [/discounts/{id}/activate]}: activateDiscount(Long)
+	{POST [/discounts/create]}: createDiscount(String,String,DiscountType,BigDecimal,LocalDateTime,LocalDateTime)
+	{POST [/discounts/{id}/update]}: updateDiscount(Long,String,String,DiscountType,BigDecimal,LocalDateTime,LocalDateTime)
+2026-12-21 16:36:27 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.p.DishPageController:
+	{POST [/dishes/create]}: createDish(String,String,Integer,BigDecimal,Long,Integer)
+	{GET [/dishes]}: dishesPage(Authentication,String,Long,Boolean,Model)
+	{POST [/dishes/{id}/update]}: updateDish(Long,String,String,Integer,BigDecimal,Long)
+	{POST [/dishes/{id}/availability]}: setDishAvailability(Long,boolean)
+	{POST [/dishes/{id}/active]}: updateDishActive(Long,boolean)
+	{POST [/dishes/{id}/restock]}: restockDish(Long,Integer)
+2026-12-21 16:36:27 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.p.PageController:
+	{GET [/login]}: loginPage()
+	{GET [/]}: homePage()
+	{GET [/dashboard]}: dashboard(Authentication,Model)
+	{GET [/menu]}: menuPage(Long,HttpSession,Model)
+	{GET [/orders]}: ordersPage(Authentication,Model)
+	{POST [/notifications/{notificationId}/read]}: markNotificationAsRead(Long,Authentication)
+	{POST [/orders/items/{itemId}/status]}: updateOrderItemStatus(Long,OrderItemStatus)
+	{GET [/tables-selection]}: tablesSelection(Model)
+	{GET [/access-denied]}: accessDenied()
+	{GET [/order-success]}: orderSuccess(Long,HttpSession,Model)
+2026-12-21 16:36:27 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.p.ReportPageController:
+	{GET [/reports]}: reportsPage(LocalDate,LocalDate,Model)
+2026-12-21 16:36:27 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.p.ReservationPageController:
+	{POST [/reservations/{id}/complete]}: completeReservation(Long)
+	{POST [/reservations/{id}/cancel]}: cancelReservation(Long)
+	{POST [/reservations/{id}/seat]}: seatReservation(Long)
+	{GET [/reservation-success]}: reservationSuccess(HttpSession,Model)
+	{POST [/reservations/{id}/confirm]}: confirmReservation(Long)
+	{POST [/reservation/submit]}: submitReservation(Long,String,String,Integer,LocalDateTime,LocalDateTime,HttpSession)
+	{GET [/reservations]}: reservationsPage(Model)
+	{GET [/reservation]}: reservationForm(Model)
+2026-12-21 16:36:27 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.p.ShiftPageController:
+	{GET [/shifts]}: shiftsPage(Model)
+	{POST [/shifts/delete]}: deleteShift(Long,RedirectAttributes)
+	{POST [/shifts/create]}: createShift(List,LocalDateTime,LocalDateTime,RedirectAttributes)
+2026-12-21 16:36:27 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.p.TablePageController:
+	{GET [/tables]}: tablesPage(TableStatus,Boolean,Model)
+	{POST [/tables/{id}/deactivate]}: deactivateTable(Long)
+	{POST [/tables/create]}: createTable(Integer,Integer)
+	{POST [/tables/{id}/activate]}: activateTable(Long)
+	{POST [/tables/{id}/update]}: updateTable(Long,Integer,Integer)
+	{POST [/tables/{id}/status]}: updateTableStatus(Long,TableStatus)
+2026-12-21 16:36:27 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.p.UserPageController:
+	{POST [/users/create]}: createUser(String,String,String,String,Role,RedirectAttributes)
+	{GET [/users]}: usersPage(Authentication,String,Role,Boolean,Model)
+	{POST [/users/{id}/deactivate]}: deactivateUser(Long,RedirectAttributes)
+	{POST [/users/{id}/activate]}: activateUser(Long,RedirectAttributes)
+2026-12-21 16:36:27 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.PaymentController:
+	{GET [/restaurant/payments/{paymentId}]}: getPaymentById(Long)
+	{PUT [/restaurant/payments/{paymentId}/pay]}: markPaymentAsPaid(Long)
+	{POST [/restaurant/payments/bill/{billId}]}: createPayment(Long,PaymentMethod)
+2026-12-21 16:36:27 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.ReportController:
+	{GET [/restaurant/reports/revenue-by-payment-method]}: getRevenueByPaymentMethod(LocalDateTime,LocalDateTime)
+	{GET [/restaurant/reports/applied-discounts]}: getAppliedDiscounts(LocalDateTime,LocalDateTime)
+	{GET [/restaurant/reports/current-orders]}: getCurrentOrders(LocalDateTime,LocalDateTime)
+	{GET [/restaurant/reports/revenue-by-shift]}: getRevenueByShift(LocalDateTime,LocalDateTime)
+	{GET [/restaurant/reports/sales-by-category]}: getSalesByCategory(LocalDateTime,LocalDateTime)
+	{GET [/restaurant/reports/sales-by-dish]}: getSalesByDish(LocalDateTime,LocalDateTime)
+	{GET [/restaurant/reports/sales-by-waiter]}: getSalesByWaiter(LocalDateTime,LocalDateTime)
+	{GET [/restaurant/reports/table-occupancy]}: getTableOccupancy()
+2026-12-21 16:36:27 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.ReservationController:
+	{GET [/restaurant/reservations/phone]}: getReservationsByPhoneNumber(String)
+	{PUT [/restaurant/reservations/{id}/status]}: updateReservationStatus(Long,ReservationStatus)
+	{GET [/restaurant/reservations/status/{status}]}: getReservationsByStatus(ReservationStatus)
+	{GET [/restaurant/reservations/table/{tableId}]}: getReservationsByTable(Long)
+	{GET [/restaurant/reservations/{id}]}: getReservationById(Long)
+	{GET [/restaurant/reservations]}: getAllReservations()
+	{GET [/restaurant/reservations/search]}: searchReservations(String)
+	{POST [/restaurant/reservations]}: createReservation(Long,String,String,Integer,LocalDateTime,LocalDateTime)
+2026-12-21 16:36:27 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.ShiftController:
+	{GET [/restaurant/shifts/waiter/{waiterId}]}: getAllShiftsByWaiter(Long)
+	{GET [/restaurant/shifts]}: getAllShifts()
+	{DELETE [/restaurant/shifts/{shiftId}]}: deleteShift(Long)
+	{POST [/restaurant/shifts]}: createShift(List,LocalDateTime,LocalDateTime)
+2026-12-21 16:36:27 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.TableController:
+	{GET [/restaurant/tables/capacity]}: getTablesByCapacity(Integer)
+	{GET [/restaurant/tables/active]}: getTablesByActiveStatus(boolean)
+	{GET [/restaurant/tables/{id}]}: getTableById(Long)
+	{GET [/restaurant/tables/number/{tableNumber}]}: getTableByNumber(Integer)
+	{GET [/restaurant/tables/status]}: getTablesByStatus(TableStatus)
+	{PUT [/restaurant/tables/{id}/deactivate]}: deactivateTable(Long)
+	{GET [/restaurant/tables]}: getAllTables()
+	{POST [/restaurant/tables]}: createTable(Integer,Integer)
+	{PUT [/restaurant/tables/{id}/activate]}: activateTable(Long)
+	{PUT [/restaurant/tables/{id}]}: updateTable(Long,Integer,Integer)
+	{PUT [/restaurant/tables/{id}/status]}: updateTableStatus(Long,TableStatus)
+2026-12-21 16:36:27 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.UserController:
+	{POST [/restaurant/users]}: createUser(String,String,String,String,Role)
+	{GET [/restaurant/users]}: getAllUsers()
+	{PUT [/restaurant/users/{id}/deactivate]}: deactivateUser(Long)
+	{PUT [/restaurant/users/{id}/activate]}: activateUser(Long)
+	{GET [/restaurant/users/role/{role}]}: getUsersByRole(Role)
+	{GET [/restaurant/users/search]}: searchUsers(String)
+	{GET [/restaurant/users/{id}]}: getUserById(Long)
+	{GET [/restaurant/users/status]}: getUsersByStatus(boolean)
+2026-12-21 16:36:27 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	o.s.b.w.a.e.BasicErrorController:
+	{ [/error]}: error(HttpServletRequest)
+	{ [/error], produces [text/html]}: errorHtml(HttpServletRequest,HttpServletResponse)
+2026-12-21 16:36:27 [main] DEBUG org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 143 mappings in 'requestMappingHandlerMapping'
+2026-12-21 16:36:28 [main] INFO  bg.tu_varna.ii.restaurantmanager.RestaurantManagerApplication - Started RestaurantManagerApplication in 13.801 seconds (process running for 15.314)
+2026-12-21 16:36:30 [http-nio-8081-exec-2] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - Mapped to bg.tu_varna.ii.restaurantmanager.controller.page_controllers.PageController#loginPage()
+2026-12-21 16:36:37 [http-nio-8081-exec-5] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - Mapped to bg.tu_varna.ii.restaurantmanager.controller.page_controllers.PageController#dashboard(Authentication, Model)
+2026-12-21 16:36:40 [http-nio-8081-exec-7] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - Mapped to bg.tu_varna.ii.restaurantmanager.controller.page_controllers.ShiftPageController#shiftsPage(Model)
+2026-12-21 16:36:55 [http-nio-8081-exec-9] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - Mapped to bg.tu_varna.ii.restaurantmanager.controller.page_controllers.PageController#dashboard(Authentication, Model)
+2026-12-21 16:36:58 [http-nio-8081-exec-1] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - Mapped to bg.tu_varna.ii.restaurantmanager.controller.page_controllers.UserPageController#usersPage(Authentication, String, Role, Boolean, Model)
+2026-12-21 16:38:22 [http-nio-8081-exec-5] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - Mapped to bg.tu_varna.ii.restaurantmanager.controller.page_controllers.PageController#dashboard(Authentication, Model)
+2026-12-21 16:38:23 [http-nio-8081-exec-7] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - Mapped to bg.tu_varna.ii.restaurantmanager.controller.page_controllers.CategoryPageController#categoriesPage(String, Boolean, Model)
+2026-12-21 16:38:27 [http-nio-8081-exec-9] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - Mapped to bg.tu_varna.ii.restaurantmanager.controller.page_controllers.PageController#dashboard(Authentication, Model)
+2026-12-21 16:38:28 [http-nio-8081-exec-1] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - Mapped to bg.tu_varna.ii.restaurantmanager.controller.page_controllers.DishPageController#dishesPage(Authentication, String, Long, Boolean, Model)
+2026-12-21 16:38:31 [http-nio-8081-exec-3] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - Mapped to bg.tu_varna.ii.restaurantmanager.controller.page_controllers.PageController#dashboard(Authentication, Model)
+2026-12-21 16:38:32 [http-nio-8081-exec-5] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - Mapped to bg.tu_varna.ii.restaurantmanager.controller.page_controllers.ReservationPageController#reservationsPage(Model)
+2026-12-21 16:38:34 [http-nio-8081-exec-7] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - Mapped to bg.tu_varna.ii.restaurantmanager.controller.page_controllers.PageController#dashboard(Authentication, Model)
+2026-12-21 16:38:35 [http-nio-8081-exec-9] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - Mapped to bg.tu_varna.ii.restaurantmanager.controller.page_controllers.PageController#ordersPage(Authentication, Model)
+2026-12-21 16:38:39 [http-nio-8081-exec-1] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - Mapped to bg.tu_varna.ii.restaurantmanager.controller.page_controllers.PageController#dashboard(Authentication, Model)
+2026-12-21 16:38:40 [http-nio-8081-exec-3] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - Mapped to bg.tu_varna.ii.restaurantmanager.controller.page_controllers.DiscountPageController#discountsPage(Boolean, Model)
+2026-12-21 16:38:45 [http-nio-8081-exec-6] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - Mapped to bg.tu_varna.ii.restaurantmanager.controller.page_controllers.PageController#dashboard(Authentication, Model)
+2026-12-21 16:38:47 [http-nio-8081-exec-7] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - Mapped to bg.tu_varna.ii.restaurantmanager.controller.page_controllers.BillPageController#billsPage(Model)
+2026-12-21 16:38:57 [http-nio-8081-exec-9] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - Mapped to bg.tu_varna.ii.restaurantmanager.controller.page_controllers.BillPageController#billsPage(Model)
+2026-12-21 16:38:59 [http-nio-8081-exec-1] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - Mapped to bg.tu_varna.ii.restaurantmanager.controller.page_controllers.ReportPageController#reportsPage(LocalDate, LocalDate, Model)
+2026-12-21 16:40:14 [main] INFO  bg.tu_varna.ii.restaurantmanager.RestaurantManagerApplication - Starting RestaurantManagerApplication using Java 21.0.13 with PID 24612 (C:\Users\User\Desktop\saitchetaproekti\Resaturant Manager\RestaurantManager\target\classes started by User in C:\Users\User\Desktop\saitchetaproekti\Resaturant Manager\RestaurantManager)
+2026-12-21 16:40:14 [main] INFO  bg.tu_varna.ii.restaurantmanager.RestaurantManagerApplication - No active profile set, falling back to 1 default profile: "default"
+2026-12-21 16:40:24 [main] WARN  org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with an AuthenticationProvider bean. UserDetailsService beans will not be used by Spring Security for automatically configuring username/password login. Consider removing the AuthenticationProvider bean. Alternatively, consider using the UserDetailsService in a manually instantiated DaoAuthenticationProvider. If the current configuration is intentional, to turn off this warning, increase the logging level of 'org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer' to ERROR
+2026-12-21 16:40:24 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.BillController:
+	{GET [/restaurant/bills/order/{orderId}]}: getBillByOrder(Long)
+	{PUT [/restaurant/bills/{billId}/discount/{discountId}]}: applyDiscount(Long,Long)
+	{GET [/restaurant/bills/{billId}]}: getBillById(Long)
+	{POST [/restaurant/bills/order/{orderId}]}: createBill(Long)
+2026-12-21 16:40:24 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.CategoryController:
+	{GET [/restaurant/categories]}: getAllCategories()
+	{POST [/restaurant/categories]}: createCategory(String,String)
+	{GET [/restaurant/categories/{id}]}: getCategoryById(Long)
+	{PUT [/restaurant/categories/{id}]}: updateCategory(Long,String,String)
+	{PUT [/restaurant/categories/{id}/activate]}: activateCategory(Long)
+	{PUT [/restaurant/categories/{id}/deactivate]}: deactivateCategory(Long)
+	{GET [/restaurant/categories/search]}: searchCategories(String)
+	{GET [/restaurant/categories/status]}: getCategoriesByStatus(boolean)
+2026-12-21 16:40:24 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.CustomerCartController:
+	{POST [/cart/remove]}: removeFromCart(Long,Long,HttpSession)
+	{POST [/cart/submit]}: submitOrder(Long,HttpSession)
+	{POST [/cart/add]}: addToCart(Long,Long,HttpSession)
+	{GET [/cart]}: viewCart(Long,HttpSession,Model)
+2026-12-21 16:40:24 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.CustomerPaymentController:
+	{GET [/payment-success]}: paymentSuccess(Long,HttpSession,Model)
+	{GET [/payment]}: paymentPage(Long,HttpSession,Model)
+	{POST [/payment/submit]}: submitPayment(Long,PaymentMethod,HttpSession)
+2026-12-21 16:40:24 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.DiscountController:
+	{PUT [/restaurant/discounts/{discountId}]}: updateDiscount(Long,String,String,DiscountType,BigDecimal,LocalDateTime,LocalDateTime)
+	{GET [/restaurant/discounts]}: getAllDiscounts()
+	{PUT [/restaurant/discounts/{discountId}/deactivate]}: deactivateDiscount(Long)
+	{POST [/restaurant/discounts]}: createDiscount(String,String,DiscountType,BigDecimal,LocalDateTime,LocalDateTime)
+	{GET [/restaurant/discounts/{discountId}]}: getDiscountById(Long)
+	{PUT [/restaurant/discounts/{discountId}/activate]}: activateDiscount(Long)
+	{GET [/restaurant/discounts/status]}: getDiscountsByStatus(boolean)
+2026-12-21 16:40:24 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.DishController:
+	{GET [/restaurant/dishes]}: getAllDishes()
+	{GET [/restaurant/dishes/search]}: searchDishes(String)
+	{GET [/restaurant/dishes/{id}]}: getDishById(Long)
+	{PATCH [/restaurant/dishes/{id}/restock]}: restockDish(Long,Integer)
+	{PUT [/restaurant/dishes/{id}/active]}: updateDishActive(Long,boolean)
+	{POST [/restaurant/dishes]}: createDish(String,String,Integer,BigDecimal,Long,Integer)
+	{PUT [/restaurant/dishes/{id}]}: updateDish(Long,String,String,Integer,BigDecimal,Long)
+	{GET [/restaurant/dishes/category/{categoryId}]}: getDishesByCategory(Long)
+	{PATCH [/restaurant/dishes/{id}/availability]}: setDishAvailability(Long,boolean)
+	{GET [/restaurant/dishes/availability]}: getDishesByAvailability(boolean)
+2026-12-21 16:40:24 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.NotificationController:
+	{GET [/restaurant/notifications]}: getMyNotifications(Authentication)
+	{PATCH [/restaurant/notifications/{notificationId}/read]}: markAsRead(Long,Authentication)
+	{GET [/restaurant/notifications/unread/count]}: getMyUnreadNotificationCount(Authentication)
+	{GET [/restaurant/notifications/unread]}: getMyUnreadNotifications(Authentication)
+2026-12-21 16:40:24 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.OrderController:
+	{DELETE [/restaurant/orders/{orderId}/items/{itemId}]}: removeItem(Long,Long)
+	{POST [/restaurant/orders/{orderId}/items]}: addItem(Long,Long,Integer)
+	{POST [/restaurant/orders]}: createOrder(Long,Authentication)
+	{GET [/restaurant/orders/{orderId}]}: getOrderById(Long)
+	{GET [/restaurant/orders]}: getAllOrders()
+	{GET [/restaurant/orders/waiter/{waiterId}]}: getOrdersByWaiter(Long)
+	{PATCH [/restaurant/orders/{orderId}/complete]}: completeOrder(Long)
+	{GET [/restaurant/orders/table/{tableId}]}: getOrderByTable(Long)
+	{PATCH [/restaurant/orders/items/{itemId}/status]}: updateOrderItemStatus(Long,OrderItemStatus)
+2026-12-21 16:40:24 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.p.BillPageController:
+	{POST [/manager/bills/{billId}/discount]}: applyDiscount(Long,Long,RedirectAttributes)
+	{GET [/manager/bills]}: billsPage(Model)
+2026-12-21 16:40:24 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.p.CategoryPageController:
+	{POST [/categories/create]}: createCategory(String,String)
+	{POST [/categories/{id}/update]}: updateCategory(Long,String,String)
+	{POST [/categories/{id}/activate]}: activateCategory(Long)
+	{POST [/categories/{id}/deactivate]}: deactivateCategory(Long)
+	{GET [/categories]}: categoriesPage(String,Boolean,Model)
+2026-12-21 16:40:24 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.p.DiscountPageController:
+	{POST [/discounts/{id}/update]}: updateDiscount(Long,String,String,DiscountType,BigDecimal,LocalDateTime,LocalDateTime)
+	{POST [/discounts/{id}/deactivate]}: deactivateDiscount(Long)
+	{POST [/discounts/create]}: createDiscount(String,String,DiscountType,BigDecimal,LocalDateTime,LocalDateTime)
+	{POST [/discounts/{id}/activate]}: activateDiscount(Long)
+	{GET [/discounts]}: discountsPage(Boolean,Model)
+2026-12-21 16:40:24 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.p.DishPageController:
+	{POST [/dishes/{id}/restock]}: restockDish(Long,Integer)
+	{POST [/dishes/{id}/active]}: updateDishActive(Long,boolean)
+	{GET [/dishes]}: dishesPage(Authentication,String,Long,Boolean,Model)
+	{POST [/dishes/create]}: createDish(String,String,Integer,BigDecimal,Long,Integer)
+	{POST [/dishes/{id}/update]}: updateDish(Long,String,String,Integer,BigDecimal,Long)
+	{POST [/dishes/{id}/availability]}: setDishAvailability(Long,boolean)
+2026-12-21 16:40:24 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.p.PageController:
+	{GET [/tables-selection]}: tablesSelection(Model)
+	{GET [/order-success]}: orderSuccess(Long,HttpSession,Model)
+	{GET [/access-denied]}: accessDenied()
+	{GET [/dashboard]}: dashboard(Authentication,Model)
+	{GET [/]}: homePage()
+	{GET [/menu]}: menuPage(Long,HttpSession,Model)
+	{GET [/orders]}: ordersPage(Authentication,Model)
+	{GET [/login]}: loginPage()
+	{POST [/orders/items/{itemId}/status]}: updateOrderItemStatus(Long,OrderItemStatus)
+	{POST [/notifications/{notificationId}/read]}: markNotificationAsRead(Long,Authentication)
+2026-12-21 16:40:24 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.p.ReportPageController:
+	{GET [/reports]}: reportsPage(LocalDate,LocalDate,Model)
+2026-12-21 16:40:24 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.p.ReservationPageController:
+	{POST [/reservation/submit]}: submitReservation(Long,String,String,Integer,LocalDateTime,LocalDateTime,HttpSession)
+	{GET [/reservations]}: reservationsPage(Model)
+	{POST [/reservations/{id}/confirm]}: confirmReservation(Long)
+	{POST [/reservations/{id}/cancel]}: cancelReservation(Long)
+	{POST [/reservations/{id}/seat]}: seatReservation(Long)
+	{GET [/reservation-success]}: reservationSuccess(HttpSession,Model)
+	{GET [/reservation]}: reservationForm(Model)
+	{POST [/reservations/{id}/complete]}: completeReservation(Long)
+2026-12-21 16:40:24 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.p.ShiftPageController:
+	{POST [/shifts/create]}: createShift(List,LocalDateTime,LocalDateTime,RedirectAttributes)
+	{POST [/shifts/delete]}: deleteShift(Long,RedirectAttributes)
+	{GET [/shifts]}: shiftsPage(Model)
+2026-12-21 16:40:24 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.p.TablePageController:
+	{POST [/tables/{id}/activate]}: activateTable(Long)
+	{POST [/tables/create]}: createTable(Integer,Integer)
+	{POST [/tables/{id}/deactivate]}: deactivateTable(Long)
+	{POST [/tables/{id}/status]}: updateTableStatus(Long,TableStatus)
+	{POST [/tables/{id}/update]}: updateTable(Long,Integer,Integer)
+	{GET [/tables]}: tablesPage(TableStatus,Boolean,Model)
+2026-12-21 16:40:24 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.p.UserPageController:
+	{POST [/users/{id}/deactivate]}: deactivateUser(Long,RedirectAttributes)
+	{POST [/users/{id}/activate]}: activateUser(Long,RedirectAttributes)
+	{GET [/users]}: usersPage(Authentication,String,Role,Boolean,Model)
+	{POST [/users/create]}: createUser(String,String,String,String,Role,RedirectAttributes)
+2026-12-21 16:40:24 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.PaymentController:
+	{POST [/restaurant/payments/bill/{billId}]}: createPayment(Long,PaymentMethod)
+	{PUT [/restaurant/payments/{paymentId}/pay]}: markPaymentAsPaid(Long)
+	{GET [/restaurant/payments/{paymentId}]}: getPaymentById(Long)
+2026-12-21 16:40:24 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.ReportController:
+	{GET [/restaurant/reports/sales-by-dish]}: getSalesByDish(LocalDateTime,LocalDateTime)
+	{GET [/restaurant/reports/revenue-by-shift]}: getRevenueByShift(LocalDateTime,LocalDateTime)
+	{GET [/restaurant/reports/current-orders]}: getCurrentOrders(LocalDateTime,LocalDateTime)
+	{GET [/restaurant/reports/sales-by-waiter]}: getSalesByWaiter(LocalDateTime,LocalDateTime)
+	{GET [/restaurant/reports/sales-by-category]}: getSalesByCategory(LocalDateTime,LocalDateTime)
+	{GET [/restaurant/reports/table-occupancy]}: getTableOccupancy()
+	{GET [/restaurant/reports/revenue-by-payment-method]}: getRevenueByPaymentMethod(LocalDateTime,LocalDateTime)
+	{GET [/restaurant/reports/applied-discounts]}: getAppliedDiscounts(LocalDateTime,LocalDateTime)
+2026-12-21 16:40:24 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.ReservationController:
+	{POST [/restaurant/reservations]}: createReservation(Long,String,String,Integer,LocalDateTime,LocalDateTime)
+	{GET [/restaurant/reservations/{id}]}: getReservationById(Long)
+	{GET [/restaurant/reservations]}: getAllReservations()
+	{GET [/restaurant/reservations/search]}: searchReservations(String)
+	{PUT [/restaurant/reservations/{id}/status]}: updateReservationStatus(Long,ReservationStatus)
+	{GET [/restaurant/reservations/phone]}: getReservationsByPhoneNumber(String)
+	{GET [/restaurant/reservations/status/{status}]}: getReservationsByStatus(ReservationStatus)
+	{GET [/restaurant/reservations/table/{tableId}]}: getReservationsByTable(Long)
+2026-12-21 16:40:24 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.ShiftController:
+	{POST [/restaurant/shifts]}: createShift(List,LocalDateTime,LocalDateTime)
+	{DELETE [/restaurant/shifts/{shiftId}]}: deleteShift(Long)
+	{GET [/restaurant/shifts]}: getAllShifts()
+	{GET [/restaurant/shifts/waiter/{waiterId}]}: getAllShiftsByWaiter(Long)
+2026-12-21 16:40:24 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.TableController:
+	{GET [/restaurant/tables/{id}]}: getTableById(Long)
+	{GET [/restaurant/tables/number/{tableNumber}]}: getTableByNumber(Integer)
+	{GET [/restaurant/tables]}: getAllTables()
+	{PUT [/restaurant/tables/{id}/activate]}: activateTable(Long)
+	{POST [/restaurant/tables]}: createTable(Integer,Integer)
+	{PUT [/restaurant/tables/{id}/deactivate]}: deactivateTable(Long)
+	{GET [/restaurant/tables/status]}: getTablesByStatus(TableStatus)
+	{PUT [/restaurant/tables/{id}/status]}: updateTableStatus(Long,TableStatus)
+	{PUT [/restaurant/tables/{id}]}: updateTable(Long,Integer,Integer)
+	{GET [/restaurant/tables/active]}: getTablesByActiveStatus(boolean)
+	{GET [/restaurant/tables/capacity]}: getTablesByCapacity(Integer)
+2026-12-21 16:40:24 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	b.t.i.r.c.UserController:
+	{GET [/restaurant/users/search]}: searchUsers(String)
+	{GET [/restaurant/users]}: getAllUsers()
+	{GET [/restaurant/users/{id}]}: getUserById(Long)
+	{GET [/restaurant/users/status]}: getUsersByStatus(boolean)
+	{PUT [/restaurant/users/{id}/deactivate]}: deactivateUser(Long)
+	{PUT [/restaurant/users/{id}/activate]}: activateUser(Long)
+	{GET [/restaurant/users/role/{role}]}: getUsersByRole(Role)
+	{POST [/restaurant/users]}: createUser(String,String,String,String,Role)
+2026-12-21 16:40:24 [main] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 
+	o.s.b.w.a.e.BasicErrorController:
+	{ [/error]}: error(HttpServletRequest)
+	{ [/error], produces [text/html]}: errorHtml(HttpServletRequest,HttpServletResponse)
+2026-12-21 16:40:24 [main] DEBUG org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 143 mappings in 'requestMappingHandlerMapping'
+2026-12-21 16:40:25 [main] INFO  bg.tu_varna.ii.restaurantmanager.RestaurantManagerApplication - Started RestaurantManagerApplication in 11.639 seconds (process running for 12.77)
+2026-12-21 16:40:28 [http-nio-8081-exec-1] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - Mapped to bg.tu_varna.ii.restaurantmanager.controller.page_controllers.PageController#homePage()
+2026-12-21 16:40:34 [http-nio-8081-exec-4] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - Mapped to bg.tu_varna.ii.restaurantmanager.controller.page_controllers.PageController#loginPage()
+2026-12-21 16:40:39 [http-nio-8081-exec-6] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - Mapped to bg.tu_varna.ii.restaurantmanager.controller.page_controllers.PageController#dashboard(Authentication, Model)
+2026-12-21 16:40:45 [http-nio-8081-exec-10] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - Mapped to bg.tu_varna.ii.restaurantmanager.controller.page_controllers.UserPageController#usersPage(Authentication, String, Role, Boolean, Model)
+2026-12-21 16:40:53 [http-nio-8081-exec-3] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - Mapped to bg.tu_varna.ii.restaurantmanager.controller.page_controllers.CategoryPageController#categoriesPage(String, Boolean, Model)
+2026-12-21 16:41:16 [http-nio-8081-exec-2] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - Mapped to bg.tu_varna.ii.restaurantmanager.controller.page_controllers.DishPageController#dishesPage(Authentication, String, Long, Boolean, Model)
+2026-12-21 16:41:22 [http-nio-8081-exec-7] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - Mapped to bg.tu_varna.ii.restaurantmanager.controller.page_controllers.TablePageController#tablesPage(TableStatus, Boolean, Model)
+2026-12-21 16:41:32 [http-nio-8081-exec-9] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - Mapped to bg.tu_varna.ii.restaurantmanager.controller.page_controllers.ReservationPageController#reservationsPage(Model)
+2026-12-21 16:41:34 [http-nio-8081-exec-8] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - Mapped to bg.tu_varna.ii.restaurantmanager.controller.page_controllers.PageController#ordersPage(Authentication, Model)
+2026-12-21 16:41:38 [http-nio-8081-exec-1] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - Mapped to bg.tu_varna.ii.restaurantmanager.controller.page_controllers.DiscountPageController#discountsPage(Boolean, Model)
+2026-12-21 16:41:48 [http-nio-8081-exec-4] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - Mapped to bg.tu_varna.ii.restaurantmanager.controller.page_controllers.PageController#dashboard(Authentication, Model)
+2026-12-21 16:41:49 [http-nio-8081-exec-5] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - Mapped to bg.tu_varna.ii.restaurantmanager.controller.page_controllers.ReportPageController#reportsPage(LocalDate, LocalDate, Model)
+2026-12-21 16:41:53 [http-nio-8081-exec-9] TRACE org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - Mapped to bg.tu_varna.ii.restaurantmanager.controller.page_controllers.BillPageController#billsPage(Model)

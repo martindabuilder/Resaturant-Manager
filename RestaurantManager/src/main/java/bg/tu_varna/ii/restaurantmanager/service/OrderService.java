@@ -93,7 +93,7 @@ public class OrderService {
 
     // get all orders across the restaurant
     public List<RestaurantOrder> getAllOrders() {
-        return orderRepository.findAllWithDetailsBy();
+        return orderRepository.findAllWithDetailsByOrderByCreatedAtDesc();
     }
 
 
@@ -164,7 +164,7 @@ public class OrderService {
             throw new BusinessRuleException("The selected user is not a waiter.");
         }
 
-        return orderRepository.findByWaiter_Id(waiterId);
+        return orderRepository.findByWaiter_IdOrderByCreatedAtDesc(waiterId);
     }
 
     public List<RestaurantOrder> getOrdersByWaiterUsername(String username) {

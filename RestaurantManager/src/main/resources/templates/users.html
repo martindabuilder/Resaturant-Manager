@@ -34,7 +34,7 @@
     <section>
         <h3>Добавяне на нов служител</h3>
 
-        <form th:action="@{/users/create}" method="post">
+        <form th:action="@{/users/create}" method="post" class="user-form-layout">
 
             <p>
                 <label for="username">Потребителско име:</label><br>
@@ -85,7 +85,7 @@
     <section>
         <h3>Търсене и филтриране</h3>
 
-        <form th:action="@{/users}" method="get">
+        <form th:action="@{/users}" method="get" class="user-form-layout">
 
             <p>
                 <label for="name">Търсене по име или фамилия:</label><br>

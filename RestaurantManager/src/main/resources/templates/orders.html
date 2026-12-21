@@ -19,32 +19,39 @@
     <div th:each="order : ${orders}">
         <hr>
 
+
         <h3>
             Поръчка №
             <span th:text="${order.id}"></span>
         </h3>
 
-        <p>
-            Маса:
-            <strong th:text="${order.tableNumber}"></strong>
-        </p>
+        <div style="display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px 25px;
+            margin: 15px 0;">
 
-        <p>
-            Сервитьор:
-            <strong th:text="${order.waiterUsername}"></strong>
-        </p>
+            <p style="margin: 0;">
+                <strong>Маса:</strong>
+                <span th:text="${order.tableNumber}"></span>
+            </p>
 
-        <p>
-            Статус:
-            <strong th:text="${order.status}"></strong>
-        </p>
+            <p style="margin: 0;">
+                <strong>Сервитьор:</strong>
+                <span th:text="${order.waiterUsername}"></span>
+            </p>
 
-        <p>
-            Дата:
-            <span th:text="${order.createdAt}"></span>
-        </p>
+            <p style="margin: 0;">
+                <strong>Статус:</strong>
+                <span th:text="${order.status}"></span>
+            </p>
 
-        <h4>Ястия:</h4>
+            <p style="margin: 0;">
+                <strong>Дата:</strong>
+                <span th:text="${order.createdAt}"></span>
+            </p>
+
+        </div>
 
         <table>
             <thead>

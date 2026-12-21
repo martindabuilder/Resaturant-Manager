@@ -21,7 +21,7 @@ public interface OrderRepository extends JpaRepository<RestaurantOrder, Long> {
             "items",
             "items.dish"
     })
-    List<RestaurantOrder> findAllWithDetailsBy();
+    List<RestaurantOrder> findAllWithDetailsByOrderByCreatedAtDesc();
 
     @EntityGraph(attributePaths = {
             "table",
@@ -37,8 +37,7 @@ public interface OrderRepository extends JpaRepository<RestaurantOrder, Long> {
             "items",
             "items.dish"
     })
-    List<RestaurantOrder> findByWaiter_Id(Long waiterId);
-
+    List<RestaurantOrder> findByWaiter_IdOrderByCreatedAtDesc(Long waiterId);
     boolean existsByTable_IdAndStatusIn(Long tableId, List<OrderStatus> statuses);
     long countByWaiter_IdAndStatusIn(Long waiterId, List<OrderStatus> statuses);
 }

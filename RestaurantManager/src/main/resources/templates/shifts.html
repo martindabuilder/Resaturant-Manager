@@ -33,10 +33,10 @@
 
     <h2>Назначаване на нова смяна</h2>
 
-    <form th:action="@{/shifts/create}" method="post">
+    <form th:action="@{/shifts/create}" method="post" class="create-shift-form">
 
-        <p>
-            <label>Сервитьори:</label><br>
+        <div class="shift-waiters-field">
+            <label>Сервитьори:</label>
 
             <select name="waiterIds" multiple required size="5">
                 <option th:each="waiter : ${waiters}"
@@ -45,26 +45,31 @@
                 </option>
             </select>
 
-            <br>
             <small>
                 Можеш да избереш няколко сервитьори.
                 Задръж Ctrl (или Command на Mac), докато избираш.
             </small>
-        </p>
+        </div>
 
-        <p>
-            <label>Начало на смяната:</label><br>
-            <input type="datetime-local"
-                   name="startTime"
-                   required>
-        </p>
+        <div class="shift-time-fields">
 
-        <p>
-            <label>Край на смяната:</label><br>
-            <input type="datetime-local"
-                   name="endTime"
-                   required>
-        </p>
+            <div class="shift-time-field">
+                <label for="startTime">Начало на смяната:</label>
+                <input type="datetime-local"
+                       id="startTime"
+                       name="startTime"
+                       required>
+            </div>
+
+            <div class="shift-time-field">
+                <label for="endTime">Край на смяната:</label>
+                <input type="datetime-local"
+                       id="endTime"
+                       name="endTime"
+                       required>
+            </div>
+
+        </div>
 
         <button type="submit">Назначи смяна</button>
 

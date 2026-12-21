@@ -371,3 +371,249 @@ th {
         font-size: 14px;
     }
 }
+
+
+/* Подравняване на филтрите в един ред */
+
+.table-filter-form {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.filter-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.table-filter-form button {
+    min-width: 105px;
+    margin: 0;
+}
+
+.clear-filters {
+    padding: 10px 5px;
+    margin: 0;
+}
+
+/* Добавяне на маса - полетата едно до друго */
+
+.create-table-form {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.create-table-form .form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.create-table-form input {
+    width: 190px;
+}
+
+/* По-добро подравняване на действията */
+
+.table-actions-cell {
+    width: 260px;
+    min-width: 260px;
+    vertical-align: top !important;
+}
+
+.table-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    width: 100%;
+    min-width: 210px;
+}
+
+.table-actions button {
+    width: 100%;
+    min-height: 36px;
+    margin: 0;
+    padding: 9px 12px;
+}
+
+/* Редактиране */
+
+.edit-table-details {
+    padding: 10px;
+}
+
+.edit-table-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px 5px 5px;
+}
+
+.edit-table-form .form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.edit-table-form input {
+    width: 100%;
+}
+
+/* Промяна на статус */
+
+.change-status-form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 10px;
+}
+
+.change-status-form select {
+    width: 100%;
+    margin: 0;
+}
+
+.change-status-form button {
+    margin-top: 2px;
+}
+
+/* Активиране и деактивиране */
+
+.activation-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.activation-actions form {
+    margin: 0;
+}
+
+.activation-actions button {
+    width: 100%;
+}
+
+/* На малък екран филтрите могат да се подредят вертикално */
+
+@media (max-width: 650px) {
+    .table-filter-form,
+    .create-table-form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .filter-field select,
+    .create-table-form input {
+        width: 100%;
+    }
+}
+
+
+
+/* Подреждане на формата за създаване на смяна */
+
+.create-shift-form {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+}
+
+.shift-waiters-field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.shift-waiters-field select {
+    width: 280px;
+    min-height: 125px;
+    background-color: #fff;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    padding: 8px;
+}
+
+.shift-waiters-field option {
+    padding: 5px;
+}
+
+.shift-waiters-field small {
+    color: #666;
+}
+
+.shift-time-fields {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.shift-time-field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.shift-time-field input {
+    width: 220px;
+}
+
+.create-shift-form button {
+    margin-top: 0;
+}
+
+/* При тесен екран полетата се подреждат едно под друго */
+@media (max-width: 550px) {
+    .shift-time-fields {
+        flex-direction: column;
+    }
+}
+
+
+/* Подравняване на полетата в управлението на служители */
+
+.user-form-layout {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.user-form-layout p {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 0;
+}
+
+.user-form-layout input,
+.user-form-layout select {
+    width: 180px;
+}
+
+.user-form-layout button {
+    margin: 0;
+}
+
+/* При малък екран полетата се подреждат едно под друго */
+@media (max-width: 650px) {
+    .user-form-layout {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .user-form-layout input,
+    .user-form-layout select {
+        width: 100%;
+    }
+}
