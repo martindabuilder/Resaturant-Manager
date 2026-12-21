@@ -11,44 +11,70 @@
 </head>
 <body>
 
-<main>
-    <h1>Restaurant Manager</h1>
+<main class="home-container">
 
-    <h2>Добре дошли в нашия ресторант!</h2>
+    <header class="home-header">
+        <h1>Ресторант</h1>
+        <h2>Добре дошли в нашия ресторант!</h2>
 
-    <p>
-        Изберете своята маса, разгледайте менюто
-        и направете поръчката си лесно и удобно.
-    </p>
+        <p>
+            Насладете се на вкусна храна и приятно преживяване.
+            Изберете какво желаете да направите.
+        </p>
+    </header>
 
-    <hr>
+    <section class="home-actions">
 
-    <h3>Какво желаете да направите?</h3>
+        <h3>Какво желаете да направите?</h3>
 
-    <p>
-        <a th:href="@{/tables-selection}">
-            <button type="button">Направи поръчка</button>
-        </a>
-    </p>
+        <div class="home-cards">
 
-    <p>
-        <a th:href="@{/reservation}">
-            <button type="button">Направи резервация</button>
-        </a>
-    </p>
+            <div class="home-card">
+                <h3>Направи поръчка</h3>
+                <p>
+                    Изберете маса, разгледайте нашето меню
+                    и поръчайте любимите си ястия.
+                </p>
+                <a class="home-button"
+                   th:href="@{/tables-selection}">
+                    Направи поръчка
+                </a>
+            </div>
 
-    <p>
-        <a th:href="@{/reservation-access}">
-            Настани се по резервация
-        </a>
-    </p>
+            <div class="home-card">
+                <h3>Направи резервация</h3>
+                <p>
+                    Запазете своята маса предварително
+                    за удобно време и приятен престой.
+                </p>
+                <a class="home-button"
+                   th:href="@{/reservation}">
+                    Направи резервация
+                </a>
+            </div>
 
-    <hr>
+            <div class="home-card">
+                <h3>Имаш резервация?</h3>
+                <p>
+                    Ако вече имате резервация и сте
+                    настанени от наш служител, продължете към менюто.
+                </p>
+                <a class="home-button"
+                   th:href="@{/reservation-access}">
+                    Настани се по резервация
+                </a>
+            </div>
 
-    <p>
-        Работите в ресторанта?
-        <a th:href="@{/login}">Вход за персонала</a>
-    </p>
+        </div>
+    </section>
+
+    <footer class="home-footer">
+        <p>
+            Работите в ресторанта?
+            <a th:href="@{/login}">Вход за персонала</a>
+        </p>
+    </footer>
+
 </main>
 
 </body>

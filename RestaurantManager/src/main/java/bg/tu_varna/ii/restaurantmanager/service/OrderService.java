@@ -466,8 +466,9 @@ public class OrderService {
         }
 
         java.time.LocalDateTime now = java.time.LocalDateTime.now();
+        java.time.LocalDateTime earliestSeatingTime = reservation.getStartTime().minusMinutes(30);
 
-        if (now.isBefore(reservation.getStartTime()) || !now.isBefore(reservation.getEndTime())) {
+        if (now.isBefore(earliestSeatingTime) || !now.isBefore(reservation.getEndTime())) {
             throw new BusinessRuleException("The reservation is not active at this time.");
         }
 

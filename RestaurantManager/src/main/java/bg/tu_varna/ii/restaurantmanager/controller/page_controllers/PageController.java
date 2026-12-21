@@ -142,12 +142,9 @@ public class PageController {
             var reservation = reservationService.getReservationById(reservationId);
 
             LocalDateTime now = LocalDateTime.now();
+            LocalDateTime earliestSeatingTime = reservation.getStartTime().minusMinutes(15);
 
-            hasSeatedReservation =
-                    reservation.getTable().getId().equals(tableId)
-                            && reservation.getStatus() == ReservationStatus.SEATED
-                            && !now.isBefore(reservation.getStartTime())
-                            && now.isBefore(reservation.getEndTime());
+            hasSeatedReservation = reservation.getTable().getId().equals(tableId) && reservation.getStatus() == ReservationStatus.SEATED && !now.isBefore(earliestSeatingTime) && now.isBefore(reservation.getEndTime());
         }
 
         if (!isAvailable && !hasSeatedReservation) {

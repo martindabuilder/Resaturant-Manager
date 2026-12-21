@@ -188,9 +188,10 @@ public class ReservationService {
         Reservation reservation = reservationRepository.findByCustomerNameIgnoreCaseAndPhoneNumberAndStatus(customerName.trim(), phoneNumber.trim(), ReservationStatus.SEATED).orElseThrow(() -> new BusinessRuleException("Не е намерена настанена резервация с тези данни."));
 
         LocalDateTime now = LocalDateTime.now();
+        LocalDateTime earliestSeatingTime = reservation.getStartTime().minusMinutes(30);
 
-        if (now.isBefore(reservation.getStartTime()) || !now.isBefore(reservation.getEndTime())) {
-            throw new BusinessRuleException("Резервацията не е активна в момента.");
+        if (now.isBefore(earliestSeatingTime) || !now.isBefore(reservation.getEndTime())) {
+            throw new BusinessRuleException("Резервацията не е активна за настаняване в момента.");
         }
 
         return reservation;

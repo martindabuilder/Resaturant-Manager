@@ -19,7 +19,7 @@ main {
 }
 
 
-/* 2. ЗАГЛАВИЯ */
+/*  ЗАГЛАВИЯ */
 
 h1, h2, h3 {
     color: #344e41;
@@ -42,7 +42,7 @@ button:hover {
 }
 
 
-/* 4. ОБЩИ ПОЛЕТА И ФОРМИ*/
+/* ОБЩИ ПОЛЕТА И ФОРМИ*/
 
 input, select, textarea {
     padding: 9px;
@@ -723,6 +723,80 @@ th {
     margin-top: 5px;
 }
 
+
+/* НАСТАНЯВАНЕ ПО РЕЗЕРВАЦИЯ */
+
+.reservation-access-container {
+    max-width: 500px;
+    margin: 70px auto;
+    padding: 35px;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+}
+
+.reservation-access-container h1 {
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.reservation-access-container > p {
+    text-align: center;
+    color: #666;
+    margin-bottom: 25px;
+}
+
+.reservation-access-container form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.reservation-access-container label {
+    font-weight: bold;
+    color: #344e41;
+}
+
+.reservation-access-container input {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 15px;
+}
+
+.reservation-access-container button {
+    margin-top: 10px;
+    padding: 12px;
+    font-size: 15px;
+}
+
+.reservation-access-container > a {
+    display: block;
+    margin-top: 20px;
+    text-align: center;
+    color: #344e41;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.reservation-access-container > a:hover {
+    color: #588157;
+    text-decoration: underline;
+}
+
+.reservation-access-container .error-message {
+    color: #b23b3b;
+    font-weight: bold;
+}
+
+@media (max-width: 600px) {
+    .reservation-access-container {
+        margin: 25px 15px;
+        padding: 25px 20px;
+    }
+}
+
 .status-message {
     margin-top: 25px;
     padding: 20px;
@@ -887,4 +961,148 @@ th {
 
 .logout-button:hover {
     background-color: #7d2929;
+}
+
+
+/* НАЧАЛНА СТРАНИЦА */
+
+.home-container {
+    max-width: 1100px;
+    margin: 45px auto;
+    padding: 35px;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+}
+
+.home-header {
+    text-align: center;
+    padding: 20px 10px 30px;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+.home-header h1 {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.home-header h2 {
+    margin-bottom: 12px;
+}
+
+.home-header p {
+    color: #666;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.home-actions {
+    padding: 25px 0;
+}
+
+.home-actions > h3 {
+    text-align: center;
+    margin-bottom: 25px;
+    font-size: 23px;
+}
+
+.home-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.home-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 25px 20px;
+    background-color: #f8f7f2;
+    border: 1px solid #e5e2d9;
+    border-radius: 10px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.home-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+}
+
+.home-card h3 {
+    margin-top: 0;
+    margin-bottom: 12px;
+    font-size: 19px;
+}
+
+.home-card p {
+    color: #666;
+    line-height: 1.6;
+    font-size: 14px;
+    flex-grow: 1;
+    margin-bottom: 22px;
+}
+
+.home-button {
+    display: inline-block;
+    width: 100%;
+    padding: 12px 15px;
+    background-color: #344e41;
+    color: white;
+    text-decoration: none;
+    text-align: center;
+    font-weight: bold;
+    border-radius: 6px;
+    transition: background-color 0.2s;
+}
+
+.home-button:hover {
+    background-color: #588157;
+}
+
+.home-footer {
+    border-top: 1px solid #e5e5e5;
+    margin-top: 15px;
+    padding-top: 20px;
+    text-align: center;
+    color: #666;
+}
+
+.home-footer a {
+    color: #344e41;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.home-footer a:hover {
+    color: #588157;
+    text-decoration: underline;
+}
+
+/* АДАПТИВЕН ДИЗАЙН */
+
+@media (max-width: 800px) {
+    .home-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .home-container {
+        margin: 20px;
+        padding: 25px;
+    }
+}
+
+@media (max-width: 500px) {
+    .home-container {
+        margin: 12px;
+        padding: 18px;
+    }
+
+    .home-header h1 {
+        font-size: 29px;
+    }
+
+    .home-header h2 {
+        font-size: 21px;
+    }
 }
