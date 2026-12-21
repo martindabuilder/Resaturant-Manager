@@ -1,16 +1,15 @@
 package bg.tu_varna.ii.restaurantmanager.controller.page;
 
+import bg.tu_varna.ii.restaurantmanager.model.dto.request.DiscountRequestDto;
 import bg.tu_varna.ii.restaurantmanager.model.dto.response.DiscountResponseDto;
 import bg.tu_varna.ii.restaurantmanager.model.entity.functionality.DiscountType;
 import bg.tu_varna.ii.restaurantmanager.service.DiscountService;
+import jakarta.validation.Valid;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.*;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -48,21 +47,9 @@ public class DiscountPageController {
     // Create discount
     @PostMapping("/discounts/create")
     @PreAuthorize("hasAnyRole('ADMIN', 'MANAGER')")
-    public String createDiscount(
-            @RequestParam String name,
-            @RequestParam(required = false) String description,
-            @RequestParam DiscountType type,
-            @RequestParam BigDecimal value,
-            @RequestParam
-            @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
-            LocalDateTime startDate,
-            @RequestParam
-            @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
-            LocalDateTime endDate) {
+    public String createDiscount(@Valid @ModelAttribute DiscountRequestDto request) {
 
-        discountService.createDiscount(
-                name, description, type, value, startDate, endDate
-        );
+        discountService.createDiscount(request.getName(), request.getDescription(), request.getType(), request.getValue(), request.getStartDate(), request.getEndDate());
 
         return "redirect:/discounts";
     }
@@ -70,20 +57,9 @@ public class DiscountPageController {
     // Update discount
     @PostMapping("/discounts/{id}/update")
     @PreAuthorize("hasAnyRole('ADMIN', 'MANAGER')")
-    public String updateDiscount(
-            @PathVariable Long id,
-            @RequestParam String name,
-            @RequestParam(required = false) String description,
-            @RequestParam DiscountType type,
-            @RequestParam BigDecimal value,
-            @RequestParam
-            @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
-            LocalDateTime startDate,
-            @RequestParam
-            @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
-            LocalDateTime endDate) {
+    public String updateDiscount(@PathVariable Long id, @Valid @ModelAttribute DiscountRequestDto request) {
 
-        discountService.updateDiscount(id, name, description, type, value, startDate, endDate);
+        discountService.updateDiscount(id, request.getName(), request.getDescription(), request.getType(), request.getValue(), request.getStartDate(), request.getEndDate());
 
         return "redirect:/discounts";
     }

@@ -1,13 +1,16 @@
 package bg.tu_varna.ii.restaurantmanager.controller.page;
 import bg.tu_varna.ii.restaurantmanager.exception.BusinessRuleException;
+import bg.tu_varna.ii.restaurantmanager.model.dto.request.PaymentRequestDto;
 import bg.tu_varna.ii.restaurantmanager.model.entity.functionality.PaymentMethod;
 import bg.tu_varna.ii.restaurantmanager.service.BillService;
 import bg.tu_varna.ii.restaurantmanager.service.OrderService;
 import bg.tu_varna.ii.restaurantmanager.service.PaymentService;
 import jakarta.servlet.http.HttpSession;
+import jakarta.validation.Valid;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
@@ -45,7 +48,7 @@ public class CustomerPaymentPageController {
     }
 
     @PostMapping("/payment/submit")
-    public String submitPayment(@RequestParam Long orderId, @RequestParam PaymentMethod method, HttpSession session) {
+    public String submitPayment(@RequestParam Long orderId, @Valid @ModelAttribute PaymentRequestDto request, HttpSession session) {
 
         validateCustomerOrder(orderId, session);
 
@@ -57,7 +60,7 @@ public class CustomerPaymentPageController {
 
         var bill = billService.getOrCreateBill(orderId);
 
-        var payment = paymentService.createPayment(bill.getId(), method);
+        var payment = paymentService.createPayment(bill.getId(), request.getMethod());
         paymentService.markPaymentAsPaid(payment.getId());
 
         session.setAttribute("paidCustomerOrderId", orderId);
@@ -65,7 +68,6 @@ public class CustomerPaymentPageController {
 
         return "redirect:/payment-success?orderId=" + orderId;
     }
-
     @GetMapping("/payment-success")
     public String paymentSuccess(@RequestParam Long orderId, HttpSession session, Model model) {
 

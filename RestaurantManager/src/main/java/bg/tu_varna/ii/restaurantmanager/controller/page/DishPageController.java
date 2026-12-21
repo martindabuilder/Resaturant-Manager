@@ -1,17 +1,17 @@
 package bg.tu_varna.ii.restaurantmanager.controller.page;
+import bg.tu_varna.ii.restaurantmanager.model.dto.request.DishCreateRequestDto;
+import bg.tu_varna.ii.restaurantmanager.model.dto.request.DishUpdateRequestDto;
 import bg.tu_varna.ii.restaurantmanager.model.dto.response.CategoryResponseDto;
 import bg.tu_varna.ii.restaurantmanager.service.CategoryService;
 import bg.tu_varna.ii.restaurantmanager.service.DishService;
+import jakarta.validation.Valid;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.*;
 
 @Controller
 public class DishPageController {
@@ -52,17 +52,17 @@ public class DishPageController {
 
     @PostMapping("/dishes/create")
     @PreAuthorize("hasAnyRole('ADMIN', 'MANAGER')")
-    public String createDish(@RequestParam String name, @RequestParam(required = false) String description, @RequestParam Integer weight, @RequestParam java.math.BigDecimal price, @RequestParam Long categoryId, @RequestParam Integer quantity) {
-        dishService.createDish(name, description, weight, price, categoryId, quantity);
-        logger.info("Създадено е ново ястие: {}", name);
+    public String createDish(@Valid @ModelAttribute DishCreateRequestDto request) {
+        dishService.createDish(request.getName(), request.getDescription(), request.getWeight(), request.getPrice(), request.getCategoryId(), request.getQuantity());
+        logger.info("Създадено е ново ястие: {}", request.getName());
 
         return "redirect:/dishes";
     }
 
     @PostMapping("/dishes/{id}/update")
     @PreAuthorize("hasAnyRole('ADMIN', 'MANAGER')")
-    public String updateDish(@PathVariable Long id, @RequestParam String name, @RequestParam(required = false) String description, @RequestParam Integer weight, @RequestParam java.math.BigDecimal price, @RequestParam Long categoryId) {
-        dishService.updateDish(id, name, description, weight, price, categoryId);
+    public String updateDish(@PathVariable Long id, @Valid @ModelAttribute DishUpdateRequestDto request) {
+        dishService.updateDish(id, request.getName(), request.getDescription(), request.getWeight(), request.getPrice(), request.getCategoryId());
 
         return "redirect:/dishes";
     }

@@ -1,4 +1,6 @@
 package bg.tu_varna.ii.restaurantmanager.controller.page;
+import bg.tu_varna.ii.restaurantmanager.model.dto.request.TableRequestDto;
+import jakarta.validation.Valid;
 import org.springframework.ui.Model;
 import bg.tu_varna.ii.restaurantmanager.exception.BusinessRuleException;
 import bg.tu_varna.ii.restaurantmanager.model.dto.response.TableResponseDto;
@@ -39,8 +41,8 @@ public class TablePageController {
     // Create table
     @PostMapping("/tables/create")
     @PreAuthorize("hasAnyRole('ADMIN', 'MANAGER')")
-    public String createTable(@RequestParam Integer tableNumber, @RequestParam Integer capacity) {
-        tableService.createTable(tableNumber, capacity);
+    public String createTable(@Valid @ModelAttribute TableRequestDto request) {
+        tableService.createTable(request.getTableNumber(), request.getCapacity());
 
         return "redirect:/tables";
     }
@@ -48,8 +50,8 @@ public class TablePageController {
     // Update table information
     @PostMapping("/tables/{id}/update")
     @PreAuthorize("hasAnyRole('ADMIN', 'MANAGER')")
-    public String updateTable(@PathVariable Long id, @RequestParam Integer tableNumber, @RequestParam Integer capacity) {
-        tableService.updateTable(id, tableNumber, capacity);
+    public String updateTable(@PathVariable Long id, @Valid @ModelAttribute TableRequestDto request) {
+        tableService.updateTable(id, request.getTableNumber(), request.getCapacity());
 
         return "redirect:/tables";
     }

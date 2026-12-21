@@ -1,16 +1,15 @@
 package bg.tu_varna.ii.restaurantmanager.controller.page;
+import bg.tu_varna.ii.restaurantmanager.model.dto.request.ReservationRequestDto;
 import bg.tu_varna.ii.restaurantmanager.model.entity.functionality.ReservationStatus;
 import bg.tu_varna.ii.restaurantmanager.service.ReservationService;
 import bg.tu_varna.ii.restaurantmanager.service.TableService;
 import jakarta.servlet.http.HttpSession;
+import jakarta.validation.Valid;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDateTime;
 
@@ -34,25 +33,16 @@ public class ReservationPageController {
     // Submit reservation
     @PostMapping("/reservation/submit")
     public String submitReservation(
-            @RequestParam Long tableId,
-            @RequestParam String customerName,
-            @RequestParam String phoneNumber,
-            @RequestParam Integer guestCount,
-            @RequestParam
-            @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
-            LocalDateTime startTime,
-            @RequestParam
-            @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
-            LocalDateTime endTime,
+            @Valid @ModelAttribute ReservationRequestDto request,
             HttpSession session) {
 
         var reservation = reservationService.createReservation(
-                tableId,
-                customerName,
-                phoneNumber,
-                guestCount,
-                startTime,
-                endTime
+                request.getTableId(),
+                request.getCustomerName(),
+                request.getPhoneNumber(),
+                request.getGuestCount(),
+                request.getStartTime(),
+                request.getEndTime()
         );
 
         session.setAttribute("customerReservationId", reservation.getId());

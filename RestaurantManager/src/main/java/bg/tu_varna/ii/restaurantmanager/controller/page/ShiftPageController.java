@@ -2,14 +2,18 @@ package bg.tu_varna.ii.restaurantmanager.controller.page;
 
 import bg.tu_varna.ii.restaurantmanager.exception.BusinessRuleException;
 import bg.tu_varna.ii.restaurantmanager.exception.ResourceNotFoundException;
+import bg.tu_varna.ii.restaurantmanager.model.dto.request.ShiftRequestDto;
 import bg.tu_varna.ii.restaurantmanager.model.entity.functionality.Role;
 import bg.tu_varna.ii.restaurantmanager.repository.UserRepository;
 import bg.tu_varna.ii.restaurantmanager.service.ShiftService;
+import jakarta.validation.Valid;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
@@ -50,25 +54,21 @@ public class ShiftPageController {
 
     @PostMapping("/shifts/create")
     @PreAuthorize("hasAnyRole('ADMIN', 'MANAGER')")
-    public String createShift(
-            @RequestParam List<Long> waiterIds,
+    public String createShift(@Valid @ModelAttribute ShiftRequestDto request, BindingResult bindingResult, RedirectAttributes redirectAttributes) {
 
-            @RequestParam
-            @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
-            LocalDateTime startTime,
-
-            @RequestParam
-            @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
-            LocalDateTime endTime,
-
-            RedirectAttributes redirectAttributes
-    ) {
+        if (bindingResult.hasErrors()) {
+            redirectAttributes.addFlashAttribute(
+                    "error",
+                    bindingResult.getAllErrors().get(0).getDefaultMessage()
+            );
+            return "redirect:/shifts";
+        }
 
         try {
             shiftService.createShift(
-                    waiterIds,
-                    startTime,
-                    endTime
+                    request.getWaiterIds(),
+                    request.getStartTime(),
+                    request.getEndTime()
             );
 
             redirectAttributes.addFlashAttribute(

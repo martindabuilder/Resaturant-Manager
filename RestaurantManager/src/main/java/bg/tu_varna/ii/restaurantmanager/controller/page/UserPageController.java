@@ -1,15 +1,14 @@
 package bg.tu_varna.ii.restaurantmanager.controller.page;
+import bg.tu_varna.ii.restaurantmanager.model.dto.request.UserRequestDto;
 import bg.tu_varna.ii.restaurantmanager.model.dto.response.UserResponseDto;
 import bg.tu_varna.ii.restaurantmanager.model.entity.functionality.Role;
 import bg.tu_varna.ii.restaurantmanager.service.UserService;
+import jakarta.validation.Valid;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 @Controller
@@ -53,9 +52,11 @@ public class UserPageController {
     }
 
     @PostMapping("/users/create")
-    public String createUser(@RequestParam String username, @RequestParam String password, @RequestParam String firstName, @RequestParam String lastName, @RequestParam Role role, RedirectAttributes redirectAttributes) throws IllegalAccessException {
+    public String createUser(
+            @Valid @ModelAttribute UserRequestDto request,
+            RedirectAttributes redirectAttributes) throws IllegalAccessException {
 
-        userService.createUser(username, password, firstName, lastName, role);
+        userService.createUser(request.getUsername(), request.getPassword(), request.getFirstName(), request.getLastName(), request.getRole());
 
         redirectAttributes.addFlashAttribute("successMessage", "Служителят беше създаден успешно.");
 

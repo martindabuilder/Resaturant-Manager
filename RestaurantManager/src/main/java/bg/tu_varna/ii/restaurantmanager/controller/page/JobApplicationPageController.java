@@ -23,7 +23,6 @@ public class JobApplicationPageController {
         this.applicationService = applicationService;
     }
 
-    // Публична форма за кандидатстване
     @GetMapping("/application")
     public String applicationForm() {
         return "application-form";
@@ -40,7 +39,6 @@ public class JobApplicationPageController {
         return "redirect:/application";
     }
 
-    // Списък за ADMIN и MANAGER
     @GetMapping("/applications")
     @PreAuthorize("hasAnyRole('ADMIN', 'MANAGER')")
     @Transactional(readOnly = true)
