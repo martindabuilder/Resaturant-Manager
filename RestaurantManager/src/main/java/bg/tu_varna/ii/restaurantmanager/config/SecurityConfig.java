@@ -73,6 +73,7 @@ public class SecurityConfig {
                                 "/reservation-access/**",
                                 "/payment",
                                 "/payment-success",
+                                "/application",
                                 "/access-denied",
                                 "/css/**",
                                 "/js/**",
@@ -87,7 +88,9 @@ public class SecurityConfig {
                                 "/cart/remove",
                                 "/cart/submit",
                                 "/restaurant/reservations",
-                                "/payment/submit"
+                                "/payment/submit",
+                                "/application/submit",
+                                "/restaurant/applications"
                         ).permitAll()
 
                         // Всички останали адреси изискват вход

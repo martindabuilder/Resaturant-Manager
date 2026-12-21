@@ -1079,30 +1079,144 @@ th {
     text-decoration: underline;
 }
 
-/* АДАПТИВЕН ДИЗАЙН */
 
-@media (max-width: 800px) {
-    .home-cards {
-        grid-template-columns: 1fr;
+/* КАНДИДАТСТВАНЕ ЗА РАБОТА */
+
+.application-container {
+    max-width: 600px;
+    margin: 45px auto;
+    padding: 35px;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+}
+
+.application-container h1 {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.application-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.application-form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.application-form-field label {
+    font-weight: bold;
+    color: #344e41;
+}
+
+.application-form-field input,
+.application-form-field select {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 15px;
+}
+
+.application-form-field input:focus,
+.application-form-field select:focus {
+    outline: none;
+    border-color: #588157;
+}
+
+.application-submit {
+    margin-top: 10px;
+    padding: 12px;
+    font-size: 15px;
+}
+
+.application-message {
+    margin-top: 18px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.application-card {
+    background-color: #f8f7f2;
+    border: 1px solid #e5e2d9;
+    border-radius: 10px;
+    padding: 22px;
+    margin: 18px 0;
+}
+
+.application-card h3 {
+    margin-top: 0;
+}
+
+.application-card p {
+    line-height: 1.5;
+}
+
+.application-card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.application-card-actions button {
+    margin: 0;
+}
+
+.application-approve {
+    background-color: #588157;
+}
+
+.application-approve:hover {
+    background-color: #344e41;
+}
+
+.application-reject {
+    background-color: #9b3d3d;
+}
+
+.application-reject:hover {
+    background-color: #7d2929;
+}
+
+.application-empty {
+    text-align: center;
+    color: #777;
+    padding: 25px;
+}
+
+.application-status {
+    font-weight: bold;
+}
+
+.application-pending {
+    color: #b87924;
+}
+
+.application-approved {
+    color: #588157;
+}
+
+.application-rejected {
+    color: #b23b3b;
+}
+
+@media (max-width: 600px) {
+    .application-container {
+        margin: 20px 10px;
+        padding: 22px;
     }
 
-    .home-container {
-        margin: 20px;
-        padding: 25px;
+    .application-card-actions {
+        flex-direction: column;
+    }
+
+    .application-card-actions button {
+        width: 100%;
     }
 }
 
-@media (max-width: 500px) {
-    .home-container {
-        margin: 12px;
-        padding: 18px;
-    }
-
-    .home-header h1 {
-        font-size: 29px;
-    }
-
-    .home-header h2 {
-        font-size: 21px;
-    }
-}

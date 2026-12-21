@@ -75,6 +75,11 @@
                 Справки и отчети
             </a>
 
+            <a class="dashboard-button" th:href="@{/applications}"
+               th:if="${role == 'ADMIN' or role == 'MANAGER'}">
+                Кандидатури
+            </a>
+
         </nav>
 
     </section>

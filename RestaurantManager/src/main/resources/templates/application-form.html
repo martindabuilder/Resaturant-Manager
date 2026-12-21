@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="bg" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кандидатстване за работа - Restaurant Manager</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<main class="application-container">
+    <h1>Кандидатстване за работа</h1>
+
+    <p class="application-message application-approved"
+       th:if="${successMessage}" th:text="${successMessage}"></p>
+    <p class="application-message application-rejected"
+       th:if="${errorMessage}" th:text="${errorMessage}"></p>
+
+    <form class="application-form" th:action="@{/application/submit}" method="post">
+        <div class="application-form-field">
+            <label for="firstName">Име:</label>
+            <input type="text" id="firstName" name="firstName" maxlength="50" required>
+        </div>
+
+        <div class="application-form-field">
+            <label for="lastName">Фамилия:</label>
+            <input type="text" id="lastName" name="lastName" maxlength="50" required>
+        </div>
+
+        <div class="application-form-field">
+            <label for="desiredRole">Позиция:</label>
+            <select id="desiredRole" name="desiredRole" required>
+                <option value="">-- Изберете позиция --</option>
+                <option value="WAITER">Сервитьор</option>
+                <option value="CHEF">Готвач</option>
+            </select>
+        </div>
+
+        <button type="submit" class="application-submit">Изпрати кандидатура</button>
+    </form>
+
+    <p class="home-link"><a th:href="@{/}">Назад към началната страница</a></p>
+</main>
+
+</body>
+</html>
