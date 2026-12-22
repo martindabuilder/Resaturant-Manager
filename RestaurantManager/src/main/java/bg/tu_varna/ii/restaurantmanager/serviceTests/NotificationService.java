@@ -1,4 +1,4 @@
-package bg.tu_varna.ii.restaurantmanager.service;
+package bg.tu_varna.ii.restaurantmanager.serviceTests;
 import bg.tu_varna.ii.restaurantmanager.exception.ResourceNotFoundException;
 import bg.tu_varna.ii.restaurantmanager.model.entity.Notification;
 import bg.tu_varna.ii.restaurantmanager.model.entity.Reservation;

@@ -1,6 +1,6 @@
 package bg.tu_varna.ii.restaurantmanager.controller.page;
 
-import bg.tu_varna.ii.restaurantmanager.service.ReportService;
+import bg.tu_varna.ii.restaurantmanager.serviceTests.ReportService;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;

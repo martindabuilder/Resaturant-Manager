@@ -4,13 +4,11 @@ import bg.tu_varna.ii.restaurantmanager.model.dto.request.ShiftRequestDto;
 import bg.tu_varna.ii.restaurantmanager.model.dto.response.ShiftResponseDto;
 import bg.tu_varna.ii.restaurantmanager.model.entity.Shift;
 import bg.tu_varna.ii.restaurantmanager.model.entity.User;
-import bg.tu_varna.ii.restaurantmanager.service.ShiftService;
+import bg.tu_varna.ii.restaurantmanager.serviceTests.ShiftService;
 import jakarta.validation.Valid;
-import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
-import java.time.LocalDateTime;
 import java.util.List;
 
 @RestController

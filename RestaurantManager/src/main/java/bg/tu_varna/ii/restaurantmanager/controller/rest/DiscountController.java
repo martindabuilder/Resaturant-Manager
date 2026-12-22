@@ -4,15 +4,12 @@ package bg.tu_varna.ii.restaurantmanager.controller.rest;
 import bg.tu_varna.ii.restaurantmanager.model.dto.request.DiscountRequestDto;
 import bg.tu_varna.ii.restaurantmanager.model.dto.response.DiscountResponseDto;
 import bg.tu_varna.ii.restaurantmanager.model.entity.Discount;
-import bg.tu_varna.ii.restaurantmanager.model.entity.functionality.DiscountType;
-import bg.tu_varna.ii.restaurantmanager.service.DiscountService;
+import bg.tu_varna.ii.restaurantmanager.serviceTests.DiscountService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
-import java.math.BigDecimal;
-import java.time.LocalDateTime;
 import java.util.List;
 
 @RestController

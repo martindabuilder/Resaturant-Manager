@@ -3,12 +3,11 @@ package bg.tu_varna.ii.restaurantmanager.controller.rest;
 import bg.tu_varna.ii.restaurantmanager.model.dto.request.DishCreateRequestDto;
 import bg.tu_varna.ii.restaurantmanager.model.dto.request.DishUpdateRequestDto;
 import bg.tu_varna.ii.restaurantmanager.model.dto.response.DishResponseDto;
-import bg.tu_varna.ii.restaurantmanager.service.DishService;
+import bg.tu_varna.ii.restaurantmanager.serviceTests.DishService;
 import jakarta.validation.Valid;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
-import java.math.BigDecimal;
 import java.util.List;
 
 @RestController

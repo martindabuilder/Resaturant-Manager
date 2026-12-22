@@ -1,4 +1,4 @@
-package bg.tu_varna.ii.restaurantmanager.service;
+package bg.tu_varna.ii.restaurantmanager.serviceTests;
 
 import bg.tu_varna.ii.restaurantmanager.model.dto.request.JobApplicationRequestDto;
 import bg.tu_varna.ii.restaurantmanager.model.dto.response.reports.JobApplicationReportDto;

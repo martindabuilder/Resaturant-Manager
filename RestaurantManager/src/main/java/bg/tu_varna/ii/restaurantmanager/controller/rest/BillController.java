@@ -1,6 +1,6 @@
 package bg.tu_varna.ii.restaurantmanager.controller.rest;
 import bg.tu_varna.ii.restaurantmanager.model.dto.response.BillResponseDto;
-import bg.tu_varna.ii.restaurantmanager.service.BillService;
+import bg.tu_varna.ii.restaurantmanager.serviceTests.BillService;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.transaction.annotation.Transactional;

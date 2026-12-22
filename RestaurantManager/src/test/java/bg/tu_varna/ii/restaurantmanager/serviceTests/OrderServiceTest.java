@@ -1,5 +1,5 @@
 
-package bg.tu_varna.ii.restaurantmanager.service;
+package bg.tu_varna.ii.restaurantmanager.serviceTests;
 
 import bg.tu_varna.ii.restaurantmanager.exception.BusinessRuleException;
 import bg.tu_varna.ii.restaurantmanager.model.entity.*;

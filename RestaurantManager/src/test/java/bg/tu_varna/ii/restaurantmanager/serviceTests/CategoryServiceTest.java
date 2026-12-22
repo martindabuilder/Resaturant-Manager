@@ -1,10 +1,8 @@
-package bg.tu_varna.ii.restaurantmanager.service;
+package bg.tu_varna.ii.restaurantmanager.serviceTests;
 
 import bg.tu_varna.ii.restaurantmanager.exception.BusinessRuleException;
-import bg.tu_varna.ii.restaurantmanager.exception.DuplicateResourceException;
 import bg.tu_varna.ii.restaurantmanager.exception.ResourceNotFoundException;
 import bg.tu_varna.ii.restaurantmanager.model.entity.Category;
-import bg.tu_varna.ii.restaurantmanager.repository.BillRepository;
 import bg.tu_varna.ii.restaurantmanager.repository.CategoryRepository;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -12,7 +10,7 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import java.util.Optional;
-import java.util.List;
+
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 

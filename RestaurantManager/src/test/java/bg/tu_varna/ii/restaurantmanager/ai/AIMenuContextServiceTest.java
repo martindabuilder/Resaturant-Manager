@@ -1,12 +1,8 @@
 package bg.tu_varna.ii.restaurantmanager.ai;
 
 import bg.tu_varna.ii.restaurantmanager.model.entity.Category;
-import bg.tu_varna.ii.restaurantmanager.model.entity.Dish;
-import bg.tu_varna.ii.restaurantmanager.repository.BillRepository;
 import bg.tu_varna.ii.restaurantmanager.repository.CategoryRepository;
 import bg.tu_varna.ii.restaurantmanager.repository.DishRepository;
-import bg.tu_varna.ii.restaurantmanager.service.BillService;
-import bg.tu_varna.ii.restaurantmanager.service.OrderService;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;

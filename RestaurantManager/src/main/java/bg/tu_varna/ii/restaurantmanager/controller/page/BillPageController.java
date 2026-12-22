@@ -1,7 +1,7 @@
 package bg.tu_varna.ii.restaurantmanager.controller.page;
 
-import bg.tu_varna.ii.restaurantmanager.service.BillService;
-import bg.tu_varna.ii.restaurantmanager.service.DiscountService;
+import bg.tu_varna.ii.restaurantmanager.serviceTests.BillService;
+import bg.tu_varna.ii.restaurantmanager.serviceTests.DiscountService;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;

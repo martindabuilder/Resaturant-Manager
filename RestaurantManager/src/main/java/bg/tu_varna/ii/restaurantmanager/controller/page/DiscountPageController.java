@@ -3,16 +3,12 @@ package bg.tu_varna.ii.restaurantmanager.controller.page;
 import bg.tu_varna.ii.restaurantmanager.model.dto.request.DiscountRequestDto;
 import bg.tu_varna.ii.restaurantmanager.model.dto.response.DiscountResponseDto;
 import bg.tu_varna.ii.restaurantmanager.model.entity.functionality.DiscountType;
-import bg.tu_varna.ii.restaurantmanager.service.DiscountService;
+import bg.tu_varna.ii.restaurantmanager.serviceTests.DiscountService;
 import jakarta.validation.Valid;
-import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
-
-import java.math.BigDecimal;
-import java.time.LocalDateTime;
 
 @Controller
 public class DiscountPageController {

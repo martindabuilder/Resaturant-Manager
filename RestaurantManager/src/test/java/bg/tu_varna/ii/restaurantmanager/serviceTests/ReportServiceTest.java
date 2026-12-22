@@ -1,7 +1,6 @@
-package bg.tu_varna.ii.restaurantmanager.service;
+package bg.tu_varna.ii.restaurantmanager.serviceTests;
 
 import bg.tu_varna.ii.restaurantmanager.exception.BusinessRuleException;
-import bg.tu_varna.ii.restaurantmanager.repository.BillRepository;
 import bg.tu_varna.ii.restaurantmanager.repository.ReportRepository;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;

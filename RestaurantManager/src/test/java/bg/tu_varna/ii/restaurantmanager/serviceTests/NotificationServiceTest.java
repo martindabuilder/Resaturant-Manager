@@ -1,11 +1,10 @@
-package bg.tu_varna.ii.restaurantmanager.service;
+package bg.tu_varna.ii.restaurantmanager.serviceTests;
 
 import bg.tu_varna.ii.restaurantmanager.exception.ResourceNotFoundException;
 import bg.tu_varna.ii.restaurantmanager.model.entity.Notification;
 import bg.tu_varna.ii.restaurantmanager.model.entity.User;
 import bg.tu_varna.ii.restaurantmanager.model.entity.functionality.NotificationType;
 import bg.tu_varna.ii.restaurantmanager.repository.NotificationRepository;
-import bg.tu_varna.ii.restaurantmanager.repository.ReservationRepository;
 import bg.tu_varna.ii.restaurantmanager.repository.UserRepository;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;

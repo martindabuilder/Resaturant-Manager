@@ -1,7 +1,7 @@
 
 package bg.tu_varna.ii.restaurantmanager.config;
 
-import bg.tu_varna.ii.restaurantmanager.service.CustomUserDetailsService;
+import bg.tu_varna.ii.restaurantmanager.serviceTests.CustomUserDetailsService;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
