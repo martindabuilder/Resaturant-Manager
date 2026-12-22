@@ -56,7 +56,7 @@ public class CustomerCartPageController {
         var table = tableService.getTableById(tableId);
 
         if (!table.isActive()) {
-            throw new BusinessRuleException("Масата не е активна.");
+            throw new BusinessRuleException("The table is not active.");
         }
 
         Object reservationIdObject = session.getAttribute("customerReservationId");
@@ -74,14 +74,14 @@ public class CustomerCartPageController {
                             && now.isBefore(reservation.getEndTime());
 
             if (!validReservation) {
-                throw new BusinessRuleException("Нямате право да поръчвате от тази маса чрез резервацията.");
+                throw new BusinessRuleException("You are not allowed to order from this table with this reservation.");
             }
 
             return;
         }
 
         if (table.getStatus() != TableStatus.AVAILABLE) {
-            throw new BusinessRuleException("Масата не е свободна за поръчка.");
+            throw new BusinessRuleException("The table is not available for ordering.");
         }
     }
 
@@ -120,7 +120,7 @@ public class CustomerCartPageController {
         Object selectedTable = session.getAttribute("customerTableId");
 
         if (selectedTable == null || !selectedTable.equals(tableId)) {
-            throw new BusinessRuleException("Избраната маса не съвпада с масата в количката.");
+            throw new BusinessRuleException("The selected table does not match the table in the cart.");
         }
 
         getCart(session).remove(dishId);
@@ -135,7 +135,7 @@ public class CustomerCartPageController {
         Object selectedTable = session.getAttribute("customerTableId");
 
         if (selectedTable == null || !selectedTable.equals(tableId)) {
-            throw new BusinessRuleException("Избраната маса не съвпада с масата в количката.");
+            throw new BusinessRuleException("The selected table does not match the table in the cart.");
         }
 
 
@@ -176,7 +176,7 @@ public class CustomerCartPageController {
         validateTableAccess(tableId, session);
 
         if (cart.isEmpty()) {
-            throw new BusinessRuleException("Количката е празна.");
+            throw new BusinessRuleException("The cart is empty.");
         }
 
         // Проверяваме дали клиентът изпраща поръчка
@@ -184,7 +184,7 @@ public class CustomerCartPageController {
         Object selectedTable = session.getAttribute("customerTableId");
 
         if (selectedTable == null || !selectedTable.equals(tableId)) {
-            throw new BusinessRuleException("Избраната маса не съвпада с масата в количката.");
+            throw new BusinessRuleException("The selected table does not match the table in the cart.");
         }
 
         Object reservationIdObject =

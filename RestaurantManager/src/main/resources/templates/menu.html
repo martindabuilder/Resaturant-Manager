@@ -1,35 +1,35 @@
 
 <!DOCTYPE html>
-<html lang="bg" xmlns:th="http://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Меню - Restaurant Manager</title>
+    <title>Menu - Restaurant Manager</title>
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
 
 <main>
     <h1>Restaurant Manager</h1>
-    <h2>Нашето меню</h2>
+    <h2>Our menu</h2>
 
     <p>
-        Избрана маса:
+        Selected table:
         <strong th:text="${tableId}">1</strong>
     </p>
 
     <p>
         <a th:href="@{/cart(tableId=${tableId})}">
-            Прегледай количката
+            View cart
         </a>
     </p>
 
     <div th:if="${#lists.isEmpty(categories)}">
-        <p>В момента няма активни категории.</p>
+        <p>There are no active categories at the moment.</p>
     </div>
 
     <section th:each="category : ${categories}">
-        <h2 th:text="${category.name}">Категория</h2>
+        <h2 th:text="${category.name}">Category</h2>
 
         <p th:if="${category.description != null}"
            th:text="${category.description}">
@@ -40,25 +40,25 @@
                  th:each="dish : ${dishes}"
                  th:if="${dish.categoryId == category.id}">
 
-                <h3 th:text="${dish.name}">Име на ястие</h3>
+                <h3 th:text="${dish.name}">Dish name</h3>
 
                 <p th:text="${dish.description}">
-                    Описание
+                    Description
                 </p>
 
                 <p>
-                    Грамаж:
-                    <strong th:text="${dish.weight}">300</strong> г
+                    Weight:
+                    <strong th:text="${dish.weight}">300</strong> g
                 </p>
 
                 <p>
-                    Цена:
-                    <strong th:text="${dish.price}">10.00</strong> лв.
+                    Price:
+                    <strong th:text="${dish.price}">10.00</strong> BGN
                 </p>
 
                 <p th:if="${dish.available}"
                    class="available-status">
-                    Налично
+                    Available
                 </p>
 
                 <form th:if="${dish.available}"
@@ -74,13 +74,13 @@
                            th:value="${dish.id}">
 
                     <button type="submit">
-                        Добави в количката
+                        Add to cart
                     </button>
                 </form>
 
                 <p th:unless="${dish.available}"
                    class="unavailable-status">
-                    Временно неналично
+                    Temporarily unavailable
                 </p>
 
             </div>
@@ -89,7 +89,7 @@
 
     <p>
         <a th:href="@{/tables-selection}">
-            Назад към избора на маса
+            Back to table selection
         </a>
     </p>
 </main>

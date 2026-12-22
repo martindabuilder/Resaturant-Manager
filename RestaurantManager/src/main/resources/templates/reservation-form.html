@@ -1,66 +1,66 @@
 
 <!DOCTYPE html>
-<html lang="bg" xmlns:th="http://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Направи резервация - Restaurant Manager</title>
+    <title>Make a reservation - Restaurant Manager</title>
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 
 <body>
 <main>
     <h1>Restaurant Manager</h1>
-    <h2>Направи резервация</h2>
+    <h2>Make a reservation</h2>
 
-    <p>Попълнете данните, за да изпратите заявка за резервация.</p>
+    <p>Fill in your details to send a reservation request.</p>
 
     <form class="reservation-form"
           th:action="@{/reservation/submit}"
           method="post">
 
         <div class="reservation-form-group">
-            <label for="customerName">Име и фамилия:</label>
+            <label for="customerName">Full name:</label>
             <input type="text"
                    id="customerName"
                    name="customerName"
-                   placeholder="Въведете име и фамилия"
+                   placeholder="Enter your full name"
                    required>
         </div>
 
         <div class="reservation-form-group">
-            <label for="phoneNumber">Телефон:</label>
+            <label for="phoneNumber">Phone:</label>
             <input type="tel"
                    id="phoneNumber"
                    name="phoneNumber"
-                   placeholder="Въведете телефон"
+                   placeholder="Enter a phone number"
                    required>
         </div>
 
         <div class="reservation-form-group">
-            <label for="tableId">Изберете маса:</label>
+            <label for="tableId">Choose a table:</label>
             <select id="tableId" name="tableId" required>
-                <option value="">-- Изберете маса --</option>
+                <option value="">-- Choose a table --</option>
                 <option th:each="table : ${tables}"
                         th:value="${table.id}"
-                        th:text="'Маса №' + ${table.tableNumber}
-                                 + ' (места: ' + ${table.capacity} + ')'">
+                        th:text="'Table #' + ${table.tableNumber}
+                                 + ' (seats: ' + ${table.capacity} + ')'">
                 </option>
             </select>
         </div>
 
         <div class="reservation-form-group">
-            <label for="guestCount">Брой гости:</label>
+            <label for="guestCount">Number of guests:</label>
             <input type="number"
                    id="guestCount"
                    name="guestCount"
                    min="1"
-                   placeholder="Брой гости"
+                   placeholder="Number of guests"
                    required>
         </div>
 
         <div class="reservation-form-group">
-            <label for="startTime">Начало на резервацията:</label>
+            <label for="startTime">Reservation start:</label>
             <input type="datetime-local"
                    id="startTime"
                    name="startTime"
@@ -68,7 +68,7 @@
         </div>
 
         <div class="reservation-form-group">
-            <label for="endTime">Край на резервацията:</label>
+            <label for="endTime">Reservation end:</label>
             <input type="datetime-local"
                    id="endTime"
                    name="endTime"
@@ -76,13 +76,13 @@
         </div>
 
         <div class="reservation-form-actions">
-            <button type="submit">Изпрати резервация</button>
+            <button type="submit">Send reservation</button>
         </div>
 
     </form>
 
     <p>
-        <a th:href="@{/}">Назад към началната страница</a>
+        <a th:href="@{/}">Back to home page</a>
     </p>
 </main>
 </body>

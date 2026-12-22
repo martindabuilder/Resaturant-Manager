@@ -1,25 +1,25 @@
 <!DOCTYPE html>
-<html lang="bg" xmlns:th="http://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Успешно плащане - Restaurant Manager</title>
+    <title>Payment successful - Restaurant Manager</title>
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
 <main>
-    <h1>Плащането е успешно!</h1>
+    <h1>Payment successful!</h1>
 
-    <p>Благодарим Ви, че посетихте нашия ресторант!</p>
+    <p>Thank you for visiting our restaurant!</p>
 
     <p>
-        Номер на поръчката:
+        Order number:
         <strong th:text="${orderId}"></strong>
     </p>
 
-    <p>Вашето плащане е обработено успешно.</p>
+    <p>Your payment was processed successfully.</p>
 
-    <a th:href="@{/}">Към началната страница</a>
+    <a th:href="@{/}">To home page</a>
 </main>
 </body>
 </html>

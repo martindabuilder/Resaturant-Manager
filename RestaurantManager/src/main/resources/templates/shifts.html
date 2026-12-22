@@ -1,22 +1,22 @@
 
 <!DOCTYPE html>
-<html lang="bg"
+<html lang="en"
       xmlns:th="http://www.thymeleaf.org">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Управление на смени</title>
+    <title>Shift management</title>
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 
 <body>
 <main>
 
-    <h1>Управление на смени</h1>
+    <h1>Shift management</h1>
 
     <p>
-        <a th:href="@{/dashboard}">← Обратно към таблото</a>
+        <a th:href="@{/dashboard}">← Back to dashboard</a>
     </p>
 
     <hr>
@@ -31,12 +31,12 @@
        class="unavailable-status">
     </p>
 
-    <h2>Назначаване на нова смяна</h2>
+    <h2>Assign a new shift</h2>
 
     <form th:action="@{/shifts/create}" method="post" class="create-shift-form">
 
         <div class="shift-waiters-field">
-            <label>Сервитьори:</label>
+            <label>Waiters:</label>
 
             <select name="waiterIds" multiple required size="5">
                 <option th:each="waiter : ${waiters}"
@@ -46,15 +46,15 @@
             </select>
 
             <small>
-                Можеш да избереш няколко сервитьори.
-                Задръж Ctrl (или Command на Mac), докато избираш.
+                You can select several waiters.
+                Hold Ctrl (or Command on Mac) while selecting.
             </small>
         </div>
 
         <div class="shift-time-fields">
 
             <div class="shift-time-field">
-                <label for="startTime">Начало на смяната:</label>
+                <label for="startTime">Shift start:</label>
                 <input type="datetime-local"
                        id="startTime"
                        name="startTime"
@@ -62,7 +62,7 @@
             </div>
 
             <div class="shift-time-field">
-                <label for="endTime">Край на смяната:</label>
+                <label for="endTime">Shift end:</label>
                 <input type="datetime-local"
                        id="endTime"
                        name="endTime"
@@ -71,29 +71,29 @@
 
         </div>
 
-        <button type="submit">Назначи смяна</button>
+        <button type="submit">Assign shift</button>
 
     </form>
 
     <hr>
 
-    <h2>Списък със създадени смени</h2>
+    <h2>Created shifts</h2>
 
     <p th:if="${#lists.isEmpty(shifts)}">
-        Все още няма създадени смени.
+        No shifts have been created yet.
     </p>
 
     <table th:unless="${#lists.isEmpty(shifts)}">
 
         <thead>
         <tr>
-            <th>№ смяна</th>
-            <th>Сервитьори</th>
-            <th>Потребителски имена</th>
-            <th>Начало</th>
-            <th>Край</th>
-            <th>Създадена на</th>
-            <th>Действия</th>
+            <th>Shift #</th>
+            <th>Waiters</th>
+            <th>Usernames</th>
+            <th>Start</th>
+            <th>End</th>
+            <th>Created on</th>
+            <th>Actions</th>
         </tr>
         </thead>
 
@@ -131,8 +131,8 @@
                            th:value="${shift.id}">
 
                     <button type="submit"
-                            onclick="return confirm('Сигурни ли сте, че искате да изтриете тази смяна?')">
-                        Изтрий
+                            onclick="return confirm('Are you sure you want to delete this shift?')">
+                        Delete
                     </button>
 
                 </form>

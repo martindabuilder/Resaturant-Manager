@@ -1,85 +1,85 @@
 <!DOCTYPE html>
-<html lang="bg" xmlns:th="http://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Кандидатури - Restaurant Manager</title>
+    <title>Applications - Restaurant Manager</title>
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
 
 <main>
     <h1>Restaurant Manager</h1>
-    <h2>Кандидатури за работа</h2>
+    <h2>Job applications</h2>
 
     <p class="available-status" th:if="${successMessage}" th:text="${successMessage}"></p>
     <p class="unavailable-status" th:if="${errorMessage}" th:text="${errorMessage}"></p>
 
     <p>
-        Общо: <strong th:text="${report.totalApplications}"></strong> |
-        Чакащи: <strong th:text="${report.pendingApplications}"></strong> |
-        Одобрени: <strong th:text="${report.approvedApplications}"></strong> |
-        Отхвърлени: <strong th:text="${report.rejectedApplications}"></strong>
+        Total: <strong th:text="${report.totalApplications}"></strong> |
+        Pending: <strong th:text="${report.pendingApplications}"></strong> |
+        Approved: <strong th:text="${report.approvedApplications}"></strong> |
+        Rejected: <strong th:text="${report.rejectedApplications}"></strong>
     </p>
 
     <form th:action="@{/applications}" method="get" class="user-form-layout">
         <p>
-            <label for="status">Филтър по статус:</label><br>
+            <label for="status">Filter by status:</label><br>
             <select id="status" name="status">
-                <option value="">Всички</option>
-                <option value="PENDING" th:selected="${statusFilter?.name() == 'PENDING'}">Чакащи</option>
-                <option value="APPROVED" th:selected="${statusFilter?.name() == 'APPROVED'}">Одобрени</option>
-                <option value="REJECTED" th:selected="${statusFilter?.name() == 'REJECTED'}">Отхвърлени</option>
+                <option value="">All</option>
+                <option value="PENDING" th:selected="${statusFilter?.name() == 'PENDING'}">Pending</option>
+                <option value="APPROVED" th:selected="${statusFilter?.name() == 'APPROVED'}">Approved</option>
+                <option value="REJECTED" th:selected="${statusFilter?.name() == 'REJECTED'}">Rejected</option>
             </select>
         </p>
-        <button type="submit">Приложи филтъра</button>
+        <button type="submit">Apply filter</button>
     </form>
 
     <hr>
 
-    <p class="application-empty" th:if="${#lists.isEmpty(applications)}">Няма кандидатури.</p>
+    <p class="application-empty" th:if="${#lists.isEmpty(applications)}">No applications.</p>
 
     <div class="application-card" th:each="app : ${applications}">
         <h3 th:text="${app.firstName + ' ' + app.lastName}"></h3>
 
-        <p>Позиция:
-            <strong th:text="${app.desiredRole.name() == 'CHEF' ? 'Готвач' : 'Сервитьор'}"></strong>
+        <p>Position:
+            <strong th:text="${app.desiredRole.name() == 'CHEF' ? 'Chef' : 'Waiter'}"></strong>
         </p>
-        <p>Подадена на:
+        <p>Submitted on:
             <span th:text="${#temporals.format(app.submittedAt, 'dd.MM.yyyy HH:mm')}"></span>
         </p>
-        <p>Статус:
+        <p>Status:
             <span class="application-status"
                   th:classappend="${'application-' + #strings.toLowerCase(app.status.name())}"
-                  th:text="${app.status.name() == 'PENDING' ? 'Чакаща' : (app.status.name() == 'APPROVED' ? 'Одобрена' : 'Отхвърлена')}"></span>
+                  th:text="${app.status.name() == 'PENDING' ? 'Pending' : (app.status.name() == 'APPROVED' ? 'Approved' : 'Rejected')}"></span>
         </p>
         <p th:if="${app.reviewedBy != null}">
-            Разгледана от <strong th:text="${app.reviewedBy}"></strong> на
+            Reviewed by <strong th:text="${app.reviewedBy}"></strong> on
             <span th:text="${#temporals.format(app.reviewedAt, 'dd.MM.yyyy HH:mm')}"></span>
         </p>
         <p th:if="${app.rejectionReason != null}"
-           th:text="${'Причина за отказ: ' + app.rejectionReason}"></p>
+           th:text="${'Rejection reason: ' + app.rejectionReason}"></p>
 
         <th:block th:if="${app.status.name() == 'PENDING'}">
             <form class="application-card-actions" method="post"
                   th:action="@{/applications/{id}/approve(id=${app.id})}">
-                <input type="text" name="username" placeholder="Потребителско име"
+                <input type="text" name="username" placeholder="Username"
                        maxlength="50" required>
-                <input type="password" name="password" placeholder="Парола (мин. 8 символа)"
+                <input type="password" name="password" placeholder="Password (min. 8 characters)"
                        minlength="8" maxlength="100" required>
-                <button type="submit" class="application-approve">Одобри</button>
+                <button type="submit" class="application-approve">Approve</button>
             </form>
 
             <form class="application-card-actions" method="post"
                   th:action="@{/applications/{id}/reject(id=${app.id})}">
-                <input type="text" name="rejectionReason" placeholder="Причина за отказ"
+                <input type="text" name="rejectionReason" placeholder="Rejection reason"
                        maxlength="500" required>
-                <button type="submit" class="application-reject">Отхвърли</button>
+                <button type="submit" class="application-reject">Reject</button>
             </form>
         </th:block>
     </div>
 
-    <p><a th:href="@{/dashboard}">Назад към таблото</a></p>
+    <p><a th:href="@{/dashboard}">Back to dashboard</a></p>
 </main>
 
 </body>

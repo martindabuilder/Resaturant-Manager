@@ -54,7 +54,7 @@ public class DishPageController {
     @PreAuthorize("hasAnyRole('ADMIN', 'MANAGER')")
     public String createDish(@Valid @ModelAttribute DishCreateRequestDto request) {
         dishService.createDish(request.getName(), request.getDescription(), request.getWeight(), request.getPrice(), request.getCategoryId(), request.getQuantity());
-        logger.info("Създадено е ново ястие: {}", request.getName());
+        logger.info("New dish created: {}", request.getName());
 
         return "redirect:/dishes";
     }

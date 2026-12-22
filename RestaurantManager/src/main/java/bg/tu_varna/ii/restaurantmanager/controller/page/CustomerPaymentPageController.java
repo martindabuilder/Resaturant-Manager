@@ -35,7 +35,7 @@ public class CustomerPaymentPageController {
         var order = orderService.getOrderById(orderId);
 
         if (!"SERVED".equals(order.getStatus().name())) {
-            throw new BusinessRuleException("Плащането е възможно след сервиране на всички ястия.");
+            throw new BusinessRuleException("Payment is possible after all dishes have been served.");
         }
 
         var bill = billService.getOrCreateBill(orderId);
@@ -55,7 +55,7 @@ public class CustomerPaymentPageController {
         var order = orderService.getOrderById(orderId);
 
         if (!"SERVED".equals(order.getStatus().name())) {
-            throw new BusinessRuleException("Плащането е възможно след сервиране на всички ястия.");
+            throw new BusinessRuleException("Payment is possible after all dishes have been served.");
         }
 
         var bill = billService.getOrCreateBill(orderId);
@@ -74,7 +74,7 @@ public class CustomerPaymentPageController {
         Object paidOrderId = session.getAttribute("paidCustomerOrderId");
 
         if (!(paidOrderId instanceof Long id) || !id.equals(orderId)) {
-            throw new BusinessRuleException("Нямате достъп до тази информация за плащане.");
+            throw new BusinessRuleException("You do not have access to this payment information.");
         }
 
         model.addAttribute("orderId", orderId);
@@ -85,7 +85,8 @@ public class CustomerPaymentPageController {
         Object customerOrderId = session.getAttribute("customerOrderId");
 
         if (!(customerOrderId instanceof Long id) || !id.equals(orderId)) {
-            throw new BusinessRuleException("Нямате достъп до тази поръчка.");
+            throw new BusinessRuleException("You do not have access to this order.");
         }
     }
 }
+

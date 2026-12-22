@@ -1,6 +1,6 @@
 
 <!DOCTYPE html>
-<html lang="bg"
+<html lang="en"
       xmlns:th="http://www.thymeleaf.org">
 
 <head>
@@ -23,14 +23,14 @@
             <h1>AI Menu Assistant</h1>
 
             <p>
-                Интелигентен асистент за анализ и подобряване
-                на ресторантското меню.
+                Smart assistant for analysing and improving
+                the restaurant menu.
             </p>
         </div>
 
         <a class="ai-back-button"
            th:href="@{/dashboard}">
-            ← Обратно към таблото
+            ← Back to dashboard
         </a>
 
     </header>
@@ -40,11 +40,11 @@
     <!-- QUESTION FORM -->
     <section class="ai-question-section">
 
-        <h2>Задай въпрос на AI асистента</h2>
+        <h2>Ask the AI assistant</h2>
 
         <p>
-            Можеш да задаваш въпроси за менюто, да искаш
-            предложения за нови ястия или анализ на наличните.
+            You can ask questions about the menu, request
+            ideas for new dishes or an analysis of the current ones.
         </p>
 
         <form th:action="@{/ai-menu/ask}"
@@ -53,20 +53,20 @@
 
             <div class="ai-form-field">
 
-                <label for="question">Твоят въпрос:</label>
+                <label for="question">Your question:</label>
 
                 <textarea id="question"
                           name="question"
                           rows="5"
                           maxlength="2000"
-                          placeholder="Например: Analyze our current restaurant menu and suggest improvements."
+                          placeholder="For example: Analyze our current restaurant menu and suggest improvements."
                           th:text="${question}"
                           required></textarea>
 
             </div>
 
             <button type="submit" class="ai-submit-button">
-                Изпрати въпроса
+                Send question
             </button>
 
         </form>
@@ -77,7 +77,7 @@
     <section th:if="${errorMessage}"
              class="ai-error-message">
 
-        <strong>Възникна проблем</strong>
+        <strong>Something went wrong</strong>
 
         <p th:text="${errorMessage}"></p>
 
@@ -87,11 +87,11 @@
     <section th:if="${answer}"
              class="ai-answer-section">
 
-        <h2>AI отговор</h2>
+        <h2>AI answer</h2>
 
         <div class="ai-question-display">
 
-            <strong>Твоят въпрос:</strong>
+            <strong>Your question:</strong>
 
             <p th:text="${question}"></p>
 
@@ -99,7 +99,7 @@
 
         <div class="ai-answer-display">
 
-            <strong>Отговор от AI асистента:</strong>
+            <strong>Answer from the AI assistant:</strong>
 
             <p class="ai-answer-text"
                th:text="${answer}"></p>
@@ -113,9 +113,9 @@
     <!-- EXAMPLE QUESTIONS -->
     <section class="ai-examples-section">
 
-        <h2>Примерни въпроси</h2>
+        <h2>Sample questions</h2>
 
-        <p>Можеш да използваш някой от следните въпроси:</p>
+        <p>You can use one of these questions:</p>
 
         <ul>
             <li>Analyze our current restaurant menu and suggest improvements.</li>

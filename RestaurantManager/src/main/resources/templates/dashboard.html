@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="bg" xmlns:th="http://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -14,15 +14,15 @@
 
     <header class="dashboard-header">
         <h1>Restaurant Manager</h1>
-        <h2>Табло за управление</h2>
+        <h2>Dashboard</h2>
 
         <p>
-            Добре дошли,
+            Welcome,
             <strong th:text="${username}">Username</strong>!
         </p>
 
         <p>
-            Ваша роля:
+            Your role:
             <strong class="role-label" th:text="${role}">ROLE</strong>
         </p>
     </header>
@@ -31,56 +31,56 @@
 
     <section class="dashboard-section">
 
-        <h3>Управление на ресторанта</h3>
+        <h3>Restaurant management</h3>
 
         <nav class="dashboard-grid">
 
             <a class="dashboard-button"
                th:href="@{/users}"
                th:if="${role == 'ADMIN' or role == 'MANAGER'}">
-                Служители
+                Employees
             </a>
 
             <a class="dashboard-button" th:href="@{/categories}">
-                Категории
+                Categories
             </a>
 
             <a class="dashboard-button"
                th:href="@{/shifts}"
                th:if="${role == 'ADMIN' or role == 'MANAGER'}">
-                Управление на смени
+                Shift management
             </a>
 
             <a class="dashboard-button" th:href="@{/dishes}">
-                Ястия
+                Dishes
             </a>
 
             <a class="dashboard-button" th:href="@{/tables}">
-                Управление на маси
+                Table management
             </a>
 
             <a class="dashboard-button" th:href="@{/reservations}">
-                Резервации
+                Reservations
             </a>
 
             <a class="dashboard-button" th:href="@{/orders}">
-                Поръчки
+                Orders
             </a>
 
             <a class="dashboard-button" th:href="@{/discounts}">
-                Отстъпки
+                Discounts
             </a>
 
             <a class="dashboard-button"
                th:href="@{/manager/bills}"
                th:if="${role == 'ADMIN' or role == 'MANAGER'}">
-                Управление на сметки
+                Bill management
             </a>
 
             <a class="dashboard-button"
                th:href="@{/reports}"
                th:if="${role == 'ADMIN' or role == 'MANAGER'}">
-                Справки и отчети
+                Reports
             </a>
 
             <a class="dashboard-button"
@@ -91,7 +91,7 @@
 
             <a class="dashboard-button" th:href="@{/applications}"
                th:if="${role == 'ADMIN' or role == 'MANAGER'}">
-                Кандидатури
+                Applications
             </a>
 
         </nav>
@@ -102,16 +102,16 @@
 
     <section class="notifications-section">
 
-        <h3>Известия</h3>
+        <h3>Notifications</h3>
 
         <p class="notification-counter">
-            Непрочетени известия:
+            Unread notifications:
             <strong th:text="${unreadNotificationCount}">0</strong>
         </p>
 
         <p class="empty-notifications"
            th:if="${#lists.isEmpty(notifications)}">
-            Нямате известия.
+            You have no notifications.
         </p>
 
         <div th:each="notification : ${notifications}"
@@ -120,27 +120,27 @@
 
             <div class="notification-header">
                 <strong th:text="${notification.type}">
-                    Тип известие
+                    Notification type
                 </strong>
 
                 <span th:if="${notification.read}"
                       class="read-status">
-                    Прочетено
+                    Read
                 </span>
 
                 <span th:unless="${notification.read}"
                       class="unread-status">
-                    Непрочетено
+                    Unread
                 </span>
             </div>
 
             <p th:text="${notification.message}">
-                Описание на известието
+                Notification description
             </p>
 
             <p class="notification-date">
-                Дата:
-                <span th:text="${notification.createdAt}">Дата</span>
+                Date:
+                <span th:text="${notification.createdAt}">Date</span>
             </p>
 
             <form th:if="${!notification.read}"
@@ -148,7 +148,7 @@
                   method="post">
 
                 <button type="submit">
-                    Маркирай като прочетено
+                    Mark as read
                 </button>
 
             </form>
@@ -163,7 +163,7 @@
           class="logout-form">
 
         <button type="submit" class="logout-button">
-            Изход
+            Log out
         </button>
 
     </form>

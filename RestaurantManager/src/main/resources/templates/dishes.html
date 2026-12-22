@@ -1,43 +1,43 @@
 
 <!DOCTYPE html>
-<html lang="bg"
+<html lang="en"
       xmlns:th="http://www.thymeleaf.org"
       xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Управление на ястия</title>
+    <title>Dish management</title>
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 
 <body>
 <main>
 
-    <h1>Управление на ястия</h1>
+    <h1>Dish management</h1>
 
     <p>
-        <a th:href="@{/dashboard}">← Обратно към таблото</a>
+        <a th:href="@{/dashboard}">← Back to dashboard</a>
     </p>
 
     <hr>
 
     <!-- ТЪРСЕНЕ И ФИЛТРИРАНЕ -->
     <section>
-        <h2>Търсене и филтриране</h2>
+        <h2>Search and filter</h2>
 
         <form th:action="@{/dishes}" method="get" class="dish-filter-form">
 
             <div class="filter-field">
-                <label for="dishName">Име на ястие:</label>
+                <label for="dishName">Dish name:</label>
                 <input type="text" id="dishName" name="name"
-                       th:value="${name}" placeholder="Въведи име">
+                       th:value="${name}" placeholder="Enter a name">
             </div>
 
             <div class="filter-field">
-                <label for="categoryId">Категория:</label>
+                <label for="categoryId">Category:</label>
                 <select id="categoryId" name="categoryId">
-                    <option value="">Всички категории</option>
+                    <option value="">All categories</option>
                     <option th:each="category : ${categories}"
                             th:value="${category.id}"
                             th:text="${category.name}"
@@ -47,16 +47,16 @@
             </div>
 
             <div class="filter-field">
-                <label for="available">Наличност:</label>
+                <label for="available">Availability:</label>
                 <select id="available" name="available">
-                    <option value="">Всички</option>
-                    <option value="true" th:selected="${available == true}">Налично</option>
-                    <option value="false" th:selected="${available == false}">Неналично</option>
+                    <option value="">All</option>
+                    <option value="true" th:selected="${available == true}">Available</option>
+                    <option value="false" th:selected="${available == false}">Unavailable</option>
                 </select>
             </div>
 
-            <button type="submit">Търси</button>
-            <a th:href="@{/dishes}">Изчисти</a>
+            <button type="submit">Search</button>
+            <a th:href="@{/dishes}">Clear</a>
 
         </form>
     </section>
@@ -66,39 +66,39 @@
     <!-- ДОБАВЯНЕ НА ЯСТИЕ -->
     <section sec:authorize="hasAnyRole('ADMIN', 'MANAGER')">
 
-        <h2>Добавяне на ново ястие</h2>
+        <h2>Add a new dish</h2>
 
         <form th:action="@{/dishes/create}" method="post"
               class="create-dish-form">
 
             <div class="dish-form-field">
-                <label for="newDishName">Име:</label>
+                <label for="newDishName">First name:</label>
                 <input type="text" id="newDishName"
                        name="name" maxlength="100" required>
             </div>
 
             <div class="dish-form-field">
-                <label for="newDishDescription">Описание:</label>
+                <label for="newDishDescription">Description:</label>
                 <textarea id="newDishDescription"
                           name="description" maxlength="500"></textarea>
             </div>
 
             <div class="dish-form-field">
-                <label for="weight">Грамаж (г):</label>
+                <label for="weight">Weight (g):</label>
                 <input type="number" id="weight"
                        name="weight" min="1" required>
             </div>
 
             <div class="dish-form-field">
-                <label for="price">Цена (лв.):</label>
+                <label for="price">Price (BGN):</label>
                 <input type="number" id="price"
                        name="price" min="0" step="0.01" required>
             </div>
 
             <div class="dish-form-field">
-                <label for="newCategoryId">Категория:</label>
+                <label for="newCategoryId">Category:</label>
                 <select id="newCategoryId" name="categoryId" required>
-                    <option value="">Избери категория</option>
+                    <option value="">Select category</option>
                     <option th:each="category : ${categories}"
                             th:value="${category.id}"
                             th:text="${category.name}">
@@ -107,13 +107,13 @@
             </div>
 
             <div class="dish-form-field">
-                <label for="quantity">Количество:</label>
+                <label for="quantity">Quantity:</label>
                 <input type="number" id="quantity"
                        name="quantity" min="0" required>
             </div>
 
             <div class="dish-form-submit">
-                <button type="submit">Добави ястие</button>
+                <button type="submit">Add dish</button>
             </div>
 
         </form>
@@ -124,10 +124,10 @@
 
     <!-- СПИСЪК С ЯСТИЯ -->
     <section>
-        <h2>Списък с ястия</h2>
+        <h2>Dish list</h2>
 
         <p th:if="${#lists.isEmpty(dishes)}">
-            Няма намерени ястия.
+            No dishes found.
         </p>
 
         <div class="dish-table-container"
@@ -138,16 +138,16 @@
                 <thead>
                 <tr>
                     <th>ID</th>
-                    <th>Име</th>
-                    <th>Описание</th>
-                    <th>Категория</th>
-                    <th>Грамаж</th>
-                    <th>Цена</th>
-                    <th>Количество</th>
-                    <th>Наличност</th>
-                    <th>Активно</th>
-                    <th>Създадено на</th>
-                    <th>Действия</th>
+                    <th>Name</th>
+                    <th>Description</th>
+                    <th>Category</th>
+                    <th>Weight</th>
+                    <th>Price</th>
+                    <th>Quantity</th>
+                    <th>Availability</th>
+                    <th>Active</th>
+                    <th>Created on</th>
+                    <th>Actions</th>
                 </tr>
                 </thead>
 
@@ -159,18 +159,18 @@
                     <td class="dish-description"
                         th:text="${dish.description}"></td>
                     <td th:text="${dish.categoryName}"></td>
-                    <td th:text="${dish.weight} + ' г'"></td>
-                    <td th:text="${dish.price} + ' лв.'"></td>
+                    <td th:text="${dish.weight} + ' g'"></td>
+                    <td th:text="${dish.price} + ' BGN'"></td>
                     <td th:text="${dish.quantity}"></td>
 
                     <td>
                         <span th:if="${dish.available}"
-                              class="available-status">Налично</span>
+                              class="available-status">Available</span>
                         <span th:unless="${dish.available}"
-                              class="unavailable-status">Неналично</span>
+                              class="unavailable-status">Unavailable</span>
                     </td>
 
-                    <td th:text="${dish.active ? 'Да' : 'Не'}"></td>
+                    <td th:text="${dish.active ? 'Yes' : 'No'}"></td>
 
                     <td class="dish-date"
                         th:text="${dish.createdAt}"></td>
@@ -179,30 +179,30 @@
 
                         <!-- РЕДАКТИРАНЕ -->
                         <details sec:authorize="hasAnyRole('ADMIN', 'MANAGER')">
-                            <summary>Редактирай</summary>
+                            <summary>Edit</summary>
 
                             <form th:action="@{/dishes/{id}/update(id=${dish.id})}"
                                   method="post" class="dish-edit-form">
 
-                                <label>Име:</label>
+                                <label>First name:</label>
                                 <input type="text" name="name"
                                        th:value="${dish.name}" required>
 
-                                <label>Описание:</label>
+                                <label>Description:</label>
                                 <textarea name="description"
                                           th:text="${dish.description}"></textarea>
 
-                                <label>Грамаж:</label>
+                                <label>Weight:</label>
                                 <input type="number" name="weight"
                                        th:value="${dish.weight}"
                                        min="1" required>
 
-                                <label>Цена:</label>
+                                <label>Price:</label>
                                 <input type="number" name="price"
                                        th:value="${dish.price}"
                                        min="0" step="0.01" required>
 
-                                <label>Категория:</label>
+                                <label>Category:</label>
                                 <select name="categoryId" required>
                                     <option th:each="category : ${categories}"
                                             th:value="${category.id}"
@@ -211,7 +211,7 @@
                                     </option>
                                 </select>
 
-                                <button type="submit">Запази</button>
+                                <button type="submit">Save</button>
                             </form>
                         </details>
 
@@ -225,7 +225,7 @@
                                        th:value="${!dish.active}">
 
                                 <button type="submit"
-                                        th:text="${dish.active ? 'Деактивирай' : 'Активирай'}">
+                                        th:text="${dish.active ? 'Deactivate' : 'Activate'}">
                                 </button>
                             </form>
 
@@ -233,11 +233,11 @@
                             <form th:action="@{/dishes/{id}/restock(id=${dish.id})}"
                                   method="post" class="dish-restock-form">
 
-                                <label>Добави количество:</label>
+                                <label>Add quantity:</label>
                                 <input type="number" name="quantity"
                                        min="1" required>
 
-                                <button type="submit">Зареди</button>
+                                <button type="submit">Restock</button>
                             </form>
 
                         </div>
@@ -251,7 +251,7 @@
                                    th:value="${!dish.available}">
 
                             <button type="submit"
-                                    th:text="${dish.available ? 'Направи неналично' : 'Направи налично'}">
+                                    th:text="${dish.available ? 'Mark as unavailable' : 'Mark as available'}">
                             </button>
                         </form>
 

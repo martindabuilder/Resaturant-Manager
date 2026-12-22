@@ -94,7 +94,7 @@ public class NotificationService {
         }
 
         for (Reservation reservation : reservations) {
-            String message = "Предстояща резервация №" + reservation.getId() + " за маса №" + reservation.getTable().getTableNumber() + ". Начален час: " + reservation.getStartTime() + ".";
+            String message = "Upcoming reservation #" + reservation.getId() + " for table #" + reservation.getTable().getTableNumber() + ". Start time: " + reservation.getStartTime() + ".";
 
             for (User recipient : recipients) {
                 createNotification(recipient.getId(), message, NotificationType.UPCOMING_RESERVATION);

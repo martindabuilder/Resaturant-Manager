@@ -1,6 +1,6 @@
 
 <!DOCTYPE html>
-<html lang="bg" xmlns:th="http://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,7 +8,7 @@
     <meta th:if="${orderStatus != 'COMPLETED' and orderStatus != 'CANCELLED' and !allItemsServed}"
           http-equiv="refresh" content="10">
 
-    <title>Поръчка - Restaurant Manager</title>
+    <title>Order - Restaurant Manager</title>
 
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
@@ -20,21 +20,21 @@
 
     <h1>Restaurant Manager</h1>
 
-    <h2>Поръчка № <span th:text="${orderId}"></span></h2>
+    <h2>Order # <span th:text="${orderId}"></span></h2>
 
     <p class="success-intro">
-        Благодарим Ви за поръчката!
+        Thank you for your order!
     </p>
 
     <div class="reservation-details">
 
         <p>
-            Маса:
+            Table:
             <strong th:text="${tableNumber}"></strong>
         </p>
 
         <p>
-            Статус:
+            Status:
             <strong class="reservation-status"
                     th:text="${orderStatus}"></strong>
         </p>
@@ -45,11 +45,11 @@
     <div th:if="${orderStatus == 'OPEN' or orderStatus == 'IN_PROGRESS'}"
          class="status-message">
 
-        <h3>Поръчката се приготвя!</h3>
+        <h3>Your order is being prepared!</h3>
 
         <p>
-            Персоналът подготвя Вашите ястия.
-            Моля, изчакайте малко.
+            Our staff is preparing your dishes.
+            Please wait a moment.
         </p>
 
     </div>
@@ -58,10 +58,10 @@
     <div th:if="${orderStatus == 'READY' and !allItemsServed}"
          class="status-message">
 
-        <h3>Вашата поръчка е готова!</h3>
+        <h3>Your order is ready!</h3>
 
         <p>
-            Сервитьорът скоро ще Ви я сервира.
+            The waiter will serve it shortly.
         </p>
 
     </div>
@@ -70,18 +70,18 @@
     <div th:if="${allItemsServed}"
          class="status-message">
 
-        <h3>Всички ястия са сервирани!</h3>
+        <h3>All dishes have been served!</h3>
 
         <p>
-            Приятен апетит!
+            Enjoy your meal!
         </p>
 
         <p>
-            Можете да продължите към плащането.
+            You can continue to payment.
         </p>
 
         <a th:href="@{/payment(orderId=${orderId})}">
-            <button type="button">Плати</button>
+            <button type="button">Pay</button>
         </a>
 
     </div>
@@ -90,10 +90,10 @@
     <div th:if="${orderStatus == 'COMPLETED'}"
          class="status-message">
 
-        <h3>Плащането е успешно!</h3>
+        <h3>Payment successful!</h3>
 
         <p>
-            Благодарим Ви, че посетихте нашия ресторант!
+            Thank you for visiting our restaurant!
         </p>
 
     </div>
@@ -102,16 +102,16 @@
     <div th:if="${orderStatus == 'CANCELLED'}"
          class="status-message">
 
-        <h3>Поръчката е отменена.</h3>
+        <h3>The order was cancelled.</h3>
 
         <p>
-            Моля, обърнете се към персонала за повече информация.
+            Please ask our staff for more information.
         </p>
 
     </div>
 
     <p class="home-link">
-        <a th:href="@{/}">Към началната страница</a>
+        <a th:href="@{/}">To home page</a>
     </p>
 
 </main>

@@ -1,11 +1,11 @@
 
 <!DOCTYPE html>
-<html lang="bg" xmlns:th="http://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Restaurant Manager - Начало</title>
+    <title>Restaurant Manager - Home</title>
 
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
@@ -14,54 +14,54 @@
 <main class="home-container">
 
     <header class="home-header">
-        <h1>Ресторант</h1>
-        <h2>Добре дошли в нашия ресторант!</h2>
+        <h1>Restaurant</h1>
+        <h2>Welcome to our restaurant!</h2>
 
         <p>
-            Насладете се на вкусна храна и приятно преживяване.
-            Изберете какво желаете да направите.
+            Enjoy tasty food and a pleasant experience.
+            Choose what you would like to do.
         </p>
     </header>
 
     <section class="home-actions">
 
-        <h3>Какво желаете да направите?</h3>
+        <h3>What would you like to do?</h3>
 
         <div class="home-cards">
 
             <div class="home-card">
-                <h3>Направи поръчка</h3>
+                <h3>Place an order</h3>
                 <p>
-                    Изберете маса, разгледайте нашето меню
-                    и поръчайте любимите си ястия.
+                    Choose a table, browse our menu
+                    and order your favourite dishes.
                 </p>
                 <a class="home-button"
                    th:href="@{/tables-selection}">
-                    Направи поръчка
+                    Place an order
                 </a>
             </div>
 
             <div class="home-card">
-                <h3>Направи резервация</h3>
+                <h3>Make a reservation</h3>
                 <p>
-                    Запазете своята маса предварително
-                    за удобно време и приятен престой.
+                    Book your table in advance
+                    for a convenient time and a pleasant stay.
                 </p>
                 <a class="home-button"
                    th:href="@{/reservation}">
-                    Направи резервация
+                    Make a reservation
                 </a>
             </div>
 
             <div class="home-card">
-                <h3>Имаш резервация?</h3>
+                <h3>Have a reservation?</h3>
                 <p>
-                    Ако вече имате резервация и сте
-                    настанени от наш служител, продължете към менюто.
+                    If you already have a reservation and have been
+                    seated by our staff, continue to the menu.
                 </p>
                 <a class="home-button"
                    th:href="@{/reservation-access}">
-                    Настани се по резервация
+                    Continue with reservation
                 </a>
             </div>
 
@@ -70,13 +70,13 @@
 
     <footer class="home-footer">
         <p>
-            Работите в ресторанта?
-            <a th:href="@{/login}">Вход за персонала</a>
+            Do you work at the restaurant?
+            <a th:href="@{/login}">Staff login</a>
         </p>
 
         <p>
-            Искате да работите при нас?
-            <a th:href="@{/application}">Кандидатствайте тук</a>
+            Want to work with us?
+            <a th:href="@{/application}">Apply here</a>
         </p>
     </footer>
 

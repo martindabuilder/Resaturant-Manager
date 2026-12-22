@@ -1,24 +1,24 @@
 <!DOCTYPE html>
-<html lang="bg" xmlns:th="http://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Количка - Restaurant Manager</title>
+    <title>Cart - Restaurant Manager</title>
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
 
 <main>
     <h1>Restaurant Manager</h1>
-    <h2>Твоята количка</h2>
+    <h2>Your cart</h2>
 
     <p>
-        Избрана маса:
+        Selected table:
         <strong th:text="${tableId}">1</strong>
     </p>
 
     <div th:if="${#maps.isEmpty(cartItems)}">
-        <p>Количката е празна.</p>
+        <p>The cart is empty.</p>
     </div>
 
     <div th:unless="${#maps.isEmpty(cartItems)}">
@@ -26,20 +26,20 @@
         <table>
             <thead>
             <tr>
-                <th>Ястие</th>
-                <th>Цена</th>
-                <th>Количество</th>
-                <th>Общо</th>
-                <th>Действие</th>
+                <th>Dish</th>
+                <th>Price</th>
+                <th>Quantity</th>
+                <th>Total</th>
+                <th>Action</th>
             </tr>
             </thead>
 
             <tbody>
             <tr th:each="dish : ${cartDishes}">
-                <td th:text="${dish.name}">Име</td>
+                <td th:text="${dish.name}">Name</td>
 
                 <td>
-                    <span th:text="${dish.price}">10.00</span> лв.
+                    <span th:text="${dish.price}">10.00</span> BGN
                 </td>
 
                 <td th:text="${cartItems[dish.id]}">1</td>
@@ -58,7 +58,7 @@
                                name="dishId"
                                th:value="${dish.id}">
 
-                        <button type="submit">Премахни</button>
+                        <button type="submit">Remove</button>
                     </form>
                 </td>
             </tr>
@@ -66,19 +66,19 @@
         </table>
 
         <h3>
-            Обща сума:
-            <span th:text="${total}">0.00</span> лв.
+            Total amount:
+            <span th:text="${total}">0.00</span> BGN
         </h3>
         <form th:action="@{/cart/submit}" method="post">
             <input type="hidden" name="tableId" th:value="${tableId}">
-            <button type="submit">Завърши поръчката</button>
+            <button type="submit">Complete order</button>
         </form>
 
     </div>
 
     <p>
         <a th:href="@{/menu(tableId=${tableId})}">
-            Назад към менюто
+            Back to menu
         </a>
     </p>
 

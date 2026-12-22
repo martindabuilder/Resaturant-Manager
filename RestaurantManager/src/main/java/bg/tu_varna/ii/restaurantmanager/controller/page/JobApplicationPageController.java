@@ -32,7 +32,7 @@ public class JobApplicationPageController {
     public String submit(@ModelAttribute JobApplicationRequestDto request, RedirectAttributes redirectAttributes) {
         try {
             applicationService.submitApplication(request);
-            redirectAttributes.addFlashAttribute("successMessage", "Кандидатурата е изпратена успешно!");
+            redirectAttributes.addFlashAttribute("successMessage", "Your application was sent successfully!");
         } catch (ResponseStatusException e) {
             redirectAttributes.addFlashAttribute("errorMessage", e.getReason());
         }
@@ -60,11 +60,11 @@ public class JobApplicationPageController {
     public String approve(@PathVariable Long id, @ModelAttribute JobApplicationRequestDto request, Authentication authentication, RedirectAttributes redirectAttributes) {
         try {
             applicationService.approveApplication(id, request, authentication.getName());
-            redirectAttributes.addFlashAttribute("successMessage", "Кандидатурата е одобрена и служителят е създаден.");
+            redirectAttributes.addFlashAttribute("successMessage", "The application was approved and the employee was created.");
         } catch (ResponseStatusException e) {
             redirectAttributes.addFlashAttribute("errorMessage", e.getReason());
         } catch (DuplicateResourceException e) {
-            redirectAttributes.addFlashAttribute("errorMessage", "Потребителското име е заето.");
+            redirectAttributes.addFlashAttribute("errorMessage", "The username is already taken.");
         }
         return "redirect:/applications";
     }
@@ -74,7 +74,7 @@ public class JobApplicationPageController {
     public String reject(@PathVariable Long id, @ModelAttribute JobApplicationRequestDto request, Authentication authentication, RedirectAttributes redirectAttributes) {
         try {
             applicationService.rejectApplication(id, request, authentication.getName());
-            redirectAttributes.addFlashAttribute("successMessage", "Кандидатурата е отхвърлена.");
+            redirectAttributes.addFlashAttribute("successMessage", "The application was rejected.");
         } catch (ResponseStatusException e) {
             redirectAttributes.addFlashAttribute("errorMessage", e.getReason());
         }

@@ -73,7 +73,7 @@ public class ShiftPageController {
 
             redirectAttributes.addFlashAttribute(
                     "success",
-                    "Смяната беше създадена успешно."
+                    "The shift was created successfully."
             );
 
         } catch (BusinessRuleException | ResourceNotFoundException exception) {
@@ -99,7 +99,7 @@ public class ShiftPageController {
 
             redirectAttributes.addFlashAttribute(
                     "success",
-                    "Смяната беше изтрита успешно."
+                    "The shift was deleted successfully."
             );
 
         } catch (ResourceNotFoundException exception) {

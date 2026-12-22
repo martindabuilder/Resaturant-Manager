@@ -1,58 +1,58 @@
 
 <!DOCTYPE html>
-<html lang="bg" xmlns:th="http://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Плащане - Restaurant Manager</title>
+    <title>Payment - Restaurant Manager</title>
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
 <main>
-    <h1>Плащане на поръчка</h1>
+    <h1>Order payment</h1>
 
-    <p>Поръчка №:
+    <p>Order #:
         <strong th:text="${orderId}"></strong>
     </p>
 
-    <p>Първоначална сума:
-        <strong th:text="${bill.subtotalAmount} + ' лв.'"></strong>
+    <p>Original amount:
+        <strong th:text="${bill.subtotalAmount} + ' BGN'"></strong>
     </p>
 
     <p th:if="${bill.discountAmount != null and bill.discountAmount.compareTo(T(java.math.BigDecimal).ZERO) > 0}">
-        Отстъпка:
-        <strong th:text="${bill.discountAmount} + ' лв.'"></strong>
+        Discount:
+        <strong th:text="${bill.discountAmount} + ' BGN'"></strong>
     </p>
 
     <p th:if="${bill.discountName != null}">
-        Приложена отстъпка:
+        Applied discount:
         <strong th:text="${bill.discountName}"></strong>
     </p>
 
-    <p>Крайна сума за плащане:
-        <strong th:text="${bill.totalAmount} + ' лв.'"></strong>
+    <p>Total to pay:
+        <strong th:text="${bill.totalAmount} + ' BGN'"></strong>
     </p>
 
-    <h2>Изберете начин на плащане</h2>
+    <h2>Choose a payment method</h2>
 
     <form th:action="@{/payment/submit}" method="post">
         <input type="hidden" name="orderId" th:value="${orderId}">
 
         <label>
             <input type="radio" name="method" value="CASH" required>
-            В брой
+            Cash
         </label>
 
         <br><br>
 
         <label>
             <input type="radio" name="method" value="CARD" required>
-            С карта
+            Card
         </label>
 
         <br><br>
 
-        <button type="submit">Плати</button>
+        <button type="submit">Pay</button>
     </form>
 </main>
 </body>

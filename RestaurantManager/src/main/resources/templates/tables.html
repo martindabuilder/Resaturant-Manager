@@ -1,23 +1,23 @@
 
 <!DOCTYPE html>
-<html lang="bg"
+<html lang="en"
       xmlns:th="http://www.thymeleaf.org"
       xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Управление на маси - Restaurant Manager</title>
+    <title>Table management - Restaurant Manager</title>
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 
 <body>
 <main class="tables-container">
 
-    <h1>Управление на маси</h1>
+    <h1>Table management</h1>
 
     <p class="back-link">
-        <a th:href="@{/dashboard}">← Обратно към таблото</a>
+        <a th:href="@{/dashboard}">← Back to dashboard</a>
     </p>
 
     <hr>
@@ -25,15 +25,15 @@
     <!-- Филтриране -->
     <section class="tables-section">
 
-        <h2>Филтриране на масите</h2>
+        <h2>Filter tables</h2>
 
         <form th:action="@{/tables}" method="get" class="table-filter-form">
 
             <div class="filter-field">
-                <label for="status">Статус:</label>
+                <label for="status">Status:</label>
 
                 <select id="status" name="status">
-                    <option value="">Всички статуси</option>
+                    <option value="">All statuses</option>
 
                     <option th:each="tableStatus : ${statuses}"
                             th:value="${tableStatus}"
@@ -44,19 +44,19 @@
             </div>
 
             <div class="filter-field">
-                <label for="active">Активност:</label>
+                <label for="active">Activity:</label>
 
                 <select id="active" name="active">
-                    <option value="">Всички</option>
-                    <option value="true" th:selected="${active == true}">Активни</option>
-                    <option value="false" th:selected="${active == false}">Неактивни</option>
+                    <option value="">All</option>
+                    <option value="true" th:selected="${active == true}">Active</option>
+                    <option value="false" th:selected="${active == false}">Inactive</option>
                 </select>
             </div>
 
-            <button type="submit">Филтрирай</button>
+            <button type="submit">Filter</button>
 
             <a class="clear-filters" th:href="@{/tables}">
-                Изчисти филтрите
+                Clear filters
             </a>
 
         </form>
@@ -69,14 +69,14 @@
     <section class="tables-section"
              sec:authorize="hasAnyRole('ADMIN', 'MANAGER')">
 
-        <h2>Добавяне на нова маса</h2>
+        <h2>Add a new table</h2>
 
         <form th:action="@{/tables/create}"
               method="post"
               class="create-table-form">
 
             <div class="form-field">
-                <label for="tableNumber">Номер на масата:</label>
+                <label for="tableNumber">Table number:</label>
                 <input type="number"
                        id="tableNumber"
                        name="tableNumber"
@@ -85,7 +85,7 @@
             </div>
 
             <div class="form-field">
-                <label for="capacity">Капацитет (брой места):</label>
+                <label for="capacity">Capacity (seats):</label>
                 <input type="number"
                        id="capacity"
                        name="capacity"
@@ -93,7 +93,7 @@
                        required>
             </div>
 
-            <button type="submit">Добави маса</button>
+            <button type="submit">Add table</button>
 
         </form>
 
@@ -104,11 +104,11 @@
     <!-- Всички маси -->
     <section class="tables-section">
 
-        <h2>Всички маси</h2>
+        <h2>All tables</h2>
 
         <p class="empty-tables"
            th:if="${#lists.isEmpty(tables)}">
-            Няма намерени маси.
+            No tables found.
         </p>
 
         <div class="tables-table-wrapper"
@@ -119,12 +119,12 @@
                 <thead>
                 <tr>
                     <th>ID</th>
-                    <th>Номер</th>
-                    <th>Капацитет</th>
-                    <th>Статус</th>
-                    <th>Активна</th>
-                    <th>Създадена на</th>
-                    <th>Действия</th>
+                    <th>Number</th>
+                    <th>Capacity</th>
+                    <th>Status</th>
+                    <th>Active</th>
+                    <th>Created on</th>
+                    <th>Actions</th>
                 </tr>
                 </thead>
 
@@ -138,7 +138,7 @@
                         <strong th:text="${table.tableNumber}"></strong>
                     </td>
 
-                    <td th:text="${table.capacity} + ' места'"></td>
+                    <td th:text="${table.capacity} + ' seats'"></td>
 
                     <td>
                         <span class="table-status"
@@ -150,11 +150,11 @@
 
                     <td>
                         <span th:if="${table.active}" class="active-label">
-                            Да
+                            Yes
                         </span>
 
                         <span th:unless="${table.active}" class="inactive-label">
-                            Не
+                            No
                         </span>
                     </td>
 
@@ -168,14 +168,14 @@
                             <details class="edit-table-details"
                                      sec:authorize="hasAnyRole('ADMIN', 'MANAGER')">
 
-                                <summary>Редактирай</summary>
+                                <summary>Edit</summary>
 
                                 <form th:action="@{/tables/{id}/update(id=${table.id})}"
                                       method="post"
                                       class="edit-table-form">
 
                                     <div class="form-field">
-                                        <label>Номер:</label>
+                                        <label>Number:</label>
                                         <input type="number"
                                                name="tableNumber"
                                                th:value="${table.tableNumber}"
@@ -184,7 +184,7 @@
                                     </div>
 
                                     <div class="form-field">
-                                        <label>Капацитет:</label>
+                                        <label>Capacity:</label>
                                         <input type="number"
                                                name="capacity"
                                                th:value="${table.capacity}"
@@ -192,7 +192,7 @@
                                                required>
                                     </div>
 
-                                    <button type="submit">Запази промените</button>
+                                    <button type="submit">Save changes</button>
 
                                 </form>
 
@@ -204,21 +204,21 @@
                                   class="change-status-form"
                                   sec:authorize="hasAnyRole('ADMIN', 'MANAGER', 'WAITER')">
 
-                                <label>Промени статус:</label>
+                                <label>Change status:</label>
 
                                 <select name="status" required>
                                     <option value="AVAILABLE"
                                             th:selected="${table.status.name() == 'AVAILABLE'}">
-                                        Свободна
+                                        Free
                                     </option>
 
                                     <option value="OCCUPIED"
                                             th:selected="${table.status.name() == 'OCCUPIED'}">
-                                        Заета
+                                        Occupied
                                     </option>
                                 </select>
 
-                                <button type="submit">Промени</button>
+                                <button type="submit">Change</button>
 
                             </form>
 
@@ -231,7 +231,7 @@
                                       method="post">
 
                                     <button type="submit" class="deactivate-button">
-                                        Деактивирай
+                                        Deactivate
                                     </button>
 
                                 </form>
@@ -241,7 +241,7 @@
                                       method="post">
 
                                     <button type="submit" class="activate-button">
-                                        Активирай
+                                        Activate
                                     </button>
 
                                 </form>

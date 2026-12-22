@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="bg" xmlns:th="http://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Сметки - Restaurant Manager</title>
+    <title>Bills - Restaurant Manager</title>
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
 
 <main>
-    <h1>Управление на сметки</h1>
+    <h1>Bill management</h1>
 
     <p th:if="${successMessage}"
        th:text="${successMessage}"
@@ -17,53 +17,53 @@
     </p>
 
     <div th:if="${#lists.isEmpty(bills)}">
-        <p>Все още няма създадени сметки.</p>
+        <p>No bills have been created yet.</p>
     </div>
 
     <div th:each="bill : ${bills}" class="bill-card">
         <hr>
 
-        <h2>Сметка №
+        <h2>Bill #
             <span th:text="${bill.id}"></span>
         </h2>
 
-        <p>Поръчка №:
+        <p>Order #:
             <strong th:text="${bill.order.id}"></strong>
         </p>
 
-        <p>Маса:
+        <p>Table:
             <strong th:text="${bill.order.table.tableNumber}"></strong>
         </p>
 
-        <p>Първоначална сума:
-            <strong th:text="${bill.subtotalAmount} + ' лв.'"></strong>
+        <p>Original amount:
+            <strong th:text="${bill.subtotalAmount} + ' BGN'"></strong>
         </p>
 
-        <p>Отстъпка:
-            <strong th:text="${bill.discountAmount} + ' лв.'"></strong>
+        <p>Discount:
+            <strong th:text="${bill.discountAmount} + ' BGN'"></strong>
         </p>
 
-        <p>Крайна сума:
-            <strong th:text="${bill.totalAmount} + ' лв.'"></strong>
+        <p>Final amount:
+            <strong th:text="${bill.totalAmount} + ' BGN'"></strong>
         </p>
 
         <p th:if="${bill.discountName != null}">
-            Приложена отстъпка:
+            Applied discount:
             <strong th:text="${bill.discountName}"></strong>
         </p>
 
         <div th:if="${bill.discountId == null}" class="bill-discount-section">
-            <h3>Приложи отстъпка</h3>
+            <h3>Apply discount</h3>
 
             <form th:action="@{/manager/bills/{id}/discount(id=${bill.id})}"
                   method="post"
                   class="bill-discount-form">
 
                 <div class="bill-discount-field">
-                    <label for="discountId">Избери отстъпка:</label>
+                    <label for="discountId">Select discount:</label>
 
                     <select name="discountId" id="discountId" required>
-                        <option value="">-- Избери --</option>
+                        <option value="">-- Select --</option>
 
                         <option th:each="discount : ${discounts}"
                                 th:value="${discount.id}"
@@ -74,19 +74,19 @@
 
                 <button type="submit"
                         th:disabled="${#lists.isEmpty(discounts)}">
-                    Приложи отстъпката
+                    Apply the discount
                 </button>
             </form>
         </div>
 
         <p th:if="${bill.discountId != null}">
-            За тази сметка вече е приложена отстъпка.
+            A discount has already been applied to this bill.
         </p>
     </div>
 
     <hr>
 
-    <a th:href="@{/dashboard}">Обратно към таблото</a>
+    <a th:href="@{/dashboard}">Back to dashboard</a>
 </main>
 
 </body>

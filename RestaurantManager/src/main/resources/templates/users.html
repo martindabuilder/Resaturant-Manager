@@ -1,25 +1,25 @@
 
 <!DOCTYPE html>
-<html lang="bg" xmlns:th="http://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Управление на служители - Restaurant Manager</title>
+    <title>Employee management - Restaurant Manager</title>
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
 
 <main>
     <h1>Restaurant Manager</h1>
-    <h2>Управление на служители</h2>
+    <h2>Employee management</h2>
 
     <p>
-        Влязъл потребител:
+        Logged in as:
         <strong th:text="${username}"></strong>
     </p>
 
     <p>
-        Роля:
+        Role:
         <strong th:text="${currentRole}"></strong>
     </p>
 
@@ -32,38 +32,38 @@
 
     <!-- СЪЗДАВАНЕ НА СЛУЖИТЕЛ -->
     <section>
-        <h3>Добавяне на нов служител</h3>
+        <h3>Add a new employee</h3>
 
         <form th:action="@{/users/create}" method="post" class="user-form-layout">
 
             <p>
-                <label for="username">Потребителско име:</label><br>
+                <label for="username">Username:</label><br>
                 <input type="text" id="username" name="username"
                        maxlength="50" required>
             </p>
 
             <p>
-                <label for="password">Парола:</label><br>
+                <label for="password">Password:</label><br>
                 <input type="password" id="password" name="password"
                        required>
             </p>
 
             <p>
-                <label for="firstName">Име:</label><br>
+                <label for="firstName">First name:</label><br>
                 <input type="text" id="firstName" name="firstName"
                        required>
             </p>
 
             <p>
-                <label for="lastName">Фамилия:</label><br>
+                <label for="lastName">Last name:</label><br>
                 <input type="text" id="lastName" name="lastName"
                        required>
             </p>
 
             <p>
-                <label for="role">Роля:</label><br>
+                <label for="role">Role:</label><br>
                 <select id="role" name="role" required>
-                    <option value="">Избери роля</option>
+                    <option value="">Select role</option>
 
                     <option value="MANAGER"
                             th:if="${currentRole == 'ADMIN'}">
@@ -75,7 +75,7 @@
                 </select>
             </p>
 
-            <button type="submit">Създай служител</button>
+            <button type="submit">Create employee</button>
         </form>
     </section>
 
@@ -83,21 +83,21 @@
 
     <!-- ТЪРСЕНЕ И ФИЛТРИРАНЕ -->
     <section>
-        <h3>Търсене и филтриране</h3>
+        <h3>Search and filter</h3>
 
         <form th:action="@{/users}" method="get" class="user-form-layout">
 
             <p>
-                <label for="name">Търсене по име или фамилия:</label><br>
+                <label for="name">Search by first or last name:</label><br>
                 <input type="text" id="name" name="name"
-                       placeholder="Въведи име..."
+                       placeholder="Enter a name..."
                        th:value="${name}">
             </p>
 
             <p>
-                <label for="roleFilter">Филтър по роля:</label><br>
+                <label for="roleFilter">Filter by role:</label><br>
                 <select id="roleFilter" name="roleFilter">
-                    <option value="">Всички роли</option>
+                    <option value="">All roles</option>
                     <option th:each="r : ${roles}"
                             th:value="${r}"
                             th:text="${r}"
@@ -107,22 +107,22 @@
             </p>
 
             <p>
-                <label for="enabledFilter">Филтър по статус:</label><br>
+                <label for="enabledFilter">Filter by status:</label><br>
                 <select id="enabledFilter" name="enabledFilter">
-                    <option value="">Всички статуси</option>
+                    <option value="">All statuses</option>
                     <option value="true"
                             th:selected="${enabledFilter == true}">
-                        Активни
+                        Active
                     </option>
                     <option value="false"
                             th:selected="${enabledFilter == false}">
-                        Неактивни
+                        Inactive
                     </option>
                 </select>
             </p>
 
-            <button type="submit">Приложи филтрите</button>
-            <a th:href="@{/users}">Изчисти филтрите</a>
+            <button type="submit">Apply filters</button>
+            <a th:href="@{/users}">Clear filters</a>
         </form>
     </section>
 
@@ -130,28 +130,28 @@
 
     <!-- СПИСЪК СЪС СЛУЖИТЕЛИ -->
     <section>
-        <h3>Списък на служителите</h3>
+        <h3>Employee list</h3>
 
         <p>
-            Намерени служители:
+            Employees found:
             <strong th:text="${#lists.size(users)}">0</strong>
         </p>
 
         <p th:if="${#lists.isEmpty(users)}">
-            Няма служители, отговарящи на зададените критерии.
+            No employees match these criteria.
         </p>
 
         <table th:unless="${#lists.isEmpty(users)}">
             <thead>
             <tr>
                 <th>№</th>
-                <th>Потребителско име</th>
-                <th>Име</th>
-                <th>Фамилия</th>
-                <th>Роля</th>
-                <th>Статус</th>
-                <th>Дата на създаване</th>
-                <th>Действия</th>
+                <th>Username</th>
+                <th>Name</th>
+                <th>Last name</th>
+                <th>Role</th>
+                <th>Status</th>
+                <th>Created on</th>
+                <th>Actions</th>
             </tr>
             </thead>
 
@@ -166,12 +166,12 @@
                 <td>
                     <span th:if="${user.enabled}"
                           class="available-status">
-                        Активен
+                        Active
                     </span>
 
                     <span th:unless="${user.enabled}"
                           class="unavailable-status">
-                        Неактивен
+                        Inactive
                     </span>
                 </td>
 
@@ -182,7 +182,7 @@
                           th:action="@{/users/{id}/deactivate(id=${user.id})}"
                           method="post">
                         <button type="submit">
-                            Деактивирай
+                            Deactivate
                         </button>
                     </form>
 
@@ -190,12 +190,12 @@
                           th:action="@{/users/{id}/activate(id=${user.id})}"
                           method="post">
                         <button type="submit">
-                            Активирай
+                            Activate
                         </button>
                     </form>
 
                     <span th:if="${user.username == username}">
-                        Текущ потребител
+                        Current user
                     </span>
                 </td>
             </tr>
@@ -206,7 +206,7 @@
     <hr>
 
     <p>
-        <a th:href="@{/dashboard}">Назад към таблото</a>
+        <a th:href="@{/dashboard}">Back to dashboard</a>
     </p>
 
 </main>

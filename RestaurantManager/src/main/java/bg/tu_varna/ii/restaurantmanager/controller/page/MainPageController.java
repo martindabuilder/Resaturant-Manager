@@ -19,7 +19,6 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
 import java.time.LocalDateTime;
-
 @Controller
 public class MainPageController {
 
@@ -130,7 +129,7 @@ public class MainPageController {
         var table = tableService.getTableById(tableId);
 
         if (!table.isActive()) {
-            throw new BusinessRuleException("Масата не е активна.");
+            throw new BusinessRuleException("The table is not active.");
         }
 
         boolean isAvailable = table.getStatus() == TableStatus.AVAILABLE;
@@ -148,7 +147,7 @@ public class MainPageController {
         }
 
         if (!isAvailable && !hasSeatedReservation) {
-            throw new BusinessRuleException("Нямате право да поръчвате от тази маса.");
+            throw new BusinessRuleException("You are not allowed to order from this table.");
         }
 
         model.addAttribute("dishes", dishService.getAllDishes());
@@ -169,7 +168,7 @@ public class MainPageController {
 
         if (!(customerOrderId instanceof Long id) || !id.equals(orderId)) {
             throw new BusinessRuleException(
-                    "Нямате достъп до тази поръчка."
+                    "You do not have access to this order."
             );
         }
 

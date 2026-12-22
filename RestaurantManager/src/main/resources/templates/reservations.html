@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="bg"
+<html lang="en"
       xmlns:th="http://www.thymeleaf.org"
       xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Резервации - Restaurant Manager</title>
+    <title>Reservations - Restaurant Manager</title>
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 
@@ -14,24 +14,24 @@
 
 <main>
     <h1>Restaurant Manager</h1>
-    <h2>Резервации на ресторанта</h2>
+    <h2>Restaurant reservations</h2>
 
     <p th:if="${#lists.isEmpty(reservations)}">
-        В момента няма регистрирани резервации.
+        There are no reservations at the moment.
     </p>
 
     <table th:unless="${#lists.isEmpty(reservations)}">
         <thead>
         <tr>
             <th>№</th>
-            <th>Клиент</th>
-            <th>Телефон</th>
-            <th>Маса</th>
-            <th>Брой гости</th>
-            <th>Начало</th>
-            <th>Край</th>
-            <th>Статус</th>
-            <th>Действия</th>
+            <th>Customer</th>
+            <th>Phone</th>
+            <th>Table</th>
+            <th>Number of guests</th>
+            <th>Start</th>
+            <th>End</th>
+            <th>Status</th>
+            <th>Actions</th>
         </tr>
         </thead>
 
@@ -55,12 +55,12 @@
 
                     <form th:action="@{/reservations/{id}/confirm(id=${reservation.id})}"
                           method="post">
-                        <button type="submit">Потвърди</button>
+                        <button type="submit">Confirm</button>
                     </form>
 
                     <form th:action="@{/reservations/{id}/cancel(id=${reservation.id})}"
                           method="post">
-                        <button type="submit">Откажи</button>
+                        <button type="submit">Cancel</button>
                     </form>
 
                 </div>
@@ -71,7 +71,7 @@
 
                     <form th:action="@{/reservations/{id}/seat(id=${reservation.id})}"
                           method="post">
-                        <button type="submit">Клиентът пристигна</button>
+                        <button type="submit">Customer arrived</button>
                     </form>
 
                 </div>
@@ -82,18 +82,18 @@
 
                     <form th:action="@{/reservations/{id}/complete(id=${reservation.id})}"
                           method="post">
-                        <button type="submit">Приключи обслужването</button>
+                        <button type="submit">Finish service</button>
                     </form>
 
                 </div>
 
                 <!-- Final statuses -->
                 <span th:if="${reservation.status.name() == 'COMPLETED'}">
-                    Обслужването е приключило
+                    Service finished
                 </span>
 
                 <span th:if="${reservation.status.name() == 'CANCELLED'}">
-                    Резервацията е отказана
+                    Reservation cancelled
                 </span>
 
             </td>
@@ -102,7 +102,7 @@
     </table>
 
     <p>
-        <a th:href="@{/dashboard}">Назад към таблото</a>
+        <a th:href="@{/dashboard}">Back to dashboard</a>
     </p>
 
 </main>

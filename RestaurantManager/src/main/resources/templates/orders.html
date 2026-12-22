@@ -1,19 +1,19 @@
 
 <!DOCTYPE html>
-<html lang="bg" xmlns:th="http://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Поръчки - Restaurant Manager</title>
+    <title>Orders - Restaurant Manager</title>
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
 <main>
     <h1>Restaurant Manager</h1>
-    <h2>Поръчки на ресторанта</h2>
+    <h2>Restaurant orders</h2>
 
     <div th:if="${#lists.isEmpty(orders)}">
-        <p>В момента няма поръчки.</p>
+        <p>There are no orders at the moment.</p>
     </div>
 
     <div th:each="order : ${orders}">
@@ -21,7 +21,7 @@
 
 
         <h3>
-            Поръчка №
+            Order #
             <span th:text="${order.id}"></span>
         </h3>
 
@@ -32,22 +32,22 @@
             margin: 15px 0;">
 
             <p style="margin: 0;">
-                <strong>Маса:</strong>
+                <strong>Table:</strong>
                 <span th:text="${order.tableNumber}"></span>
             </p>
 
             <p style="margin: 0;">
-                <strong>Сервитьор:</strong>
+                <strong>Waiter:</strong>
                 <span th:text="${order.waiterUsername}"></span>
             </p>
 
             <p style="margin: 0;">
-                <strong>Статус:</strong>
+                <strong>Status:</strong>
                 <span th:text="${order.status}"></span>
             </p>
 
             <p style="margin: 0;">
-                <strong>Дата:</strong>
+                <strong>Date:</strong>
                 <span th:text="${order.createdAt}"></span>
             </p>
 
@@ -56,11 +56,11 @@
         <table>
             <thead>
             <tr>
-                <th>Ястие</th>
-                <th>Количество</th>
-                <th>Единична цена</th>
-                <th>Статус</th>
-                <th>Действия</th>
+                <th>Dish</th>
+                <th>Quantity</th>
+                <th>Unit price</th>
+                <th>Status</th>
+                <th>Actions</th>
             </tr>
             </thead>
 
@@ -68,7 +68,7 @@
             <tr th:each="item : ${order.items}">
                 <td th:text="${item.dishName}"></td>
                 <td th:text="${item.quantity}"></td>
-                <td th:text="${item.unitPrice} + ' лв.'"></td>
+                <td th:text="${item.unitPrice} + ' BGN'"></td>
                 <td th:text="${item.status}"></td>
 
                 <td>
@@ -79,21 +79,21 @@
                               th:action="@{/orders/items/{itemId}/status(itemId=${item.id})}"
                               method="post">
                             <input type="hidden" name="status" value="ACCEPTED">
-                            <button type="submit">Приеми</button>
+                            <button type="submit">Accept</button>
                         </form>
 
                         <form th:if="${item.status.name() == 'ACCEPTED'}"
                               th:action="@{/orders/items/{itemId}/status(itemId=${item.id})}"
                               method="post">
                             <input type="hidden" name="status" value="PREPARING">
-                            <button type="submit">Започни приготвяне</button>
+                            <button type="submit">Start preparing</button>
                         </form>
 
                         <form th:if="${item.status.name() == 'PREPARING'}"
                               th:action="@{/orders/items/{itemId}/status(itemId=${item.id})}"
                               method="post">
                             <input type="hidden" name="status" value="READY">
-                            <button type="submit">Готово</button>
+                            <button type="submit">Ready</button>
                         </form>
 
                     </div>
@@ -105,7 +105,7 @@
                               th:action="@{/orders/items/{itemId}/status(itemId=${item.id})}"
                               method="post">
                             <input type="hidden" name="status" value="SERVED">
-                            <button type="submit">Маркирай като сервирано</button>
+                            <button type="submit">Mark as served</button>
                         </form>
 
                     </div>
@@ -117,7 +117,7 @@
     </div>
 
     <p>
-        <a th:href="@{/dashboard}">Назад към таблото</a>
+        <a th:href="@{/dashboard}">Back to dashboard</a>
     </p>
 </main>
 </body>

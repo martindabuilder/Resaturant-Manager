@@ -13,7 +13,7 @@ public class OpenApiConfig {
         return new OpenAPI()
                 .info(new Info()
                         .title("Restaurant Manager API")
-                        .description("REST API за управление на ресторант, " + "потребители, резервации, маси, " + "поръчки и меню.")
+                        .description("REST API for restaurant management: " + "users, reservations, tables, " + "orders and menu.")
                         .version("1.0.0")
                 );
     }

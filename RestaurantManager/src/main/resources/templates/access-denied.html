@@ -1,25 +1,25 @@
 <!DOCTYPE html>
-<html lang="bg" xmlns:th="http://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Достъпът е отказан</title>
+    <title>Access denied</title>
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
 <main>
-    <h1>403 - Достъпът е отказан</h1>
+    <h1>403 - Access denied</h1>
 
-    <h2>Нямате необходимите права!</h2>
+    <h2>You do not have the required permissions!</h2>
 
     <p>
-        Нямате разрешение да отворите тази страница.
-        Моля, обърнете се към администратор, ако смятате,
-        че това е грешка.
+        You are not allowed to open this page.
+        Please contact an administrator if you think
+        this is a mistake.
     </p>
 
     <a th:href="@{/dashboard}">
-        <button type="button">Обратно към таблото</button>
+        <button type="button">Back to dashboard</button>
     </a>
 </main>
 </body>

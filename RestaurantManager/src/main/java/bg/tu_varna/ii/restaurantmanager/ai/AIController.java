@@ -31,7 +31,7 @@ public class AIController {
             Model model) {
 
         if (question == null || question.isBlank()) {
-            model.addAttribute("errorMessage", "Моля, въведете въпрос.");
+            model.addAttribute("errorMessage", "Please enter a question.");
             return "ai-menu";
         }
 
@@ -42,9 +42,10 @@ public class AIController {
             model.addAttribute("answer", answer);
 
         } catch (Exception e) {
-            model.addAttribute("errorMessage", "Възникна грешка при комуникацията с AI асистента. Моля, опитайте отново.");
+            model.addAttribute("errorMessage", "Could not communicate with the AI assistant. Please try again.");
         }
 
         return "ai-menu";
     }
 }
+

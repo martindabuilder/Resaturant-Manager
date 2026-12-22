@@ -34,11 +34,15 @@ public class JobApplicationService {
             JobApplicationRequestDto request) {
 
         if (request.getFirstName() == null || request.getFirstName().isBlank()) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Името е задължително.");
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "First name is required.");
         }
 
         if (request.getLastName() == null || request.getLastName().isBlank()) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Фамилията е задължителна.");
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Last name is required.");
+        }
+
+        if (request.getDesiredRole() != Role.WAITER && request.getDesiredRole() != Role.CHEF) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Select a position: chef or waiter.");
         }
 
         JobApplication application = new JobApplication(
@@ -55,7 +59,7 @@ public class JobApplicationService {
     }
 
     public JobApplication getApplicationById(Long id) {
-        return applicationRepository.findById(id).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Кандидатурата не е намерена."));
+        return applicationRepository.findById(id).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Application not found."));
     }
 
     public List<JobApplication> getApplicationsByStatus(
@@ -72,14 +76,14 @@ public class JobApplicationService {
         checkPending(application);
 
         if (request.getUsername() == null || request.getUsername().isBlank()) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Username е задължително.");
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Username is required.");
         }
 
         if (request.getPassword() == null || request.getPassword().length() < 8) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Паролата трябва да съдържа поне 8 символа.");
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "The password must be at least 8 characters.");
         }
 
-        User manager = userRepository.findByUsername(managerUsername).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Мениджърът не е намерен."));
+        User manager = userRepository.findByUsername(managerUsername).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Manager not found."));
 
         try {
             userService.createUser(
@@ -87,7 +91,7 @@ public class JobApplicationService {
                     request.getPassword(),
                     application.getFirstName(),
                     application.getLastName(),
-                    Role.CHEF
+                    application.getDesiredRole()
             );
         } catch (IllegalAccessException e) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, e.getMessage());
@@ -108,10 +112,10 @@ public class JobApplicationService {
         checkPending(application);
 
         if (request.getRejectionReason() == null || request.getRejectionReason().isBlank()) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Причината за отказ е задължителна.");
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "A rejection reason is required.");
         }
 
-        User manager = userRepository.findByUsername(managerUsername).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Мениджърът не е намерен."));
+        User manager = userRepository.findByUsername(managerUsername).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Manager not found."));
 
         application.setStatus(ApplicationStatus.REJECTED);
         application.setRejectionReason(request.getRejectionReason().trim());
@@ -123,7 +127,7 @@ public class JobApplicationService {
 
     private void checkPending(JobApplication application) {
         if (application.getStatus() != ApplicationStatus.PENDING) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Кандидатурата вече е обработена.");
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "The application has already been processed.");
         }
     }
 

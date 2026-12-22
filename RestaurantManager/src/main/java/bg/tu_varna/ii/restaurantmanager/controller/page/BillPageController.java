@@ -37,7 +37,7 @@ public class BillPageController {
 
         billService.applyDiscount(billId, discountId);
 
-        redirectAttributes.addFlashAttribute("successMessage", "Отстъпката беше приложена успешно.");
+        redirectAttributes.addFlashAttribute("successMessage", "The discount was applied successfully.");
 
         return "redirect:/manager/bills";
     }

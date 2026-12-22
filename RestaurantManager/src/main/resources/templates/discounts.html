@@ -1,45 +1,45 @@
 
 <!DOCTYPE html>
-<html lang="bg" xmlns:th="http://www.thymeleaf.org"
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
       xmlns:sec="http://www.thymeleaf.org/extras/spring-security6">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Управление на отстъпки</title>
+    <title>Discount management</title>
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 
 <body>
 
 <main>
-    <h1>Управление на отстъпки</h1>
+    <h1>Discount management</h1>
 
     <p>
-        <a th:href="@{/dashboard}">Обратно към таблото</a>
+        <a th:href="@{/dashboard}">Back to dashboard</a>
     </p>
 
     <hr>
 
     <!-- ФИЛТРИРАНЕ -->
-    <h2>Филтриране на отстъпки</h2>
+    <h2>Filter discounts</h2>
 
     <form th:action="@{/discounts}" method="get" class="discount-filter-form">
 
         <div class="discount-field">
-            <label for="active">Статус:</label>
+            <label for="active">Status:</label>
             <select id="active" name="active">
-                <option value="">Всички</option>
+                <option value="">All</option>
                 <option value="true" th:selected="${active == true}">
-                    Активни
+                    Active
                 </option>
                 <option value="false" th:selected="${active == false}">
-                    Неактивни
+                    Inactive
                 </option>
             </select>
         </div>
 
-        <button type="submit">Филтрирай</button>
+        <button type="submit">Filter</button>
     </form>
 
     <hr>
@@ -47,27 +47,27 @@
     <!-- СЪЗДАВАНЕ НА ОТСТЪПКА -->
     <section sec:authorize="hasAnyRole('ADMIN', 'MANAGER')">
 
-        <h2>Създаване на нова отстъпка</h2>
+        <h2>Create a new discount</h2>
 
         <form th:action="@{/discounts/create}" method="post"
               class="discount-form">
 
             <div class="discount-field">
-                <label for="name">Име:</label>
+                <label for="name">First name:</label>
                 <input type="text" id="name" name="name"
                        maxlength="100" required>
             </div>
 
             <div class="discount-field">
-                <label for="description">Описание:</label>
+                <label for="description">Description:</label>
                 <textarea id="description" name="description"
                           rows="3"></textarea>
             </div>
 
             <div class="discount-field">
-                <label for="type">Тип:</label>
+                <label for="type">Type:</label>
                 <select id="type" name="type" required>
-                    <option value="">Избери тип</option>
+                    <option value="">Select type</option>
                     <option th:each="discountType : ${discountTypes}"
                             th:value="${discountType}"
                             th:text="${discountType}">
@@ -76,25 +76,25 @@
             </div>
 
             <div class="discount-field">
-                <label for="value">Стойност:</label>
+                <label for="value">Value:</label>
                 <input type="number" id="value" name="value"
                        min="0.01" step="0.01" required>
             </div>
 
             <div class="discount-field">
-                <label for="startDate">Начална дата:</label>
+                <label for="startDate">Start date:</label>
                 <input type="datetime-local" id="startDate"
                        name="startDate" required>
             </div>
 
             <div class="discount-field">
-                <label for="endDate">Крайна дата:</label>
+                <label for="endDate">End date:</label>
                 <input type="datetime-local" id="endDate"
                        name="endDate" required>
             </div>
 
             <div class="discount-submit">
-                <button type="submit">Създай отстъпка</button>
+                <button type="submit">Create discount</button>
             </div>
 
         </form>
@@ -103,10 +103,10 @@
     <hr>
 
     <!-- СПИСЪК С ОТСТЪПКИ -->
-    <h2>Списък с отстъпки</h2>
+    <h2>Discount list</h2>
 
     <p th:if="${#lists.isEmpty(discounts)}">
-        Няма намерени отстъпки.
+        No discounts found.
     </p>
 
     <div class="discount-table-container"
@@ -117,15 +117,15 @@
             <thead>
             <tr>
                 <th>ID</th>
-                <th>Име</th>
-                <th>Описание</th>
-                <th>Тип</th>
-                <th>Стойност</th>
-                <th>Начало</th>
-                <th>Край</th>
-                <th>Статус</th>
+                <th>Name</th>
+                <th>Description</th>
+                <th>Type</th>
+                <th>Value</th>
+                <th>Start</th>
+                <th>End</th>
+                <th>Status</th>
                 <th sec:authorize="hasAnyRole('ADMIN', 'MANAGER')">
-                    Действия
+                    Actions
                 </th>
             </tr>
             </thead>
@@ -144,9 +144,9 @@
 
                 <td>
                     <span th:if="${discount.active}"
-                          class="available-status">Активна</span>
+                          class="available-status">Active</span>
                     <span th:unless="${discount.active}"
-                          class="unavailable-status">Неактивна</span>
+                          class="unavailable-status">Inactive</span>
                 </td>
 
                 <td sec:authorize="hasAnyRole('ADMIN', 'MANAGER')"
@@ -154,26 +154,26 @@
 
                     <!-- РЕДАКТИРАНЕ -->
                     <details>
-                        <summary>Редактирай</summary>
+                        <summary>Edit</summary>
 
                         <form th:action="@{/discounts/{id}/update(id=${discount.id})}"
                               method="post" class="discount-edit-form">
 
                             <div class="discount-field">
-                                <label>Име:</label>
+                                <label>First name:</label>
                                 <input type="text" name="name"
                                        th:value="${discount.name}" required>
                             </div>
 
                             <div class="discount-field">
-                                <label>Описание:</label>
+                                <label>Description:</label>
                                 <textarea name="description"
                                           rows="3"
                                           th:text="${discount.description}"></textarea>
                             </div>
 
                             <div class="discount-field">
-                                <label>Тип:</label>
+                                <label>Type:</label>
                                 <select name="type" required>
                                     <option th:each="discountType : ${discountTypes}"
                                             th:value="${discountType}"
@@ -184,28 +184,28 @@
                             </div>
 
                             <div class="discount-field">
-                                <label>Стойност:</label>
+                                <label>Value:</label>
                                 <input type="number" name="value"
                                        min="0.01" step="0.01"
                                        th:value="${discount.value}" required>
                             </div>
 
                             <div class="discount-field">
-                                <label>Начална дата:</label>
+                                <label>Start date:</label>
                                 <input type="datetime-local" name="startDate"
                                        th:value="${#temporals.format(discount.startDate, 'yyyy-MM-dd''T''HH:mm')}"
                                        required>
                             </div>
 
                             <div class="discount-field">
-                                <label>Крайна дата:</label>
+                                <label>End date:</label>
                                 <input type="datetime-local" name="endDate"
                                        th:value="${#temporals.format(discount.endDate, 'yyyy-MM-dd''T''HH:mm')}"
                                        required>
                             </div>
 
                             <div class="discount-submit">
-                                <button type="submit">Запази промените</button>
+                                <button type="submit">Save changes</button>
                             </div>
 
                         </form>
@@ -214,13 +214,13 @@
                     <form th:if="${discount.active}"
                           th:action="@{/discounts/{id}/deactivate(id=${discount.id})}"
                           method="post">
-                        <button type="submit">Деактивирай</button>
+                        <button type="submit">Deactivate</button>
                     </form>
 
                     <form th:unless="${discount.active}"
                           th:action="@{/discounts/{id}/activate(id=${discount.id})}"
                           method="post">
-                        <button type="submit">Активирай</button>
+                        <button type="submit">Activate</button>
                     </form>
 
                 </td>

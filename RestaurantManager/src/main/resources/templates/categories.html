@@ -1,67 +1,67 @@
 
 <!DOCTYPE html>
-<html lang="bg"
+<html lang="en"
       xmlns:th="http://www.thymeleaf.org"
       xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Управление на категории</title>
+    <title>Category management</title>
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 
 <body>
 <main>
 
-    <h1>Управление на категории</h1>
+    <h1>Category management</h1>
 
     <p>
-        <a th:href="@{/dashboard}">Обратно към таблото</a>
+        <a th:href="@{/dashboard}">Back to dashboard</a>
     </p>
 
     <hr>
 
     <!-- ТЪРСЕНЕ И ФИЛТРИРАНЕ -->
     <section>
-        <h2>Търсене на категории</h2>
+        <h2>Search categories</h2>
 
         <form th:action="@{/categories}"
               method="get"
               class="category-filter-form">
 
             <div class="category-form-field">
-                <label for="name">Име на категория:</label>
+                <label for="name">Category name:</label>
                 <input type="text"
                        id="name"
                        name="name"
                        th:value="${name}"
-                       placeholder="Въведете име">
+                       placeholder="Enter a name">
             </div>
 
             <div sec:authorize="hasAnyRole('ADMIN', 'MANAGER')"
                  class="category-form-field">
 
-                <label for="activeFilter">Статус:</label>
+                <label for="activeFilter">Status:</label>
 
                 <select id="activeFilter" name="activeFilter">
-                    <option value="">Всички</option>
+                    <option value="">All</option>
 
                     <option value="true"
                             th:selected="${activeFilter != null and activeFilter == true}">
-                        Активни
+                        Active
                     </option>
 
                     <option value="false"
                             th:selected="${activeFilter != null and activeFilter == false}">
-                        Неактивни
+                        Inactive
                     </option>
                 </select>
             </div>
 
-            <button type="submit">Търси</button>
+            <button type="submit">Search</button>
 
-            <a th:href="@{/categories}">Изчисти филтрите</a>
+            <a th:href="@{/categories}">Clear filters</a>
 
         </form>
     </section>
@@ -71,14 +71,14 @@
     <!-- ДОБАВЯНЕ НА КАТЕГОРИЯ -->
     <section sec:authorize="hasAnyRole('ADMIN', 'MANAGER')">
 
-        <h2>Добавяне на нова категория</h2>
+        <h2>Add a new category</h2>
 
         <form th:action="@{/categories/create}"
               method="post"
               class="category-edit-form">
 
             <div class="category-form-field">
-                <label for="categoryName">Име:</label>
+                <label for="categoryName">First name:</label>
 
                 <input type="text"
                        id="categoryName"
@@ -88,7 +88,7 @@
             </div>
 
             <div class="category-form-field">
-                <label for="categoryDescription">Описание:</label>
+                <label for="categoryDescription">Description:</label>
 
                 <textarea id="categoryDescription"
                           name="description"
@@ -96,7 +96,7 @@
                           rows="3"></textarea>
             </div>
 
-            <button type="submit">Добави категория</button>
+            <button type="submit">Add category</button>
 
         </form>
 
@@ -107,10 +107,10 @@
     <!-- СПИСЪК С КАТЕГОРИИ -->
     <section>
 
-        <h2>Списък с категории</h2>
+        <h2>Category list</h2>
 
         <p th:if="${#lists.isEmpty(categories)}">
-            Няма намерени категории.
+            No categories found.
         </p>
 
         <div th:each="category : ${categories}">
@@ -118,48 +118,48 @@
             <div class="category-card">
 
                 <h3 th:text="${category.name}">
-                    Име на категория
+                    Category name
                 </h3>
 
                 <p>
-                    <strong>Описание:</strong>
+                    <strong>Description:</strong>
                     <span th:text="${category.description}">
-                        Описание
+                        Description
                     </span>
                 </p>
 
                 <p>
-                    <strong>Статус:</strong>
+                    <strong>Status:</strong>
 
                     <span th:if="${category.active}"
                           class="available-status">
-                        Активна
+                        Active
                     </span>
 
                     <span th:unless="${category.active}"
                           class="unavailable-status">
-                        Неактивна
+                        Inactive
                     </span>
                 </p>
 
                 <p>
-                    <strong>Дата на създаване:</strong>
+                    <strong>Created on:</strong>
                     <span th:text="${category.createdAt}">
-                        Дата
+                        Date
                     </span>
                 </p>
 
                 <!-- РЕДАКТИРАНЕ -->
                 <div sec:authorize="hasAnyRole('ADMIN', 'MANAGER')">
 
-                    <h4>Редактиране на категорията</h4>
+                    <h4>Edit category</h4>
 
                     <form th:action="@{/categories/{id}/update(id=${category.id})}"
                           method="post"
                           class="category-edit-form">
 
                         <div class="category-form-field">
-                            <label>Име:</label>
+                            <label>First name:</label>
 
                             <input type="text"
                                    name="name"
@@ -169,7 +169,7 @@
                         </div>
 
                         <div class="category-form-field">
-                            <label>Описание:</label>
+                            <label>Description:</label>
 
                             <textarea name="description"
                                       maxlength="500"
@@ -177,7 +177,7 @@
                                       th:text="${category.description}"></textarea>
                         </div>
 
-                        <button type="submit">Запази промените</button>
+                        <button type="submit">Save changes</button>
 
                     </form>
 
@@ -186,7 +186,7 @@
                           th:action="@{/categories/{id}/activate(id=${category.id})}"
                           method="post">
 
-                        <button type="submit">Активирай</button>
+                        <button type="submit">Activate</button>
 
                     </form>
 
@@ -195,7 +195,7 @@
                           th:action="@{/categories/{id}/deactivate(id=${category.id})}"
                           method="post">
 
-                        <button type="submit">Деактивирай</button>
+                        <button type="submit">Deactivate</button>
 
                     </form>
 
@@ -210,7 +210,7 @@
     </section>
 
     <p>
-        <a th:href="@{/dashboard}">Назад към таблото</a>
+        <a th:href="@{/dashboard}">Back to dashboard</a>
     </p>
 
 </main>

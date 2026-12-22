@@ -47,7 +47,7 @@ public class ReportPageController {
 
         if (startDate.isAfter(endDate)) {
             model.addAttribute("error",
-                    "Началната дата не може да бъде след крайната дата.");
+                    "The start date cannot be after the end date.");
             return "reports";
         }
 
@@ -81,3 +81,4 @@ public class ReportPageController {
         return "reports";
     }
 }
+

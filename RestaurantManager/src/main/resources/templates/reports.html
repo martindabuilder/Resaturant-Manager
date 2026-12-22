@@ -1,43 +1,43 @@
 
 <!DOCTYPE html>
-<html lang="bg"
+<html lang="en"
       xmlns:th="http://www.thymeleaf.org">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Справки и отчети</title>
+    <title>Reports</title>
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 
 <body>
 <main>
 
-    <h1>Справки и отчети</h1>
+    <h1>Reports</h1>
 
     <p>
-        <a th:href="@{/dashboard}">← Обратно към таблото</a>
+        <a th:href="@{/dashboard}">← Back to dashboard</a>
     </p>
 
     <hr>
 
-    <h2>Избор на период</h2>
+    <h2>Select period</h2>
 
     <form th:action="@{/reports}" method="get" class="report-period-form">
 
         <div class="report-date-field">
-            <label for="startDate">Начална дата:</label>
+            <label for="startDate">Start date:</label>
             <input type="date" id="startDate" name="startDate"
                    th:value="${startDate}" required>
         </div>
 
         <div class="report-date-field">
-            <label for="endDate">Крайна дата:</label>
+            <label for="endDate">End date:</label>
             <input type="date" id="endDate" name="endDate"
                    th:value="${endDate}" required>
         </div>
 
-        <button type="submit">Генерирай отчети</button>
+        <button type="submit">Generate reports</button>
 
     </form>
 
@@ -47,20 +47,20 @@
 
         <hr>
 
-        <h2>1. Текущи поръчки</h2>
+        <h2>1. Current orders</h2>
 
         <p th:if="${#lists.isEmpty(currentOrders)}">
-            Няма текущи поръчки за избрания период.
+            No current orders for the selected period.
         </p>
 
         <table th:unless="${#lists.isEmpty(currentOrders)}">
             <thead>
             <tr>
-                <th>№ поръчка</th>
-                <th>Маса</th>
-                <th>Сервитьор</th>
-                <th>Статус</th>
-                <th>Дата</th>
+                <th>Order #</th>
+                <th>Table</th>
+                <th>Waiter</th>
+                <th>Status</th>
+                <th>Date</th>
             </tr>
             </thead>
             <tbody>
@@ -76,18 +76,18 @@
 
         <hr>
 
-        <h2>2. Заетост на масите</h2>
+        <h2>2. Table occupancy</h2>
 
         <p th:if="${#lists.isEmpty(tableOccupancy)}">
-            Няма активни маси.
+            No active tables.
         </p>
 
         <table th:unless="${#lists.isEmpty(tableOccupancy)}">
             <thead>
             <tr>
-                <th>№ маса</th>
-                <th>Капацитет</th>
-                <th>Статус</th>
+                <th>Table #</th>
+                <th>Capacity</th>
+                <th>Status</th>
             </tr>
             </thead>
             <tbody>
@@ -101,69 +101,69 @@
 
         <hr>
 
-        <h2>3. Продажби по ястия</h2>
+        <h2>3. Sales by dish</h2>
 
         <p th:if="${#lists.isEmpty(salesByDish)}">
-            Няма продажби за избрания период.
+            No sales for the selected period.
         </p>
 
         <table th:unless="${#lists.isEmpty(salesByDish)}">
             <thead>
             <tr>
-                <th>Ястие</th>
-                <th>Продадено количество</th>
-                <th>Общ приход</th>
+                <th>Dish</th>
+                <th>Quantity sold</th>
+                <th>Total revenue</th>
             </tr>
             </thead>
             <tbody>
             <tr th:each="sale : ${salesByDish}">
                 <td th:text="${sale.dishName}"></td>
                 <td th:text="${sale.totalQuantity}"></td>
-                <td th:text="${sale.totalRevenue + ' лв.'}"></td>
+                <td th:text="${sale.totalRevenue + ' BGN'}"></td>
             </tr>
             </tbody>
         </table>
 
         <hr>
 
-        <h2>4. Продажби по категории</h2>
+        <h2>4. Sales by category</h2>
 
         <p th:if="${#lists.isEmpty(salesByCategory)}">
-            Няма продажби по категории за избрания период.
+            No category sales for the selected period.
         </p>
 
         <table th:unless="${#lists.isEmpty(salesByCategory)}">
             <thead>
             <tr>
-                <th>Категория</th>
-                <th>Продадено количество</th>
-                <th>Общ приход</th>
+                <th>Category</th>
+                <th>Quantity sold</th>
+                <th>Total revenue</th>
             </tr>
             </thead>
             <tbody>
             <tr th:each="sale : ${salesByCategory}">
                 <td th:text="${sale.categoryName}"></td>
                 <td th:text="${sale.totalQuantity}"></td>
-                <td th:text="${sale.totalRevenue + ' лв.'}"></td>
+                <td th:text="${sale.totalRevenue + ' BGN'}"></td>
             </tr>
             </tbody>
         </table>
 
         <hr>
 
-        <h2>5. Продажби по сервитьори</h2>
+        <h2>5. Sales by waiter</h2>
 
         <p th:if="${#lists.isEmpty(salesByWaiter)}">
-            Няма продажби по сервитьори за избрания период.
+            No waiter sales for the selected period.
         </p>
 
         <table th:unless="${#lists.isEmpty(salesByWaiter)}">
             <thead>
             <tr>
-                <th>Сервитьор</th>
-                <th>Брой поръчки</th>
-                <th>Продадено количество</th>
-                <th>Общ приход</th>
+                <th>Waiter</th>
+                <th>Number of orders</th>
+                <th>Quantity sold</th>
+                <th>Total revenue</th>
             </tr>
             </thead>
             <tbody>
@@ -171,53 +171,53 @@
                 <td th:text="${sale.waiterName}"></td>
                 <td th:text="${sale.totalOrders}"></td>
                 <td th:text="${sale.totalQuantity}"></td>
-                <td th:text="${sale.totalRevenue + ' лв.'}"></td>
+                <td th:text="${sale.totalRevenue + ' BGN'}"></td>
             </tr>
             </tbody>
         </table>
 
         <hr>
 
-        <h2>6. Приходи по методи на плащане</h2>
+        <h2>6. Revenue by payment method</h2>
 
         <p th:if="${#lists.isEmpty(revenueByPaymentMethod)}">
-            Няма плащания за избрания период.
+            No payments for the selected period.
         </p>
 
         <table th:unless="${#lists.isEmpty(revenueByPaymentMethod)}">
             <thead>
             <tr>
-                <th>Метод на плащане</th>
-                <th>Брой плащания</th>
-                <th>Общ приход</th>
+                <th>Payment method</th>
+                <th>Number of payments</th>
+                <th>Total revenue</th>
             </tr>
             </thead>
             <tbody>
             <tr th:each="payment : ${revenueByPaymentMethod}">
                 <td th:text="${payment.paymentMethod}"></td>
                 <td th:text="${payment.totalPayments}"></td>
-                <td th:text="${payment.totalRevenue + ' лв.'}"></td>
+                <td th:text="${payment.totalRevenue + ' BGN'}"></td>
             </tr>
             </tbody>
         </table>
 
         <hr>
 
-        <h2>7. Приходи по смени</h2>
+        <h2>7. Revenue by shift</h2>
 
         <p th:if="${#lists.isEmpty(revenueByShift)}">
-            Няма приходи по смени за избрания период.
+            No shift revenue for the selected period.
         </p>
 
         <table th:unless="${#lists.isEmpty(revenueByShift)}">
             <thead>
             <tr>
-                <th>Смяна №</th>
-                <th>Сервитьор</th>
-                <th>Начало</th>
-                <th>Край</th>
-                <th>Брой поръчки</th>
-                <th>Общ приход</th>
+                <th>Shift #</th>
+                <th>Waiter</th>
+                <th>Start</th>
+                <th>End</th>
+                <th>Number of orders</th>
+                <th>Total revenue</th>
             </tr>
             </thead>
             <tbody>
@@ -227,32 +227,32 @@
                 <td th:text="${shift.startTime}"></td>
                 <td th:text="${shift.endTime}"></td>
                 <td th:text="${shift.totalOrders}"></td>
-                <td th:text="${shift.totalRevenue + ' лв.'}"></td>
+                <td th:text="${shift.totalRevenue + ' BGN'}"></td>
             </tr>
             </tbody>
         </table>
 
         <hr>
 
-        <h2>8. Приложени отстъпки</h2>
+        <h2>8. Applied discounts</h2>
 
         <p th:if="${#lists.isEmpty(appliedDiscounts)}">
-            Няма приложени отстъпки за избрания период.
+            No discounts applied in the selected period.
         </p>
 
         <table th:unless="${#lists.isEmpty(appliedDiscounts)}">
             <thead>
             <tr>
-                <th>Отстъпка</th>
-                <th>Брой приложения</th>
-                <th>Обща сума на отстъпките</th>
+                <th>Discount</th>
+                <th>Times applied</th>
+                <th>Total discount amount</th>
             </tr>
             </thead>
             <tbody>
             <tr th:each="discount : ${appliedDiscounts}">
                 <td th:text="${discount.discountName}"></td>
                 <td th:text="${discount.totalApplications}"></td>
-                <td th:text="${discount.totalDiscountAmount + ' лв.'}"></td>
+                <td th:text="${discount.totalDiscountAmount + ' BGN'}"></td>
             </tr>
             </tbody>
         </table>

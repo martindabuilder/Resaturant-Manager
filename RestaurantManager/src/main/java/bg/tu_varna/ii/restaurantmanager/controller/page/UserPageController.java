@@ -58,7 +58,7 @@ public class UserPageController {
 
         userService.createUser(request.getUsername(), request.getPassword(), request.getFirstName(), request.getLastName(), request.getRole());
 
-        redirectAttributes.addFlashAttribute("successMessage", "Служителят беше създаден успешно.");
+        redirectAttributes.addFlashAttribute("successMessage", "The employee was created successfully.");
 
         return "redirect:/users";
     }
@@ -67,7 +67,7 @@ public class UserPageController {
     public String deactivateUser(@PathVariable Long id, RedirectAttributes redirectAttributes) {
         userService.deactivateUser(id);
 
-        redirectAttributes.addFlashAttribute("successMessage", "Служителят беше деактивиран.");
+        redirectAttributes.addFlashAttribute("successMessage", "The employee was deactivated.");
 
         return "redirect:/users";
     }
@@ -77,7 +77,7 @@ public class UserPageController {
 
         userService.activateUser(id);
 
-        redirectAttributes.addFlashAttribute("successMessage", "Служителят беше активиран.");
+        redirectAttributes.addFlashAttribute("successMessage", "The employee was activated.");
 
         return "redirect:/users";
     }
