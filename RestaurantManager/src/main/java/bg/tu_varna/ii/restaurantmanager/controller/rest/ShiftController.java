@@ -5,12 +5,15 @@ import bg.tu_varna.ii.restaurantmanager.model.dto.response.ShiftResponseDto;
 import bg.tu_varna.ii.restaurantmanager.model.entity.Shift;
 import bg.tu_varna.ii.restaurantmanager.model.entity.User;
 import bg.tu_varna.ii.restaurantmanager.service.ShiftService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+@Tag(name = " shift")
 @RestController
 @RequestMapping("/restaurant/shifts")
 public class ShiftController {
@@ -46,6 +49,7 @@ public class ShiftController {
         );
     }
 
+    @Operation(summary = "Create shift", description = "Roles: ADMIN, MANAGER")
     @PostMapping
     @PreAuthorize("hasAnyRole('ADMIN', 'MANAGER')")
     public ShiftResponseDto createShift(@Valid @RequestBody ShiftRequestDto request) {
@@ -59,6 +63,7 @@ public class ShiftController {
         return convertToDto(shift);
     }
 
+    @Operation(summary = "Get all shifts", description = "Roles: ADMIN, MANAGER, WAITER")
     @GetMapping
     @PreAuthorize("hasAnyRole('ADMIN', 'MANAGER', 'WAITER')")
     public List<ShiftResponseDto> getAllShifts() {
@@ -68,6 +73,7 @@ public class ShiftController {
                 .toList();
     }
 
+    @Operation(summary = "Get all shifts by waiter", description = "Roles: ADMIN, MANAGER, WAITER")
     @GetMapping("/waiter/{waiterId}")
     @PreAuthorize("hasAnyRole('ADMIN', 'MANAGER', 'WAITER')")
     public List<ShiftResponseDto> getAllShiftsByWaiter(
@@ -79,6 +85,7 @@ public class ShiftController {
                 .toList();
     }
 
+    @Operation(summary = "Delete shift", description = "Roles: ADMIN, MANAGER")
     @DeleteMapping("/{shiftId}")
     @PreAuthorize("hasAnyRole('ADMIN', 'MANAGER')")
     public void deleteShift(@PathVariable Long shiftId) {

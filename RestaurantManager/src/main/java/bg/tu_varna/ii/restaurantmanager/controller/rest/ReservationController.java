@@ -4,6 +4,9 @@ import bg.tu_varna.ii.restaurantmanager.model.dto.response.ReservationResponseDt
 import bg.tu_varna.ii.restaurantmanager.model.entity.Reservation;
 import bg.tu_varna.ii.restaurantmanager.model.entity.functionality.ReservationStatus;
 import bg.tu_varna.ii.restaurantmanager.service.ReservationService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.security.SecurityRequirements;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.transaction.annotation.Transactional;
@@ -11,6 +14,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+@Tag(name = " reservation")
 @RestController
 @RequestMapping("/restaurant/reservations")
 public class ReservationController {
@@ -20,6 +24,8 @@ public class ReservationController {
     }
 
     // create a new reservation
+    @Operation(summary = "Create reservation", description = "Public endpoint")
+    @SecurityRequirements
     @PostMapping
     public ReservationResponseDto createReservation(@Valid @RequestBody ReservationRequestDto request) {
         Reservation reservation = reservationService.createReservation(request.getTableId(), request.getCustomerName(), request.getPhoneNumber(), request.getGuestCount(), request.getStartTime(), request.getEndTime());
@@ -27,6 +33,7 @@ public class ReservationController {
     }
 
     // get all reservations
+    @Operation(summary = "Get all reservations", description = "Roles: ADMIN, MANAGER, WAITER, CHEF")
     @GetMapping
     @Transactional(readOnly = true)
     @PreAuthorize("hasAnyRole('ADMIN', 'MANAGER', 'WAITER', 'CHEF')")
@@ -35,6 +42,7 @@ public class ReservationController {
     }
 
     // get reservation by ID
+    @Operation(summary = "Get reservation by id", description = "Roles: ADMIN, MANAGER, WAITER, CHEF")
     @GetMapping("/{id}")
     @Transactional(readOnly = true)
     @PreAuthorize("hasAnyRole('ADMIN', 'MANAGER', 'WAITER', 'CHEF')")
@@ -43,6 +51,7 @@ public class ReservationController {
     }
 
     // get reservations by table
+    @Operation(summary = "Get reservations by table", description = "Roles: ADMIN, MANAGER, WAITER, CHEF")
     @GetMapping("/table/{tableId}")
     @Transactional(readOnly = true)
     @PreAuthorize("hasAnyRole('ADMIN', 'MANAGER', 'WAITER', 'CHEF')")
@@ -51,6 +60,7 @@ public class ReservationController {
     }
 
     // get reservations by status
+    @Operation(summary = "Get reservations by status", description = "Roles: ADMIN, MANAGER, WAITER, CHEF")
     @GetMapping("/status/{status}")
     @Transactional(readOnly = true)
     @PreAuthorize("hasAnyRole('ADMIN', 'MANAGER', 'WAITER', 'CHEF')")
@@ -59,6 +69,7 @@ public class ReservationController {
     }
 
     // search reservations by customer name
+    @Operation(summary = "Search reservations", description = "Roles: ADMIN, MANAGER, WAITER")
     @GetMapping("/search")
     @Transactional(readOnly = true)
     @PreAuthorize("hasAnyRole('ADMIN', 'MANAGER', 'WAITER')")
@@ -67,6 +78,7 @@ public class ReservationController {
     }
 
     // search reservations by phone number
+    @Operation(summary = "Get reservations by phone number", description = "Roles: ADMIN, MANAGER, WAITER")
     @GetMapping("/phone")
     @Transactional(readOnly = true)
     @PreAuthorize("hasAnyRole('ADMIN', 'MANAGER', 'WAITER')")
@@ -75,6 +87,7 @@ public class ReservationController {
     }
 
     // update reservation status
+    @Operation(summary = "Update reservation status", description = "Roles: ADMIN, MANAGER")
     @PutMapping("/{id}/status")
     @Transactional
     @PreAuthorize("hasAnyRole('ADMIN', 'MANAGER')")

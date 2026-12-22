@@ -5,6 +5,8 @@ import bg.tu_varna.ii.restaurantmanager.model.dto.response.OrderItemResponseDto;
 import bg.tu_varna.ii.restaurantmanager.model.dto.response.OrderResponseDto;
 import bg.tu_varna.ii.restaurantmanager.model.entity.functionality.OrderItemStatus;
 import bg.tu_varna.ii.restaurantmanager.service.OrderService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -12,6 +14,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+@Tag(name = " order")
 @RestController
 @RequestMapping("/restaurant/orders")
 public class OrderController {
@@ -22,6 +25,7 @@ public class OrderController {
     }
 
     //creates a new order, can be used by a waiter only
+    @Operation(summary = "Create order", description = "Roles: WAITER")
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     @PreAuthorize("hasAnyRole('WAITER')")
@@ -32,6 +36,7 @@ public class OrderController {
     }
 
     // complete an order, accessible only to a waiter
+    @Operation(summary = "Complete order", description = "Roles: WAITER")
     @PatchMapping("/{orderId}/complete")
     @PreAuthorize("hasRole('WAITER')")
     @ResponseStatus(HttpStatus.NO_CONTENT)
@@ -39,6 +44,7 @@ public class OrderController {
     }
 
     // get all orders, can be used by any role
+    @Operation(summary = "Get all orders", description = "Roles: WAITER, ADMIN, MANAGER, CHEF")
     @GetMapping
     @PreAuthorize("hasAnyRole('WAITER', 'ADMIN', 'MANAGER', 'CHEF')")
     public List<OrderResponseDto> getAllOrders() {
@@ -46,6 +52,7 @@ public class OrderController {
     }
 
     // get all orders by a certain id
+    @Operation(summary = "Get order by id", description = "Roles: WAITER, ADMIN, MANAGER, CHEF")
     @GetMapping("/{orderId}")
     @PreAuthorize("hasAnyRole('WAITER', 'ADMIN', 'MANAGER', 'CHEF')")
     public OrderResponseDto getOrderById(@PathVariable Long orderId) {
@@ -53,6 +60,7 @@ public class OrderController {
     }
 
     // get all orders by a table
+    @Operation(summary = "Get order by table", description = "Roles: WAITER, ADMIN, MANAGER, CHEF")
     @GetMapping("/table/{tableId}")
     @PreAuthorize("hasAnyRole('WAITER', 'ADMIN', 'MANAGER', 'CHEF')")
     public List<OrderResponseDto> getOrderByTable(@PathVariable Long tableId) {
@@ -60,6 +68,7 @@ public class OrderController {
     }
 
     // all orders by a waiter
+    @Operation(summary = "Get orders by waiter", description = "Roles: WAITER, ADMIN, MANAGER, CHEF")
     @GetMapping("/waiter/{waiterId}")
     @PreAuthorize("hasAnyRole('WAITER', 'ADMIN', 'MANAGER', 'CHEF')")
     public List<OrderResponseDto> getOrdersByWaiter(@PathVariable Long waiterId) {
@@ -67,6 +76,7 @@ public class OrderController {
     }
 
     // add a dish to an order, accessible only to a waiter
+    @Operation(summary = "Add item", description = "Roles: WAITER")
     @PostMapping("/{orderId}/items")
     @ResponseStatus(HttpStatus.CREATED)
     @PreAuthorize("hasRole('WAITER')")
@@ -77,6 +87,7 @@ public class OrderController {
     }
 
     // remove a dish from an order, accessible only to a waiter only
+    @Operation(summary = "Remove item", description = "Roles: WAITER")
     @DeleteMapping("/{orderId}/items/{itemId}")
     @PreAuthorize("hasRole('WAITER')")
     @ResponseStatus(HttpStatus.NO_CONTENT)
@@ -85,6 +96,7 @@ public class OrderController {
     }
 
     // update the item status in an order, accessible only to a chef only
+    @Operation(summary = "Update order item status", description = "Roles: CHEF, WAITER")
     @PatchMapping("/items/{itemId}/status")
     @PreAuthorize("hasAnyRole('CHEF', 'WAITER')")
     public OrderItemResponseDto updateOrderItemStatus(@PathVariable Long itemId, @RequestParam OrderItemStatus status) {

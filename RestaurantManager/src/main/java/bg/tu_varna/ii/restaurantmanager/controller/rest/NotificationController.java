@@ -3,12 +3,15 @@ import bg.tu_varna.ii.restaurantmanager.model.dto.response.NotificationResponseD
 import bg.tu_varna.ii.restaurantmanager.model.entity.Notification;
 import bg.tu_varna.ii.restaurantmanager.repository.UserRepository;
 import bg.tu_varna.ii.restaurantmanager.service.NotificationService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.security.core.Authentication;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+@Tag(name = " notification")
 @RestController
 @RequestMapping("/restaurant/notifications")
 public class NotificationController {
@@ -21,6 +24,7 @@ public class NotificationController {
         this.userRepository = userRepository;
     }
 
+    @Operation(summary = "Get my notifications", description = "Requires login")
     @GetMapping
     public ResponseEntity<List<NotificationResponseDto>> getMyNotifications(Authentication authentication) {
         Long userId = getCurrentUserId(authentication);
@@ -29,6 +33,7 @@ public class NotificationController {
         return ResponseEntity.ok(notifications);
     }
 
+    @Operation(summary = "Get my unread notifications", description = "Requires login")
     @GetMapping("/unread")
     public ResponseEntity<List<NotificationResponseDto>> getMyUnreadNotifications(Authentication authentication) {
         Long userId = getCurrentUserId(authentication);
@@ -38,6 +43,7 @@ public class NotificationController {
     }
 
     // Брой непрочетени известия
+    @Operation(summary = "Get my unread notification count", description = "Requires login")
     @GetMapping("/unread/count")
     public ResponseEntity<Long> getMyUnreadNotificationCount(Authentication authentication) {
         Long userId = getCurrentUserId(authentication);
@@ -46,6 +52,7 @@ public class NotificationController {
     }
 
     // Маркиране на известие като прочетено
+    @Operation(summary = "Mark as read", description = "Requires login")
     @PatchMapping("/{notificationId}/read")
     public ResponseEntity<NotificationResponseDto> markAsRead(@PathVariable Long notificationId, Authentication authentication) throws IllegalAccessException {
         Long userId = getCurrentUserId(authentication);
