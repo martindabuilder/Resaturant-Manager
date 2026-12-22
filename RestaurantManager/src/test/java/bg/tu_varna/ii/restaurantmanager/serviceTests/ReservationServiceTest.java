@@ -6,6 +6,7 @@ import bg.tu_varna.ii.restaurantmanager.model.entity.Reservation;
 import bg.tu_varna.ii.restaurantmanager.model.entity.RestaurantTable;
 import bg.tu_varna.ii.restaurantmanager.repository.ReservationRepository;
 import bg.tu_varna.ii.restaurantmanager.repository.TableRepository;
+import bg.tu_varna.ii.restaurantmanager.service.ReservationService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;

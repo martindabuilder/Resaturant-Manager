@@ -5,6 +5,7 @@ import bg.tu_varna.ii.restaurantmanager.exception.ResourceNotFoundException;
 import bg.tu_varna.ii.restaurantmanager.model.entity.User;
 import bg.tu_varna.ii.restaurantmanager.model.entity.functionality.Role;
 import bg.tu_varna.ii.restaurantmanager.repository.UserRepository;
+import bg.tu_varna.ii.restaurantmanager.service.UserService;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;

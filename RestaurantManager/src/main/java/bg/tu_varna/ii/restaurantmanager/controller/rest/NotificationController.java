@@ -2,7 +2,7 @@ package bg.tu_varna.ii.restaurantmanager.controller.rest;
 import bg.tu_varna.ii.restaurantmanager.model.dto.response.NotificationResponseDto;
 import bg.tu_varna.ii.restaurantmanager.model.entity.Notification;
 import bg.tu_varna.ii.restaurantmanager.repository.UserRepository;
-import bg.tu_varna.ii.restaurantmanager.serviceTests.NotificationService;
+import bg.tu_varna.ii.restaurantmanager.service.NotificationService;
 import org.springframework.security.core.Authentication;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;

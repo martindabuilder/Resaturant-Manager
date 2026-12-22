@@ -6,6 +6,7 @@ import bg.tu_varna.ii.restaurantmanager.exception.ResourceNotFoundException;
 import bg.tu_varna.ii.restaurantmanager.model.entity.Discount;
 import bg.tu_varna.ii.restaurantmanager.model.entity.functionality.DiscountType;
 import bg.tu_varna.ii.restaurantmanager.repository.DiscountRepository;
+import bg.tu_varna.ii.restaurantmanager.service.DiscountService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;

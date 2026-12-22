@@ -4,7 +4,7 @@ import bg.tu_varna.ii.restaurantmanager.exception.DuplicateResourceException;
 import bg.tu_varna.ii.restaurantmanager.model.dto.request.JobApplicationRequestDto;
 import bg.tu_varna.ii.restaurantmanager.model.dto.response.JobApplicationResponseDto;
 import bg.tu_varna.ii.restaurantmanager.model.entity.functionality.ApplicationStatus;
-import bg.tu_varna.ii.restaurantmanager.serviceTests.JobApplicationService;
+import bg.tu_varna.ii.restaurantmanager.service.JobApplicationService;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;

@@ -3,7 +3,7 @@ import bg.tu_varna.ii.restaurantmanager.model.dto.request.ReservationRequestDto;
 import bg.tu_varna.ii.restaurantmanager.model.dto.response.ReservationResponseDto;
 import bg.tu_varna.ii.restaurantmanager.model.entity.Reservation;
 import bg.tu_varna.ii.restaurantmanager.model.entity.functionality.ReservationStatus;
-import bg.tu_varna.ii.restaurantmanager.serviceTests.ReservationService;
+import bg.tu_varna.ii.restaurantmanager.service.ReservationService;
 import jakarta.validation.Valid;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.transaction.annotation.Transactional;

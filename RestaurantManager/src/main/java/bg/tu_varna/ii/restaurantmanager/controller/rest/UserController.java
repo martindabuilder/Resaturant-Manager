@@ -3,7 +3,7 @@ package bg.tu_varna.ii.restaurantmanager.controller.rest;
 import bg.tu_varna.ii.restaurantmanager.model.dto.request.UserRequestDto;
 import bg.tu_varna.ii.restaurantmanager.model.entity.functionality.Role;
 import bg.tu_varna.ii.restaurantmanager.model.entity.User;
-import bg.tu_varna.ii.restaurantmanager.serviceTests.UserService;
+import bg.tu_varna.ii.restaurantmanager.service.UserService;
 import jakarta.validation.Valid;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;

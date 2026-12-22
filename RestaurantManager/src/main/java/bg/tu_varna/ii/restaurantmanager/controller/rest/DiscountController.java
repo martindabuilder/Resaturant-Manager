@@ -4,7 +4,7 @@ package bg.tu_varna.ii.restaurantmanager.controller.rest;
 import bg.tu_varna.ii.restaurantmanager.model.dto.request.DiscountRequestDto;
 import bg.tu_varna.ii.restaurantmanager.model.dto.response.DiscountResponseDto;
 import bg.tu_varna.ii.restaurantmanager.model.entity.Discount;
-import bg.tu_varna.ii.restaurantmanager.serviceTests.DiscountService;
+import bg.tu_varna.ii.restaurantmanager.service.DiscountService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.access.prepost.PreAuthorize;

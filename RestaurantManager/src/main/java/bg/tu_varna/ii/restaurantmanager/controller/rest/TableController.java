@@ -4,7 +4,7 @@ import bg.tu_varna.ii.restaurantmanager.model.dto.request.TableRequestDto;
 import bg.tu_varna.ii.restaurantmanager.model.dto.response.TableResponseDto;
 import bg.tu_varna.ii.restaurantmanager.model.entity.RestaurantTable;
 import bg.tu_varna.ii.restaurantmanager.model.entity.functionality.TableStatus;
-import bg.tu_varna.ii.restaurantmanager.serviceTests.TableService;
+import bg.tu_varna.ii.restaurantmanager.service.TableService;
 import jakarta.validation.Valid;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;

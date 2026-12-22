@@ -4,7 +4,7 @@ import bg.tu_varna.ii.restaurantmanager.model.dto.request.JobApplicationRequestD
 import bg.tu_varna.ii.restaurantmanager.model.dto.response.JobApplicationResponseDto;
 import bg.tu_varna.ii.restaurantmanager.model.dto.response.reports.JobApplicationReportDto;
 import bg.tu_varna.ii.restaurantmanager.model.entity.functionality.ApplicationStatus;
-import bg.tu_varna.ii.restaurantmanager.serviceTests.JobApplicationService;
+import bg.tu_varna.ii.restaurantmanager.service.JobApplicationService;
 import jakarta.validation.Valid;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;

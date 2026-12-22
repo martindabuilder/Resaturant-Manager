@@ -1,4 +1,4 @@
-package bg.tu_varna.ii.restaurantmanager.serviceTests;
+package bg.tu_varna.ii.restaurantmanager.service;
 
 import bg.tu_varna.ii.restaurantmanager.model.entity.User;
 import bg.tu_varna.ii.restaurantmanager.repository.UserRepository;

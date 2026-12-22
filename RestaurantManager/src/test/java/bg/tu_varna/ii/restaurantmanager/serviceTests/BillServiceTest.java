@@ -5,6 +5,8 @@ import bg.tu_varna.ii.restaurantmanager.model.entity.*;
 import bg.tu_varna.ii.restaurantmanager.model.entity.functionality.OrderItemStatus;
 import bg.tu_varna.ii.restaurantmanager.model.entity.functionality.OrderStatus;
 import bg.tu_varna.ii.restaurantmanager.repository.BillRepository;
+import bg.tu_varna.ii.restaurantmanager.service.BillService;
+import bg.tu_varna.ii.restaurantmanager.service.OrderService;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;

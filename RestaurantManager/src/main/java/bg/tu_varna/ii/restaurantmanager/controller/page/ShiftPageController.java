@@ -5,7 +5,7 @@ import bg.tu_varna.ii.restaurantmanager.exception.ResourceNotFoundException;
 import bg.tu_varna.ii.restaurantmanager.model.dto.request.ShiftRequestDto;
 import bg.tu_varna.ii.restaurantmanager.model.entity.functionality.Role;
 import bg.tu_varna.ii.restaurantmanager.repository.UserRepository;
-import bg.tu_varna.ii.restaurantmanager.serviceTests.ShiftService;
+import bg.tu_varna.ii.restaurantmanager.service.ShiftService;
 import jakarta.validation.Valid;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;

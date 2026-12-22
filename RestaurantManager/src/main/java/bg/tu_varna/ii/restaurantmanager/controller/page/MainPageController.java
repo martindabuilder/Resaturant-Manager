@@ -7,7 +7,7 @@ import bg.tu_varna.ii.restaurantmanager.model.entity.functionality.OrderItemStat
 import bg.tu_varna.ii.restaurantmanager.model.entity.functionality.ReservationStatus;
 import bg.tu_varna.ii.restaurantmanager.model.entity.functionality.TableStatus;
 import bg.tu_varna.ii.restaurantmanager.repository.UserRepository;
-import bg.tu_varna.ii.restaurantmanager.serviceTests.*;
+import bg.tu_varna.ii.restaurantmanager.service.*;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
