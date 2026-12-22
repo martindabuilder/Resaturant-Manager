@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="bg"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Menu Assistant</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<main class="ai-container">
+
+    <!-- HEADER -->
+    <header class="ai-header">
+
+        <div>
+            <h1>AI Menu Assistant</h1>
+
+            <p>
+                Интелигентен асистент за анализ и подобряване
+                на ресторантското меню.
+            </p>
+        </div>
+
+        <a class="ai-back-button"
+           th:href="@{/dashboard}">
+            ← Обратно към таблото
+        </a>
+
+    </header>
+
+    <hr>
+
+    <!-- QUESTION FORM -->
+    <section class="ai-question-section">
+
+        <h2>Задай въпрос на AI асистента</h2>
+
+        <p>
+            Можеш да задаваш въпроси за менюто, да искаш
+            предложения за нови ястия или анализ на наличните.
+        </p>
+
+        <form th:action="@{/ai-menu/ask}"
+              method="post"
+              class="ai-question-form">
+
+            <div class="ai-form-field">
+
+                <label for="question">Твоят въпрос:</label>
+
+                <textarea id="question"
+                          name="question"
+                          rows="5"
+                          maxlength="2000"
+                          placeholder="Например: Analyze our current restaurant menu and suggest improvements."
+                          th:text="${question}"
+                          required></textarea>
+
+            </div>
+
+            <button type="submit" class="ai-submit-button">
+                Изпрати въпроса
+            </button>
+
+        </form>
+
+    </section>
+
+    <!-- ERROR MESSAGE -->
+    <section th:if="${errorMessage}"
+             class="ai-error-message">
+
+        <strong>Възникна проблем</strong>
+
+        <p th:text="${errorMessage}"></p>
+
+    </section>
+
+    <!-- AI ANSWER -->
+    <section th:if="${answer}"
+             class="ai-answer-section">
+
+        <h2>AI отговор</h2>
+
+        <div class="ai-question-display">
+
+            <strong>Твоят въпрос:</strong>
+
+            <p th:text="${question}"></p>
+
+        </div>
+
+        <div class="ai-answer-display">
+
+            <strong>Отговор от AI асистента:</strong>
+
+            <p class="ai-answer-text"
+               th:text="${answer}"></p>
+
+        </div>
+
+    </section>
+
+    <hr>
+
+    <!-- EXAMPLE QUESTIONS -->
+    <section class="ai-examples-section">
+
+        <h2>Примерни въпроси</h2>
+
+        <p>Можеш да използваш някой от следните въпроси:</p>
+
+        <ul>
+            <li>Analyze our current restaurant menu and suggest improvements.</li>
+            <li>Suggest three new vegetarian dishes for our menu.</li>
+            <li>Which dishes are currently unavailable?</li>
+            <li>Suggest new dishes based on our existing menu categories.</li>
+            <li>Which are the most expensive dishes in our menu?</li>
+        </ul>
+
+    </section>
+
+</main>
+
+</body>
+</html>

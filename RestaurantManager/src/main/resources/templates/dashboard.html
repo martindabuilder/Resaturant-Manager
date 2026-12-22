@@ -35,7 +35,9 @@
 
         <nav class="dashboard-grid">
 
-            <a class="dashboard-button" th:href="@{/users}">
+            <a class="dashboard-button"
+               th:href="@{/users}"
+               th:if="${role == 'ADMIN' or role == 'MANAGER'}">
                 Служители
             </a>
 
@@ -43,7 +45,9 @@
                 Категории
             </a>
 
-            <a class="dashboard-button" th:href="@{/shifts}">
+            <a class="dashboard-button"
+               th:href="@{/shifts}"
+               th:if="${role == 'ADMIN' or role == 'MANAGER'}">
                 Управление на смени
             </a>
 
@@ -67,12 +71,22 @@
                 Отстъпки
             </a>
 
-            <a class="dashboard-button" th:href="@{/manager/bills}">
+            <a class="dashboard-button"
+               th:href="@{/manager/bills}"
+               th:if="${role == 'ADMIN' or role == 'MANAGER'}">
                 Управление на сметки
             </a>
 
-            <a class="dashboard-button" th:href="@{/reports}">
+            <a class="dashboard-button"
+               th:href="@{/reports}"
+               th:if="${role == 'ADMIN' or role == 'MANAGER'}">
                 Справки и отчети
+            </a>
+
+            <a class="dashboard-button"
+               th:href="@{/ai-menu}"
+               th:if="${role == 'ADMIN' or role == 'MANAGER'}">
+                AI Menu Assistant
             </a>
 
             <a class="dashboard-button" th:href="@{/applications}"
