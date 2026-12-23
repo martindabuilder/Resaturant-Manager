@@ -2,13 +2,13 @@ package bg.tu_varna.ii.restaurantmanager.functionalityTests;
 
 import org.junit.jupiter.api.Test;
 import bg.tu_varna.ii.restaurantmanager.model.entity.functionality.Role;
-import bg.tu_varna.ii.restaurantmanager.support.ApiTestBase;
+import bg.tu_varna.ii.restaurantmanager.support.TestBase;
 import java.time.LocalDateTime;
 import java.time.temporal.ChronoUnit;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
-class ReservationFunctionalTest extends ApiTestBase {
+class ReservationFunctionalTest extends TestBase {
 
     @Test
     void guestReservesAndManagerSeatsThem() throws Exception {

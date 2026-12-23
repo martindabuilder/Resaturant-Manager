@@ -21,7 +21,7 @@ public class DiscountPageController {
 
     // Display discounts
     @GetMapping("/discounts")
-    @PreAuthorize("hasAnyRole('ADMIN', 'MANAGER')")
+    @PreAuthorize("hasAnyRole('ADMIN', 'MANAGER', 'WAITER')")
     public String discountsPage(
             @RequestParam(required = false) Boolean active,
             Model model) {

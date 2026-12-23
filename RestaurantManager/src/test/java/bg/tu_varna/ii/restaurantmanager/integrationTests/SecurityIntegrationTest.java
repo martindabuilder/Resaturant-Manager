@@ -3,11 +3,11 @@ package bg.tu_varna.ii.restaurantmanager.integrationTests;
 import org.junit.jupiter.api.Test;
 import org.springframework.http.MediaType;
 import bg.tu_varna.ii.restaurantmanager.model.entity.functionality.Role;
-import bg.tu_varna.ii.restaurantmanager.support.ApiTestBase;
+import bg.tu_varna.ii.restaurantmanager.support.TestBase;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
-class SecurityIntegrationTest extends ApiTestBase {
+class SecurityIntegrationTest extends TestBase {
 
     @Test
     void anonymousUserCannotListUsers() throws Exception {

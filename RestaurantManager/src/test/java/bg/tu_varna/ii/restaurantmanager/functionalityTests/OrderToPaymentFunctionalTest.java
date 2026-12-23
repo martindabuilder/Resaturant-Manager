@@ -2,11 +2,11 @@ package bg.tu_varna.ii.restaurantmanager.functionalityTests;
 
 import org.junit.jupiter.api.Test;
 import bg.tu_varna.ii.restaurantmanager.model.entity.functionality.Role;
-import bg.tu_varna.ii.restaurantmanager.support.ApiTestBase;
+import bg.tu_varna.ii.restaurantmanager.support.TestBase;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
-class OrderToPaymentFunctionalTest extends ApiTestBase {
+class OrderToPaymentFunctionalTest extends TestBase {
 
     @Test
     void orderGoesFromWaiterToChefAndIsPaid() throws Exception {

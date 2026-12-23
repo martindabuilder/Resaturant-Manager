@@ -1,13 +1,13 @@
 package bg.tu_varna.ii.restaurantmanager.integrationTests;
 
-import bg.tu_varna.ii.restaurantmanager.support.ApiTestBase;
+import bg.tu_varna.ii.restaurantmanager.support.TestBase;
 import org.junit.jupiter.api.Test;
 import bg.tu_varna.ii.restaurantmanager.model.entity.functionality.Role;
 
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
-class MenuAndTableIntegrationTest extends ApiTestBase {
+class MenuAndTableIntegrationTest extends TestBase {
 
     @Test
     void createdDishIsReturnedWithItsCategory() throws Exception {
