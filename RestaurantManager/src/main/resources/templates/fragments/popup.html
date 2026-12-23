@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body>
+<th:block th:fragment="popup">
+    <script th:if="${popupError}" th:inline="javascript">
+        window.addEventListener('load', () => alert([[${popupError}]]));
+    </script>
+</th:block>
+</body>
+</html>
