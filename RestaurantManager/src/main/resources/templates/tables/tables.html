@@ -27,7 +27,7 @@
 
         <h2>Filter tables</h2>
 
-        <form th:action="@{/tables}" method="get" class="table-filter-form">
+        <form th:action="@{/templates/tables}" method="get" class="table-filter-form">
 
             <div class="filter-field">
                 <label for="status">Status:</label>
@@ -55,7 +55,7 @@
 
             <button type="submit">Filter</button>
 
-            <a class="clear-filters" th:href="@{/tables}">
+            <a class="clear-filters" th:href="@{/templates/tables}">
                 Clear filters
             </a>
 
