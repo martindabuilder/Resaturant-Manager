@@ -1,5 +1,6 @@
-package bg.tu_varna.ii.restaurantmanager.ai;
+package bg.tu_varna.ii.restaurantmanager.serviceTests;
 
+import bg.tu_varna.ii.restaurantmanager.ai.AIMenuContextService;
 import bg.tu_varna.ii.restaurantmanager.model.entity.Category;
 import bg.tu_varna.ii.restaurantmanager.repository.CategoryRepository;
 import bg.tu_varna.ii.restaurantmanager.repository.DishRepository;
