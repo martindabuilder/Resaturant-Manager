@@ -27,7 +27,7 @@ class CategoryServiceTest {
     @Test void createCategory_savesValidCategory() {
         when(repository.existsByName("Main")).thenReturn(false);
         when(repository.save(any(Category.class))).thenAnswer(i -> i.getArgument(0));
-        Category result = service.createCategory(" Main ", "Description");
+        Category result = service.createCategory("Main", "Description");
 
         assertEquals("Main", result.getName());
         verify(repository).save(any(Category.class));

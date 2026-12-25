@@ -1,0 +1,444 @@
+--------------------------------- USE CASE -------------------------------------
+
+
+flowchart LR
+    C(["Customer"])
+
+    subgraph RM["Restaurant Manager"]
+        UC1(["View menu"])
+        UC2(["Select table"])
+        UC3(["Make reservation"])
+        UC4(["Manage shopping cart"])
+        UC5(["Submit order"])
+        UC6(["Make payment"])
+    end
+
+    C --- UC1
+    C --- UC2
+    C --- UC3
+    C --- UC4
+    C --- UC5
+    C --- UC6
+
+
+
+flowchart LR
+    W(["Waiter"])
+
+    subgraph RM["Restaurant Manager"]
+        UC1(["Log in"])
+        UC2(["View orders"])
+        UC3(["Update order status"])
+        UC4(["View tables"])
+        UC5(["Manage reservations"])
+        UC6(["Manage bills"])
+        UC7(["Register payments"])
+        UC8(["View notifications"])
+    end
+
+    W --- UC1
+    W --- UC2
+    W --- UC3
+    W --- UC4
+    W --- UC5
+    W --- UC6
+    W --- UC7
+    W --- UC8
+
+
+flowchart LR
+    CH(["Chef"])
+
+    subgraph RM["Restaurant Manager"]
+        UC1(["Log in"])
+        UC2(["View orders"])
+        UC3(["View order items"])
+        UC4(["Update preparation status"])
+        UC5(["View dish availability"])
+        UC6(["Update dish availability"])
+        UC7(["View notifications"])
+    end
+
+    CH --- UC1
+    CH --- UC2
+    CH --- UC3
+    CH --- UC4
+    CH --- UC5
+    CH --- UC6
+    CH --- UC7
+
+
+flowchart LR
+    M(["Manager"])
+
+    subgraph RM["Restaurant Manager"]
+        UC1(["Log in"])
+        UC2(["Manage menu"])
+        UC3(["Manage categories"])
+        UC4(["Manage dishes"])
+        UC5(["Manage tables"])
+        UC6(["Manage reservations"])
+        UC7(["Manage discounts"])
+        UC8(["Manage shifts"])
+        UC9(["Manage job applications"])
+        UC10(["Manage users"])
+        UC11(["View reports"])
+        UC12(["View notifications"])
+        UC13(["Use AI menu assistant"])
+    end
+
+    M --- UC1
+    M --- UC2
+    M --- UC3
+    M --- UC4
+    M --- UC5
+    M --- UC6
+    M --- UC7
+    M --- UC8
+    M --- UC9
+    M --- UC10
+    M --- UC11
+    M --- UC12
+    M --- UC13
+
+
+
+flowchart LR
+    A(["Administrator"])
+
+    subgraph RM["Restaurant Manager"]
+        UC1(["Log in"])
+        UC2(["Manage users"])
+        UC3(["Manage user roles"])
+        UC4(["Manage menu"])
+        UC5(["Manage categories"])
+        UC6(["Manage dishes"])
+        UC7(["Manage tables"])
+        UC8(["Manage reservations"])
+        UC9(["Manage discounts"])
+        UC10(["Manage shifts"])
+        UC11(["Manage job applications"])
+        UC12(["View reports"])
+        UC13(["Manage bills and payments"])
+        UC14(["View notifications"])
+        UC15(["Use AI menu assistant"])
+    end
+
+    A --- UC1
+    A --- UC2
+    A --- UC3
+    A --- UC4
+    A --- UC5
+    A --- UC6
+    A --- UC7
+    A --- UC8
+    A --- UC9
+    A --- UC10
+    A --- UC11
+    A --- UC12
+    A --- UC13
+    A --- UC14
+    A --- UC15
+
+
+
+flowchart LR
+    JA(["Job Applicant"])
+
+    subgraph RM["Restaurant Manager"]
+        UC1(["View job application form"])
+        UC2(["Submit job application"])
+    end
+
+    JA --- UC1
+    JA --- UC2
+
+
+------------------------------- CLASS DIAGRAM -----------------------------------
+classDiagram
+    class User {
+        +Long id
+        +String username
+        +String password
+        +String firstName
+        +String lastName
+        +Role role
+        +boolean enabled
+    }
+
+    class RestaurantTable {
+        +Long id
+        +Integer tableNumber
+        +Integer capacity
+        +TableStatus status
+        +boolean active
+    }
+
+    class Reservation {
+        +Long id
+        +String customerName
+        +String phoneNumber
+        +Integer guestCount
+        +LocalDateTime startTime
+        +LocalDateTime endTime
+        +ReservationStatus status
+    }
+
+    class RestaurantOrder {
+        +Long id
+        +OrderStatus status
+        +LocalDateTime createdAt
+    }
+
+    class OrderItem {
+        +Long id
+        +Integer quantity
+        +BigDecimal unitPrice
+        +OrderItemStatus status
+    }
+
+    class Dish {
+        +Long id
+        +String name
+        +String description
+        +Integer weight
+        +BigDecimal price
+        +boolean active
+        +boolean available
+        +Integer quantity
+    }
+
+    class Category {
+        +Long id
+        +String name
+        +String description
+        +boolean active
+    }
+
+    class Bill {
+        +Long id
+        +BigDecimal subtotalAmount
+        +BigDecimal discountAmount
+        +BigDecimal totalAmount
+        +String discountName
+        +DiscountType discountType
+    }
+
+    class Payment {
+        +Long id
+        +PaymentMethod method
+        +PaymentStatus status
+        +BigDecimal amount
+        +LocalDateTime paidAt
+    }
+
+    class Discount {
+        +Long id
+        +String name
+        +String description
+        +DiscountType type
+        +BigDecimal value
+        +LocalDateTime startDate
+        +LocalDateTime endDate
+        +boolean active
+    }
+
+    class Shift {
+        +Long id
+        +LocalDateTime startTime
+        +LocalDateTime endTime
+    }
+
+    class Notification {
+        +Long id
+        +String message
+        +NotificationType type
+        +NotificationStatus status
+    }
+
+    class JobApplication {
+        +Long id
+        +String firstName
+        +String lastName
+        +Role desiredRole
+        +ApplicationStatus status
+        +LocalDateTime submittedAt
+        +LocalDateTime reviewedAt
+        +String rejectionReason
+    }
+
+    class Role {
+    <<enumeration>>
+    ADMIN
+    MANAGER
+    WAITER
+    CHEF
+}
+
+class OrderStatus {
+    <<enumeration>>
+    OPEN
+    IN_PROGRESS
+    READY
+    SERVED
+    CANCELLED
+    COMPLETED
+}
+
+class OrderItemStatus {
+    <<enumeration>>
+    NEW
+    ACCEPTED
+    PREPARING
+    READY
+    SERVED
+    CANCELLED
+}
+
+class ReservationStatus {
+    <<enumeration>>
+    PENDING
+    CONFIRMED
+    SEATED
+    COMPLETED
+    CANCELLED
+}
+
+class PaymentStatus {
+    <<enumeration>>
+    PENDING
+    PAID
+    FAILED
+    REFUNDED
+}
+
+class TableStatus {
+    <<enumeration>>
+    AVAILABLE
+    OCCUPIED
+    RESERVED
+}
+
+class ApplicationStatus {
+    <<enumeration>>
+    PENDING
+    APPROVED
+    REJECTED
+}
+
+class NotificationStatus {
+    <<enumeration>>
+    UNREAD
+    READ
+}
+
+class PaymentMethod {
+    <<enumeration>>
+    CASH
+    CARD
+}
+
+class DiscountType {
+    <<enumeration>>
+    FIXED_AMOUNT
+    PERCENTAGE
+}
+
+class NotificationType {
+    <<enumeration>>
+    ORDER_READY
+    DISH_OUT_OF_STOCK
+    UPCOMING_RESERVATION
+}
+
+    User "1" --> "0..*" RestaurantOrder : waiter
+    RestaurantTable "1" --> "0..*" RestaurantOrder : orders
+    RestaurantTable "1" --> "0..*" Reservation : reservations
+
+    RestaurantOrder "1" *-- "0..*" OrderItem : items
+    Dish "1" --> "0..*" OrderItem : dish
+    Category "1" --> "0..*" Dish : category
+
+    RestaurantOrder "1" --> "0..1" Bill : bill
+    Bill "1" --> "0..*" Payment : payments
+
+    User "0..*" -- "0..*" Shift : assigned waiters
+    User "1" --> "0..*" Notification : recipient
+    User "0..1" <-- "0..*" JobApplication : reviewedBy
+
+    User ..> Role
+    RestaurantOrder ..> OrderStatus
+    OrderItem ..> OrderItemStatus
+    Reservation ..> ReservationStatus
+    Payment ..> PaymentStatus
+    Notification ..> NotificationStatus
+    Notification ..> NotificationType
+    RestaurantTable ..> TableStatus
+    Bill ..> Discount
+    Discount ..> DiscountType
+    JobApplication ..> ApplicationStatus
+    Payment ..> PaymentMethod
+
+
+
+
+
+--------------------- SEQUENCE ------------------------
+
+
+sequenceDiagram
+    autonumber
+    actor C as Customer
+    actor W as Waiter
+    actor K as Chef
+    participant T as TablePageController
+    participant O as OrderService
+    participant B as BillService
+    participant P as PaymentService
+    participant DB as Database
+
+    rect rgb(235, 245, 255)
+        Note over C,DB: 1. Table Selection and Order Creation
+        C->>T: Opens table selection
+        T->>DB: Loads available tables
+        DB-->>T: Returns list of tables
+        T-->>C: Displays available tables
+        C->>T: Selects a table
+        C->>O: Selects dishes and submits order
+        O->>DB: Saves order and order items
+        DB-->>O: Confirms order creation
+        O-->>W: New order available for service
+    end
+
+    rect rgb(255, 248, 230)
+        Note over W,K: 2. Order Acceptance and Preparation
+        W->>O: Views the order
+        W->>K: Passes the order for preparation
+        K->>O: Accepts the order items
+        O->>DB: Updates status to ACCEPTED
+        K->>O: Starts preparing the order
+        O->>DB: Updates status to PREPARING
+        K->>O: Marks dishes as READY
+        O->>DB: Saves status READY
+        O-->>W: Notification that the order is ready
+        W->>O: Marks dishes as SERVED
+        O->>DB: Saves status SERVED
+    end
+
+    rect rgb(235, 250, 240)
+        Note over C,DB: 3. Bill Generation and Payment
+        C->>W: Requests the bill
+        W->>B: Creates the bill
+        B->>DB: Saves Bill
+        DB-->>B: Returns bill details
+        B-->>W: Returns total amount
+        W-->>C: Presents the bill
+        C->>W: Selects payment method
+        W->>P: Registers payment
+        P->>DB: Saves Payment with status PENDING
+        W->>P: Confirms the payment
+        P->>DB: Updates Payment to PAID and Order to COMPLETED
+        DB-->>P: Confirms payment
+        P-->>W: Payment successful
+        W-->>C: Provides payment confirmation
+    end
